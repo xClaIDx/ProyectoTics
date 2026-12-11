@@ -1,0 +1,2308 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+
+% =========================================================================
+% INFORME FINAL DEL PROYECTO
+% Proyecto: CasaScore (AlquilaPuno)
+% Gestión de Proyectos TICS (EST315) -- Semestre 2026-II -- Team Sobrevivientes
+% =========================================================================
+
+% --- PAQUETES DE CONFIGURACIÓN ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{geometry}
+\geometry{
+    top=3.6cm,
+    bottom=2.3cm,
+    left=2.2cm,
+    right=2.2cm,
+    % PARTE MODIFICABLE: headheight debe ser mayor que la altura del logo más alto (2.56cm = 73pt).
+    headheight=80pt,
+    headsep=15pt,
+    footskip=20pt
+}
+
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage[table]{xcolor}
+\usepackage{titlesec}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{amssymb}
+% --- RECURSOS VISUALES: GRÁFICOS Y CÓDIGO DE COLORES ---
+\usepackage{tikz}
+\usetikzlibrary{positioning,calc}
+\definecolor{GrisFila}{RGB}{246, 248, 251}
+\definecolor{CuadCerca}{RGB}{150, 30, 30}
+\definecolor{CuadSatisf}{RGB}{180, 130, 20}
+\definecolor{CuadInfo}{RGB}{10, 45, 90}
+\definecolor{CuadMonit}{RGB}{110, 115, 125}
+\newcommand{\etiqueta}[2]{{\setlength{\fboxsep}{2pt}\colorbox{#1}{\textcolor{white}{\scriptsize\bfseries #2}}}}
+\newcommand{\cerca}{\etiqueta{CuadCerca}{Gestionar de cerca}}
+\newcommand{\satisf}{\etiqueta{CuadSatisf}{Mantener satisfecho}}
+\newcommand{\informado}{\etiqueta{CuadInfo}{Mantener informado}}
+\newcommand{\monit}{\etiqueta{CuadMonit}{Monitorear}}
+\usepackage{needspace}
+\usepackage{longtable}
+\definecolor{Rama1}{RGB}{10, 45, 90}
+\definecolor{Rama2}{RGB}{40, 95, 150}
+\definecolor{Rama3}{RGB}{180, 130, 20}
+\definecolor{Rama4}{RGB}{30, 110, 60}
+\definecolor{Rama5}{RGB}{110, 60, 140}
+\definecolor{RaciR}{RGB}{150, 30, 30}
+\definecolor{RaciA}{RGB}{10, 45, 90}
+\definecolor{RaciC}{RGB}{180, 130, 20}
+\definecolor{RaciI}{RGB}{140, 145, 155}
+\definecolor{NivAlto}{RGB}{30, 110, 60}
+\definecolor{NivMedio}{RGB}{180, 130, 20}
+\definecolor{NivBajo}{RGB}{150, 30, 30}
+\usetikzlibrary{patterns}
+\definecolor{SevBaja}{RGB}{30, 110, 60}
+\definecolor{SevMedia}{RGB}{180, 130, 20}
+\definecolor{SevAlta}{RGB}{150, 30, 30}
+\usetikzlibrary{arrows.meta,shapes.geometric,fit,backgrounds}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\scriptsize, frame=single, rulecolor=\color{AzulUNA!40}, backgroundcolor=\color{GrisFila}, columns=fullflexible, keepspaces=true, breaklines=true, xleftmargin=4pt, xrightmargin=4pt, literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {Á}{{\'A}}1}
+
+\usepackage{pdflscape}
+\usepackage{adjustbox}
+\usepackage{afterpage}
+\usetikzlibrary{shapes.multipart,shapes.misc,decorations.pathreplacing}
+\usepackage{hyperref}
+\AtBeginDocument{\shorthandoff{<>}}
+% --- HOJAS HORIZONTALES: encabezado y pie girados para leerse con la hoja apaisada ---
+\fancypagestyle{horizontal}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}%
+  \fancyhead[C]{\begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=90, anchor=center] at ($(current page.west)+(1.25cm,0.75cm)$) {%
+      \begin{tabular}{@{}c@{}}\begin{minipage}{24.6cm}
+      \raisebox{-0.5\height}{\includegraphics[height=1.15cm,keepaspectratio]{logo_fiei.png}}\hfill
+      \begin{tabular}{c}{\scriptsize\bfseries\textcolor{AzulUNA}{UNIVERSIDAD NACIONAL DEL ALTIPLANO DE PUNO}}\\[-1pt]
+      {\scriptsize\bfseries\textcolor{AzulUNA}{Gestión de Proyectos TICS (EST315) \textbar\ Team Sobrevivientes}}\\[-1pt]
+      {\footnotesize\bfseries\textcolor{DoradoFIEI}{INFORME FINAL DEL PROYECTO}}\end{tabular}\hfill
+      \raisebox{-0.5\height}{\includegraphics[height=2.0cm,keepaspectratio]{logo_equipo.png}}
+      \end{minipage}\end{tabular}};
+    \node[rotate=90, anchor=center] at ($(current page.east)+(-1.0cm,0.75cm)$) {%
+      \begin{minipage}{24.6cm}{\scriptsize\textcolor{GrisOscuro}{CasaScore (AlquilaPuno)}}\hfill{\small\thepage}\hfill{\scriptsize\textcolor{GrisOscuro}{Puno, Perú -- Semestre 2026-II}}\end{minipage}};
+  \end{tikzpicture}}}
+\newenvironment{hojah}[1]{\clearpage\begin{landscape}\thispagestyle{horizontal}\section{#1}}{\end{landscape}}
+\newenvironment{grande}[1][13.6cm]{\par\noindent\begin{adjustbox}{width=\linewidth, max totalheight=#1, center}}{\end{adjustbox}\par}
+\newcommand{\tile}[6]{\node[draw=#3, fill=#3!8, line width=1pt, rounded corners=4pt, minimum width=3.95cm, minimum height=2.0cm] at (#1,#2) {};
+\node[font=\scriptsize\bfseries, text=GrisOscuro] at (#1,#2+0.6) {#4};
+\node[font=\Large\bfseries, text=#3] at (#1,#2) {#5};
+\node[font=\tiny, text=GrisOscuro] at (#1,#2-0.6) {#6};}
+\tikzset{
+ fl/.style={>=Stealth, font=\normalsize, node distance=0.9cm and 1.0cm},
+ term/.style={rounded rectangle, draw=AzulUNA, fill=AzulUNA, text=white, font=\normalsize\bfseries, minimum height=0.9cm, inner xsep=10pt},
+ proc/.style={rectangle, rounded corners=3pt, draw=AzulUNA, fill=AzulClaro, line width=0.9pt, align=center, minimum height=1.0cm, text width=#1, inner sep=4pt},
+ proc/.default=3.4cm,
+ dec/.style={diamond, aspect=2.1, draw=DoradoFIEI, fill=DoradoFIEI!12, line width=0.9pt, align=center, inner sep=1pt, font=\small\bfseries, text width=#1},
+ dec/.default=2.4cm,
+ dato/.style={trapezium, trapezium left angle=72, trapezium right angle=108, draw=Rama4, fill=Rama4!10, line width=0.9pt, align=center, text width=#1, minimum height=1.0cm},
+ dato/.default=3.2cm,
+ fle/.style={->, line width=1.1pt, AzulUNA},
+ etq/.style={font=\small\bfseries, text=GrisOscuro, fill=white, inner sep=1.5pt},
+ actor/.style={draw=#1, fill=#1!10, line width=1.2pt, rounded corners=6pt, align=center, font=\large},
+}
+\newcommand{\marca}{{\Large$\square$}\,{\scriptsize Sí}\ \ {\Large$\square$}\,{\scriptsize No}}
+\newcommand{\caja}[3]{\node[draw=#1, fill=#1!10, line width=1pt, rounded corners=4pt, align=center, inner sep=5pt] #2 {#3};}
+
+
+% Logos: funciona a 2 o 3 niveles de profundidad dentro de docs/latex/
+\graphicspath{{../../assets/img/}{../../../assets/img/}}
+
+% --- PALETA INSTITUCIONAL FIEI / UNA PUNO ---
+\definecolor{AzulUNA}{RGB}{10, 45, 90}
+\definecolor{DoradoFIEI}{RGB}{180, 130, 20}
+\definecolor{GrisOscuro}{RGB}{50, 50, 50}
+\definecolor{AzulClaro}{RGB}{228, 236, 246}
+
+% --- CONFIGURACIÓN DE LISTAS ---
+\setlist{topsep=2pt, itemsep=2pt, parsep=1pt}
+
+% --- COLUMNAS DE TABLA ---
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Q}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\renewcommand{\arraystretch}{1.25}
+
+% --- FORMATO DE ENLACES ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=AzulUNA,
+    urlcolor=AzulUNA,
+    citecolor=AzulUNA,
+    pdftitle={Informe Final del Proyecto -- CasaScore (AlquilaPuno)},
+    pdfauthor={Team Sobrevivientes}
+}
+
+% --- FORMATO DE TÍTULOS ---
+\titleformat{\section}{\color{AzulUNA}\normalfont\large\bfseries}{\thesection.}{0.7em}{}[\color{AzulUNA}\titlerule]
+\titleformat{\subsection}{\color{AzulUNA}\normalfont\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+
+% --- ENCABEZADO Y PIE DE PÁGINA (fancyhdr) ---
+\pagestyle{fancy}
+\fancyhf{}
+
+% ===== TAMAÑO DE LOS LOGOS (PARTE MODIFICABLE) =====
+% logo_fiei.png  : height=1.45cm (lado izquierdo)
+% logo_equipo.png: height=2.56cm (lado derecho; 25 % más grande porque la imagen tiene más borde blanco)
+% Para cambiar el tamaño, modifique solo el valor height=... de cada \includegraphics.
+% Si el logo más alto supera 2.6cm, aumente también headheight y top en la configuración de página.
+\fancyhead[L]{%
+    \includegraphics[height=1.45cm,keepaspectratio]{logo_fiei.png}%
+}
+\fancyhead[C]{%
+    \scriptsize \textbf{\textcolor{AzulUNA}{UNIVERSIDAD NACIONAL DEL ALTIPLANO DE PUNO}}\\[2pt]
+    \tiny \textcolor{GrisOscuro}{FACULTAD DE INGENIERÍA ESTADÍSTICA E INFORMÁTICA}\\[2pt]
+    \scriptsize \textbf{\textcolor{AzulUNA}{Gestión de Proyectos TICS (EST315) \textbar\ Team Sobrevivientes}}\\[2pt]
+    \footnotesize \textbf{\textcolor{DoradoFIEI}{INFORME FINAL DEL PROYECTO}}%
+}
+\fancyhead[R]{%
+    \includegraphics[height=2.56cm,keepaspectratio]{logo_equipo.png}%
+}
+
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\headrule}{}
+
+\fancyfoot[L]{\scriptsize \textcolor{GrisOscuro}{CasaScore (AlquilaPuno)}}
+\fancyfoot[C]{\small \thepage}
+\fancyfoot[R]{\scriptsize \textcolor{GrisOscuro}{Puno, Perú -- Semestre 2026-II}}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\setcounter{tocdepth}{1}
+\usepackage{multicol}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.1em}}
+\renewcommand*\l@part[2]{\addpenalty{-\@highpenalty}\vskip 0.6em\noindent{\bfseries\color{AzulUNA}#1\hfill #2}\par\nobreak\vskip 0.15em}
+\makeatother
+\newcommand{\parte}[2]{\clearpage\phantomsection\addcontentsline{toc}{part}{Parte #1.\ #2}%
+{\noindent\colorbox{AzulUNA}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{5pt}\color{white}\Large\bfseries PARTE #1 \quad\textcolor{DoradoFIEI}{\textbar}\quad #2\vspace{5pt}}}}\par\vspace{0.3cm}}
+
+\begin{document}
+\begin{center}
+    {\Large \textbf{\textcolor{AzulUNA}{INFORME FINAL DEL PROYECTO}}}\\[3pt]
+    {\normalsize \textbf{CasaScore (AlquilaPuno)}}\\[4pt]
+    \footnotesize \textbf{Fecha:} lunes 14/12/2026 (semana 17) \quad \textbar\quad \textbf{Versión:} 1.0 \quad \textbar\quad \textbf{Corte de cierre:} viernes 18/12/2026 (estimado)
+\end{center}
+
+{\renewcommand{\contentsname}{Índice}\footnotesize\begin{multicols}{2}\tableofcontents\end{multicols}}
+\clearpage
+\section{Resumen Ejecutivo}
+CasaScore es una app que ordena los cuartos en alquiler de Puno con un puntaje de 0 a 100, el \textbf{CASA SCORE}, según las prioridades de quien busca: precio, cercanía a su punto de referencia, seguridad, servicios y baño. El proyecto del semestre es la \textbf{fase 1} de un producto pensado para tres años o más. Se ejecutó del 31/08 al 18/12/2026 con 4 integrantes y 512 horas, y se cierra como \textbf{éxito parcial}: se entregó la app web con 8 de 9 funciones trabajando con una base de datos local, el motor se validó con 17 cuartos reales de compañeros y el expediente quedó completo. La publicación en la nube, los criterios nuevos del motor y la encuesta de satisfacción con la app pasan a la fase 2.
+
+\vspace{0.1cm}
+\begin{center}
+\begin{tikzpicture}
+\tile{0}{0}{Rama4}{FUNCIONES ENTREGADAS}{8 de 9}{la nube pasa a la fase 2}
+\tile{4.25}{0}{Rama4}{AVANCE AL CIERRE}{90.9\,\%}{EV S/ 10,100.62 de 11,108.07}
+\tile{8.5}{0}{SevMedia}{DESEMPEÑO}{CPI 0.95}{SPI 0.91 por lo diferido}
+\tile{12.75}{0}{SevMedia}{VALIDACIÓN DEL MOTOR}{9 de 17}{categorías iguales al inquilino}
+\tile{0}{-2.3}{AzulUNA}{INVERSIÓN}{S/ 11,108.07}{S/ 2,507.44 en efectivo}
+\tile{4.25}{-2.3}{AzulUNA}{RECUPERACIÓN}{3.6 años}{con el dinero de la app}
+\tile{8.5}{-2.3}{AzulUNA}{VAN A 10 AÑOS}{S/ 51,661}{región Puno; TIR 44.7\,\%}
+\tile{12.75}{-2.3}{AzulUNA}{DOCUMENTOS}{28 de 28}{expediente completo}
+\end{tikzpicture}
+\end{center}
+
+\Needspace{16\baselineskip}
+\subsection{Qué se Prometió y Qué se Entregó}
+{\small
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\textwidth}{@{}P{3.4cm} L L C{1.9cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{Compromiso} & \textbf{Meta del Acta} & \textbf{Resultado real} & \textbf{Estado} \\
+\midrule
+O1 Prototipo de la Unidad I & Ranking explicado; 7 pruebas del motor & Entregado el 09/10; hoy pasan 12 de 12 pruebas & \etiqueta{Rama4}{Cumplido} \\
+O2 MVP final & 9 funciones; datos en la nube & 8 de 9 funciones con base local; la nube pasa a la fase 2 & \etiqueta{SevMedia}{Parcial} \\
+O3 Satisfacción de arrendatarios & 80\,\% califica 4 o 5 & No se midió la satisfacción con la app; el piloto comparó el motor con 17 cuartos & \etiqueta{GrisOscuro}{Fase 2} \\
+O4 Publicación fácil & 5 propietarios en 10 min & No se hizo la prueba con propietarios & \etiqueta{GrisOscuro}{Fase 2} \\
+O5 Tiempo y presupuesto & SPI y CPI de 0.95 o más & CPI 0.95; SPI 0.91 porque S/ 1,007.44 de trabajo pasa a la fase 2 & \etiqueta{SevMedia}{Parcial} \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{0.1cm}
+{\small\noindent\textbf{Decisión propuesta al sponsor:} aceptar el cierre de la fase 1 con observaciones el 18/12/2026 y aprobar la fase 2 con cuatro trabajos: publicar la app en la nube, aplicar las mejoras del motor que salieron de la validación, medir la satisfacción con la app y hacer la prueba de publicación con propietarios.}
+
+\vspace{0.1cm}
+{\small\noindent\textbf{Cómo leer este informe.} Reúne en un solo documento todo lo hecho: requerimientos, viabilidad y retorno, planificación, producto, seguimiento, validación con el piloto, evaluación y cierre. Los valores de costo al cierre se estiman desde el último corte medido (06/11) con el avance real de cada paquete y el mismo rendimiento de costo; los demás documentos del proyecto están en el repositorio.}
+
+
+\parte{1}{Requerimientos y Objetivos}
+
+\section{El Proyecto en una Hoja}
+{\small
+\noindent\begin{tabularx}{\textwidth}{@{}P{3.4cm} L@{}}
+\toprule
+\textbf{Problema:} & En Puno, quien busca cuarto no sabe si el precio es justo, si el lugar es seguro ni qué reglas de convivencia tiene hasta que lo visita. \\
+\textbf{Producto:} & App que ordena los cuartos en alquiler con un puntaje de 0 a 100, el \textbf{CASA SCORE}, según precio, cercanía al punto que elige el arrendatario, seguridad, servicios y tipo de baño, y muestra siempre el desglose. \\
+\textbf{Clientes:} & Arrendatarios (estudiantes, trabajadores y familias) y propietarios de cuartos. \\
+\textbf{Sponsor:} & Team Sobrevivientes, que financia el gasto, aprueba los gates y es dueño del producto. Asesor: Ing. Renzo Apaza Cutipa. \\
+\textbf{Equipo:} & Clyde N. Paricahua Pari (Project Manager), Ruth K. Apaza Solis (Planificación), Eliseo Tarqui Ajahuana (Técnico) y Viviana M. Quisbert Quispe (Comunicación, Riesgos y Documentación). \\
+\textbf{Duración y esfuerzo:} & 16 semanas (31/08 al 18/12/2026); 8 h por semana por integrante; 512 h en total. \\
+\textbf{Enfoque:} & Híbrido: líneas base fijas de alcance, cronograma y costo; el software se construye en sprints de una semana con un tablero Scrum y Kanban. \\
+\textbf{Resultado:} & Fase 1 cerrada como éxito parcial: app web con 8 de 9 funciones en una base de datos local, motor validado con 17 cuartos reales y expediente de 28 documentos. La nube pasa a la fase 2. \\
+\textbf{Repositorio y tablero:} & \texttt{github.com/xClaIDx/ProyectoTics} y \texttt{github.com/users/xClaIDx/projects/1} \\
+\bottomrule
+\end{tabularx}
+}
+
+\section{Cifras Clave del Plan}
+\begin{center}
+\begin{tikzpicture}
+\tile{0}{0}{AzulUNA}{LÍNEA BASE (BAC)}{S/ 11,663.47}{presupuesto total S/ 12,829.82}
+\tile{4.25}{0}{AzulUNA}{ESFUERZO}{512 h}{5 ramas y 23 paquetes}
+\tile{8.5}{0}{AzulUNA}{REQUISITOS}{9 RF + 8 RNF}{8 de 9 entregados}
+\tile{12.75}{0}{AzulUNA}{PLAZO}{16 semanas}{75\,\% de terminar a tiempo}
+\tile{0}{-2.3}{Rama4}{VAN ECONÓMICO}{S/ 82,891}{a 3 años; B/C 8.46}
+\tile{4.25}{-2.3}{Rama4}{PAYBACK}{3.6 años}{financiero; económico 0.85}
+\tile{8.5}{-2.3}{Rama4}{VAN A 10 AÑOS}{S/ 51,661}{financiero, región Puno}
+\tile{12.75}{-2.3}{Rama4}{GASTO EN EFECTIVO}{S/ 2,507.44}{S/ 626.86 por integrante}
+\end{tikzpicture}
+\end{center}
+
+\Needspace{16\baselineskip}
+\section{Jerarquía de Objetivos}
+Los objetivos se ordenan en tres niveles: el \textbf{alto} dice para qué existe el proyecto, el \textbf{intermedio} dice qué resultados entrega y el \textbf{bajo} dice qué se logra en cada iteración. Cada nivel tiene un indicador medible y un medio para verificarlo. La última columna muestra el resultado al cierre.
+
+\vspace{0.1cm}
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\noindent\begin{tabularx}{\textwidth}{@{}P{1.75cm} L P{3.4cm} P{2.1cm} C{1.0cm} C{1.9cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{Nivel} & \textbf{Objetivo} & \textbf{Indicador y meta} & \textbf{Se verifica con} & \textbf{Fecha} & \textbf{Resultado} \\
+\midrule
+\rowcolor{AzulUNA!12}\textbf{Alto}\newline fin & Contribuir a que los arrendatarios de la región Puno encuentren cuartos seguros, a precio justo y con reglas claras. & Ahorro de S/ 41.64 por arrendatario al año; 70\,\% de usuarios encuentra cuarto. & Encuesta anual a usuarios & 2027--2029 & \etiqueta{GrisOscuro}{Desde 2027} \\
+\rowcolor{AzulUNA!12}\textbf{Alto}\newline propósito & CasaScore validado con clientes reales y operando en la nube al cerrar 2026. & 80\,\% de satisfacción en el piloto; MVP en la nube; acta firmada. & Encuesta, URL del MVP y acta & 18/12 & \etiqueta{SevMedia}{Parcial} \\
+\midrule
+\textbf{Intermedio}\newline O1 & MVP de la Unidad I con motor y ranking explicado. & Ranking en 250 ms o menos; 7 de 7 pruebas del motor. & Informe de validación & 09/10 & \etiqueta{Rama4}{Cumplido} \\
+\textbf{Intermedio}\newline O2 & MVP final con registro, punto de referencia y nube. & RF-01 a RF-09 aceptados; 0 errores críticos. & Casos de prueba y PR & 04/12 & \etiqueta{SevMedia}{8 de 9} \\
+\textbf{Intermedio}\newline O3 & Satisfacción de los arrendatarios del piloto. & 80\,\% o más de 10 arrendatarios califica 4 o 5. & Encuesta del piloto & 27/11 & \etiqueta{GrisOscuro}{Fase 2} \\
+\textbf{Intermedio}\newline O4 & Publicación fácil para los propietarios. & 5 propietarios publican en 10 min o menos. & Registro del piloto & 27/11 & \etiqueta{GrisOscuro}{Fase 2} \\
+\textbf{Intermedio}\newline O5 & Terminar dentro del tiempo y del presupuesto. & SPI y CPI de 0.95 o más; efectivo de S/ 2,507.44 o menos. & Informe de desempeño & 18/12 & \etiqueta{SevMedia}{CPI 0.95} \\
+\midrule
+\textbf{Bajo} & Objetivo de cada sprint (tabla de la Parte 4) y criterio de aceptación de cada paquete de la EDT. & Tarjeta en Hecho con evidencia y horas. & Tablero de GitHub & Semanal & 12 sprints \\
+\bottomrule
+\end{tabularx}
+}
+
+
+\Needspace{14\baselineskip}
+\section{Requisitos del MVP}
+{\footnotesize
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\textwidth}{@{}C{1.1cm} P{3.2cm} L C{1.9cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{Código} & \textbf{Requisito} & \textbf{Qué hace la app} & \textbf{Al cierre} \\
+\midrule
+RF-01 & Registro e inicio de sesión & Cuentas de arrendatario y propietario; cada rol ve sus opciones. & \etiqueta{Rama4}{Hecho (local)} \\
+RF-02 & Publicación de cuartos & Formulario en 5 pasos con 4 fotos obligatorias. & \etiqueta{Rama4}{Hecho} \\
+RF-03 & Punto de referencia & Distancia y tiempo a pie desde el punto marcado en el mapa. & \etiqueta{Rama4}{Hecho} \\
+RF-04 & Prioridades & Pesos de 0 a 5 para precio, cercanía, seguridad, servicios y baño. & \etiqueta{Rama4}{Hecho} \\
+RF-05 & Normalización 0--100 & Cada criterio a una escala común (S/ 140 da 100; S/ 850 da 0). & \etiqueta{Rama4}{Hecho} \\
+RF-06 & CASA SCORE y ranking & Promedio ponderado, bonificaciones y penalizaciones, de 0 a 100. & \etiqueta{Rama4}{Hecho} \\
+RF-07 & Explicación del puntaje & Desglose de los 5 criterios, bonificaciones y penalizaciones. & \etiqueta{Rama4}{Hecho} \\
+RF-08 & Perfil y mis cuartos & Prioridades guardadas, favoritos; editar u ocultar cuartos. & \etiqueta{Rama4}{Hecho} \\
+RF-09 & Datos en la nube & Usuarios, cuartos y preferencias en PostgreSQL local; publicarlos en la nube pasa a la fase 2. & \etiqueta{GrisOscuro}{Fase 2} \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{0.1cm}
+{\footnotesize\noindent\textbf{No funcionales cumplidos:} ranking en menos de 250 ms con 500 cuartos; contraseñas cifradas; cada propietario solo edita sus cuartos; 100\,\% de puntajes con desglose; datos del piloto anonimizados (Ley N.\textsuperscript{o} 29733). \textbf{A la fase 2:} Android, HTTPS en la nube y publicar en 10 minutos medido con propietarios.}
+
+
+\begin{hojah}{Diagrama Cliente--Servicio}
+\begin{grande}
+\begin{tikzpicture}[fl]
+\node[actor=AzulUNA, minimum width=6.6cm, minimum height=3.2cm, font=\Large] (cs) at (0,0) {\textbf{CasaScore}\\[2pt]{\normalsize ranking de cuartos con}\\{\normalsize puntaje explicado de 0 a 100}};
+\node[actor=Rama4, minimum width=4.6cm, minimum height=2.4cm] (arr) at (-11.6,0.0) {\textbf{Arrendatario}\\{\small estudiante, trabajador}\\{\small o familia}};
+\node[actor=DoradoFIEI, minimum width=4.6cm, minimum height=2.4cm] (pro) at (11.6,0.0) {\textbf{Propietario}\\{\small dueño de uno o}\\{\small más cuartos}};
+\node[actor=Rama5, minimum width=4.2cm, minimum height=1.5cm] (sb) at (-4.6,-5.0) {\textbf{PostgreSQL}\\{\small cuentas, cuartos y fotos}};
+\node[actor=GrisOscuro, minimum width=4.2cm, minimum height=1.5cm] (osm) at (0,-5.0) {\textbf{OpenStreetMap}\\{\small mapa de Puno}};
+\node[actor=RaciR, minimum width=4.2cm, minimum height=1.5cm] (eq) at (4.6,-5.0) {\textbf{Team Sobrevivientes}\\{\small soporte y moderación}};
+\draw[fle, Rama4] ([yshift=0.7cm]arr.east) -- node[above, font=\normalsize, align=center]{prioridades (pesos 0 a 5)\\y punto de referencia} ([yshift=0.7cm]cs.west);
+\draw[fle, Rama4] ([yshift=-0.7cm]cs.west) -- node[below, font=\normalsize, align=center]{ranking, desglose del puntaje,\\4 fotos y contacto} ([yshift=-0.7cm]arr.east);
+\draw[fle, DoradoFIEI!80!black] ([yshift=0.7cm]pro.west) -- node[above, font=\normalsize, align=center]{datos del cuarto, 4 fotos\\y condiciones de convivencia} ([yshift=0.7cm]cs.east);
+\draw[fle, DoradoFIEI!80!black] ([yshift=-0.7cm]cs.east) -- node[below, font=\normalsize, align=center]{publicación visible e\\inquilinos interesados} ([yshift=-0.7cm]pro.west);
+\draw[<->, line width=1.1pt, Rama5, >=Stealth] (cs.south west) -- node[etq, left=2pt]{API} (sb.north);
+\draw[<->, line width=1.1pt, GrisOscuro, >=Stealth] (cs.south) -- node[etq, right=2pt]{teselas} (osm.north);
+\draw[<->, line width=1.1pt, RaciR, >=Stealth] (cs.south east) -- node[etq, right=2pt]{mejoras} (eq.north);
+\draw[<->, line width=1.1pt, dashed, GrisOscuro, >=Stealth] (arr.north) to[out=50, in=130] node[above, font=\normalsize, fill=white]{visita, acuerdo y pago del alquiler (fuera de la app)} (pro.north);
+\end{tikzpicture}
+\end{grande}
+\vspace{0.2cm}
+{\large\noindent\textbf{Propuesta de valor:} el arrendatario compara cuartos con un mismo criterio y conoce las reglas antes de visitar; el propietario publica en 10 minutos y llega a inquilinos que ya saben lo que ofrece. Ningún pago cambia la posición de un cuarto.}
+\end{hojah}
+
+\begin{hojah}{Mapa del Servicio: Buscar y Elegir un Cuarto}
+\begin{grande}
+\begin{tikzpicture}[font=\small]
+\def\W{3.15}
+\foreach \i/\t in {0/Ingresa,1/Elige prioridades,2/Marca su punto,3/Revisa el ranking,4/Abre el detalle,5/Contacta,6/Visita y alquila} {
+  \node[draw=AzulUNA, fill=AzulUNA, text=white, font=\small\bfseries, text width=2.8cm, align=center, minimum height=0.9cm] at (2.6+\i*\W,0) {\t};}
+\foreach \y/\l/\c in {-1.75/{Acciones del\\arrendatario}/Rama4, -4.15/{Lo que ve\\en la app}/AzulUNA, -6.55/{Procesos\\internos}/DoradoFIEI, -8.95/{Soporte}/Rama5} {
+  \node[draw=\c, fill=\c!15, font=\normalsize\bfseries, text width=2.0cm, align=center, minimum height=2.1cm] at (0,\y) {\l};}
+\newcommand{\cel}[3]{\node[draw=gray!50, fill=white, text width=2.85cm, align=center, minimum height=2.1cm] at (2.6+#1*\W,#2) {#3};}
+\cel{0}{-1.75}{Crea su cuenta o inicia sesión}
+\cel{1}{-1.75}{Mueve los pesos de 0 a 5}
+\cel{2}{-1.75}{Marca la UNA, su trabajo u otro lugar}
+\cel{3}{-1.75}{Compara puntajes y filtra}
+\cel{4}{-1.75}{Mira 4 fotos y el desglose}
+\cel{5}{-1.75}{Escribe al propietario}
+\cel{6}{-1.75}{Acuerda y paga fuera de la app}
+\cel{0}{-4.15}{Pantalla de ingreso por rol}
+\cel{1}{-4.15}{Panel de prioridades y perfiles rápidos}
+\cel{2}{-4.15}{Mapa con lugares de Puno}
+\cel{3}{-4.15}{Lista ordenada con su CASA SCORE}
+\cel{4}{-4.15}{Detalle con bonos, penalidades y mapa}
+\cel{5}{-4.15}{Botón de WhatsApp}
+\cel{6}{-4.15}{--}
+\cel{0}{-6.55}{Valida correo y contraseña; crea la sesión}
+\cel{1}{-6.55}{Guarda las preferencias}
+\cel{2}{-6.55}{Haversine y tiempo a pie}
+\cel{3}{-6.55}{Motor CASA SCORE ordena}
+\cel{4}{-6.55}{Explica cada criterio}
+\cel{5}{-6.55}{Registra el interés}
+\cel{6}{-6.55}{--}
+\cel{0}{-8.95}{API con contraseña cifrada}
+\cel{1}{-8.95}{Base de datos PostgreSQL}
+\cel{2}{-8.95}{OpenStreetMap}
+\cel{3}{-8.95}{Cuartos activos del propietario}
+\cel{4}{-8.95}{Fotos en el almacenamiento}
+\cel{5}{-8.95}{Propietario}
+\cel{6}{-8.95}{Propietario}
+\draw[RaciR, line width=1.3pt, dashed] (-1.1,-2.95) -- (23.0,-2.95) node[right, font=\small\bfseries, text=RaciR, align=left]{línea de\\interacción};
+\draw[RaciR, line width=1.3pt, dashed] (-1.1,-5.35) -- (23.0,-5.35) node[right, font=\small\bfseries, text=RaciR, align=left]{línea de\\visibilidad};
+\foreach \i in {0,...,5} {\draw[->, >=Stealth, thick, AzulUNA] (2.6+\i*\W+1.5,0) -- (2.6+\i*\W+\W-1.5,0);}
+\end{tikzpicture}
+\end{grande}
+\vspace{0.3cm}
+{\large\noindent \textbf{Concepto.} El mapa del servicio (\textit{service blueprint}) muestra un recorrido del cliente en cuatro capas: lo que hace el cliente, lo que ve, lo que el sistema hace por detrás y quién da soporte. La línea de interacción separa al cliente de la app; la línea de visibilidad separa lo que el cliente ve de lo que no ve. Sirve para encontrar dónde puede fallar la experiencia: por ejemplo, si el motor no responde, el arrendatario no ve el ranking.}
+\end{hojah}
+
+\begin{hojah}{Diagrama de Flujo: el Arrendatario Busca un Cuarto}
+\begin{grande}
+\begin{tikzpicture}[fl]
+\node[term] (ini) {Inicio};
+\node[dec, right=of ini] (cta) {Tiene cuenta?};
+\node[proc=3.0cm, above=1.0cm of cta] (reg) {Crear cuenta como arrendatario};
+\node[proc=3.0cm, right=1.2cm of cta] (ses) {Iniciar sesión};
+\node[dec, right=1.2cm of ses] (pri) {Tiene prioridades guardadas?};
+\node[proc=3.2cm, above=1.0cm of pri] (pes) {Elegir pesos de 0 a 5 y marcar el punto};
+\node[proc=3.2cm, right=1.2cm of pri] (cal) {Calcular el CASA SCORE de cada cuarto};
+\node[proc=3.2cm, below=1.4cm of cal] (lis) {Ver la lista ordenada de mayor a menor};
+\node[dec, left=1.2cm of lis] (int) {Le interesa un cuarto?};
+\node[proc=3.2cm, left=1.2cm of int] (aju) {Ajustar filtros, pesos o punto};
+\node[proc=3.2cm, below=1.4cm of int] (det) {Ver el detalle: 4 fotos y desglose};
+\node[dec, right=1.2cm of det] (vis) {Quiere visitarlo?};
+\node[proc=3.2cm, right=1.2cm of vis] (wsp) {Contactar al propietario por WhatsApp};
+\node[term, below=1.0cm of wsp] (fin) {Fin};
+\draw[fle] (ini) -- (cta);
+\draw[fle] (cta) -- node[etq, above]{sí} (ses);
+\draw[fle] (cta) -- node[etq, left]{no} (reg);
+\draw[fle] (reg) -| (ses);
+\draw[fle] (ses) -- (pri);
+\draw[fle] (pri) -- node[etq, above]{sí} (cal);
+\draw[fle] (pri) -- node[etq, left]{no} (pes);
+\draw[fle] (pes) -| (cal);
+\draw[fle] (cal) -- (lis);
+\draw[fle] (lis) -- (int);
+\draw[fle] (int) -- node[etq, above]{no} (aju);
+\draw[fle] (aju) |- ([yshift=-0.35cm]cal.west);
+\draw[fle] (int) -- node[etq, right]{sí} (det);
+\draw[fle] (det) -- (vis);
+\draw[fle] (vis) -- node[etq, above]{sí} (wsp);
+\draw[fle] (vis.south) |- ++(0,-0.7) -| node[etq, pos=0.25, below]{no, volver a la lista} ([xshift=-0.6cm]lis.south);
+\draw[fle] (wsp) -- (fin);
+\end{tikzpicture}
+\end{grande}
+\vspace{0.3cm}
+{\large\noindent \textbf{Concepto.} Un diagrama de flujo representa un proceso paso a paso: el óvalo marca el inicio y el fin, el rectángulo una acción y el rombo una decisión con dos salidas (sí o no). Este flujo es la base de las pruebas de aceptación: cada camino del diagrama es un caso que el piloto debe recorrer sin errores.}
+\end{hojah}
+
+\begin{hojah}{Diagrama de Flujo: el Propietario Publica un Cuarto}
+\begin{grande}
+\begin{tikzpicture}[fl]
+\node[term] (ini) {Inicio};
+\node[proc=3.0cm, right=of ini] (ses) {Iniciar sesión como propietario};
+\node[proc=3.0cm, right=of ses] (p1) {Paso 1: datos básicos\\{\small precio, área, baño}};
+\node[proc=3.0cm, right=of p1] (p2) {Paso 2: servicios y seguridad};
+\node[proc=3.0cm, right=of p2] (p3) {Paso 3: condiciones de convivencia};
+\node[proc=3.0cm, below=1.6cm of p3] (p4) {Paso 4: ubicación en el mapa};
+\node[proc=3.0cm, left=of p4] (p5) {Paso 5: 4 fotos\\{\small fachada, habitación, baño, ventana}};
+\node[dec=2.6cm, left=of p5] (ok) {Datos obligatorios completos?};
+\node[proc=3.0cm, below=1.4cm of ok] (fal) {Marcar los campos que faltan};
+\node[proc=3.0cm, left=of ok] (pre) {Vista previa del puntaje};
+\node[proc=3.0cm, below=1.4cm of pre] (pub) {Publicar: el cuarto entra al ranking};
+\node[dec=2.4cm, right=4.6cm of pub, yshift=-2.6cm] (cam) {Cambió algo?};
+\node[proc=3.0cm, right=1.2cm of cam] (mis) {Editar u ocultar en Mis cuartos};
+\node[term, left=1.2cm of cam] (fin) {Fin};
+\draw[fle] (ini) -- (ses);
+\draw[fle] (ses) -- (p1);
+\draw[fle] (p1) -- (p2);
+\draw[fle] (p2) -- (p3);
+\draw[fle] (p3) -- (p4);
+\draw[fle] (p4) -- (p5);
+\draw[fle] (p5) -- (ok);
+\draw[fle] (ok) -- node[etq, above]{sí} (pre);
+\draw[fle] (ok) -- node[etq, right]{no} (fal);
+\draw[fle] (fal) -| (p5);
+\draw[fle] (pre) -- (pub);
+\draw[fle] (pub) |- (cam);
+\draw[fle] (cam) -- node[etq, above]{sí} (mis);
+\draw[fle] (cam) -- node[etq, above]{no} (fin);
+\end{tikzpicture}
+\end{grande}
+\vspace{0.3cm}
+{\large\noindent Sin un dato obligatorio no se puede avanzar al siguiente paso. El borrador se guarda solo, las fotos se comprimen antes de subirlas y ocultar las condiciones de convivencia resta 25 puntos.}
+\end{hojah}
+
+\begin{hojah}{Diagrama de Flujo: Cálculo del CASA SCORE}
+\begin{grande}
+\begin{tikzpicture}[fl]
+\node[term] (ini) {Inicio};
+\node[dato=3.6cm, right=of ini] (in) {Cuartos activos, 5 pesos $w_i$ y punto de referencia};
+\node[proc=3.6cm, right=of in] (cu) {Tomar el siguiente cuarto};
+\node[proc=3.8cm, right=of cu] (geo) {Distancia $d$ (Haversine) y tiempo $t = 1.3\,d/80$ min};
+\node[proc=3.8cm, below=1.3cm of geo] (nor) {Normalizar 0--100: precio, cercanía, seguridad, servicios y baño};
+\node[proc=3.6cm, left=of nor] (base) {Base $= \dfrac{\sum w_i N_i}{\sum w_i}$};
+\node[proc=3.6cm, left=of base] (bon) {Sumar bonos: luz +8, entrada libre +5, 16 m$^2$ +4};
+\node[proc=3.6cm, below=1.3cm of bon] (pen) {Restar penalidades; ocultar condiciones $-25$};
+\node[proc=3.6cm, right=of pen] (lim) {Limitar a 0--100 y guardar el desglose};
+\node[dec=2.4cm, right=of lim] (mas) {Quedan cuartos?};
+\node[proc=3.4cm, right=of mas] (ord) {Ordenar de mayor a menor};
+\node[term, below=0.9cm of ord] (fin) {Mostrar ranking};
+\draw[fle] (ini) -- (in);
+\draw[fle] (in) -- (cu);
+\draw[fle] (cu) -- (geo);
+\draw[fle] (geo) -- (nor);
+\draw[fle] (nor) -- (base);
+\draw[fle] (base) -- (bon);
+\draw[fle] (bon) -- (pen);
+\draw[fle] (pen) -- (lim);
+\draw[fle] (lim) -- (mas);
+\draw[fle] (mas) -- node[etq, above]{no} (ord);
+\draw[fle] (mas.north) -- node[etq, right]{sí} ++(0,1.2) -| ([xshift=0.5cm]cu.south);
+\draw[fle] (ord) -- (fin);
+\end{tikzpicture}
+\end{grande}
+\vspace{0.3cm}
+{\large\noindent Con 500 cuartos el cálculo toma pocos milisegundos (meta: 250 ms). El motor es el mismo en la app y en la API, y lo verifican 7 pruebas automáticas.}
+\end{hojah}
+
+\begin{hojah}{UML: Diagrama de Casos de Uso}
+\begin{grande}
+\begin{tikzpicture}[>=Stealth, cu/.style={ellipse, draw=AzulUNA, fill=AzulClaro, line width=1pt, align=center, font=\normalsize, minimum width=4.4cm, minimum height=1.2cm, inner sep=1pt}]
+\newcommand{\monito}[3]{\begin{scope}[shift={(#1)}, line width=1.4pt, draw=#3]
+\draw (0,0.9) circle (0.3); \draw (0,0.6) -- (0,-0.3); \draw (-0.5,0.3) -- (0.5,0.3); \draw (0,-0.3) -- (-0.4,-1.0); \draw (0,-0.3) -- (0.4,-1.0);
+\node[font=\large\bfseries, text=#3, below] at (0,-1.05) {#2};\end{scope}}
+\draw[line width=1.4pt, AzulUNA, rounded corners=8pt] (-6.8,-7.6) rectangle (6.8,6.4);
+\node[font=\Large\bfseries, text=AzulUNA, anchor=north west] at (-6.6,6.3) {Sistema CasaScore};
+\node[cu] (u1) at (0,5.0) {Registrarse e iniciar sesión};
+\node[cu] (u2) at (-3.4,3.2) {Definir prioridades};
+\node[cu] (u3) at (-3.4,1.6) {Marcar punto de referencia};
+\node[cu] (u4) at (-3.4,0.0) {Ver ranking};
+\node[cu, fill=DoradoFIEI!15, draw=DoradoFIEI] (u5) at (1.2,-1.3) {Calcular CASA SCORE};
+\node[cu] (u6) at (-3.4,-2.2) {Ver detalle y desglose};
+\node[cu] (u7) at (-3.4,-3.9) {Guardar favorito};
+\node[cu] (u8) at (-3.4,-5.6) {Contactar por WhatsApp};
+\node[cu] (u9) at (3.4,2.4) {Publicar cuarto};
+\node[cu] (u10) at (3.4,0.6) {Subir 4 fotos};
+\node[cu] (u11) at (3.4,-3.0) {Ver vista previa del puntaje};
+\node[cu] (u12) at (3.4,-5.0) {Editar u ocultar cuarto};
+\monito{-10.0,1.2}{Arrendatario}{Rama4}
+\monito{10.0,-0.6}{Propietario}{DoradoFIEI!80!black}
+\monito{10.0,4.6}{Base de datos}{Rama5}
+\foreach \u in {u1,u2,u3,u4,u6,u7,u8} {\draw[line width=0.9pt, Rama4] (-9.5,1.2) -- (\u.west);}
+\foreach \u in {u1,u9,u12} {\draw[line width=0.9pt, DoradoFIEI!80!black] (9.5,-0.6) -- (\u.east);}
+\draw[line width=0.9pt, Rama5] (9.5,4.6) -- (u1.east);
+\draw[->, dashed, thick] (u4.east) -- node[etq, sloped, above, pos=0.55]{\guillemotleft include\guillemotright} (u5.north west);
+\draw[->, dashed, thick] (u9) -- node[etq, right]{\guillemotleft include\guillemotright} (u10);
+\draw[->, dashed, thick] (u11) -- node[etq, right]{\guillemotleft extend\guillemotright} (u9.south east);
+\draw[->, dashed, thick] (u6.east) -- node[etq, sloped, below, pos=0.55]{\guillemotleft include\guillemotright} (u5.south west);
+\end{tikzpicture}
+\end{grande}
+\vspace{0.3cm}
+{\large\noindent \textbf{Concepto.} El diagrama de casos de uso de UML muestra qué puede hacer cada actor con el sistema, sin entrar en cómo se programa. \guillemotleft include\guillemotright\ indica un paso que siempre ocurre dentro de otro (ver el ranking siempre calcula el CASA SCORE); \guillemotleft extend\guillemotright\ indica un paso opcional (la vista previa del puntaje al publicar).}
+\end{hojah}
+\parte{2}{Viabilidad, Presupuesto y Retorno}
+\section{Retorno de la Inversión en una Página}
+\begin{center}
+\begin{tikzpicture}
+\tile{0}{0}{AzulUNA}{SE INVIERTE}{S/ 11,108.07}{S/ 2,507.44 en efectivo}
+\tile{4.25}{0}{Rama4}{SE RECUPERA EN}{3.6 años}{con el dinero de la app}
+\tile{8.5}{0}{Rama4}{GANA DESDE}{2028}{ingresos mayores que costos}
+\tile{12.75}{0}{Rama4}{DEJA EN 10 AÑOS}{S/ 111,497}{acumulado, sin descontar}
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.1cm}
+\begin{center}
+\input{graf_retorno.tex}
+\end{center}
+{\scriptsize\noindent Dinero acumulado de la app en la región Puno (soles): inversión del semestre, más ingresos y menos costos de operación de cada año. \textcolor{RaciR}{\rule{8pt}{8pt}}~todavía en pérdida \quad \textcolor{Rama4}{\rule{8pt}{8pt}}~inversión recuperada.}
+
+\vspace{0.15cm}
+{\small
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\textwidth}{@{}P{3.8cm} C{2.3cm} L@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{Indicador} & \textbf{Resultado} & \textbf{Qué significa} \\
+\midrule
+Payback financiero & 3.6 años & En 2030 la app ya devolvió todo lo invertido con su propio dinero. \\
+VAN financiero a 10 años & S/ 51,661 & Traído a hoy con una tasa de 10\,\%, el proyecto crea S/ 51,661 más de lo invertido. \\
+TIR financiera & 44.7\,\% & Rinde mucho más que el 10\,\% que pediríamos a una inversión. \\
+Payback económico & 0.85 años & Sumando el ahorro de los arrendatarios, el beneficio supera la inversión antes del primer año. \\
+Relación beneficio/costo (3 años) & 8.46 & Por cada sol invertido vuelven 8.46 soles de beneficio económico. \\
+Si se expande a otras ciudades & VAN S/ 123,772 & Duplica el valor, pero exige difusión y moderación en cada ciudad. \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{0.1cm}
+{\small\noindent\textbf{Para exponer en un minuto.} El semestre costó S/ 11,108.07, de los cuales S/ 2,507.44 salieron del bolsillo del equipo y el resto es tiempo y equipos valorizados. La app cobra S/ 5 al mes por cuarto publicado y vende publicidad. El primer año pierde S/ 1,457 porque recién tiene 500 usuarios; desde 2028 gana más de lo que gasta, en 2030 recupera la inversión y en 10 años acumula S/ 111,497. Para los arrendatarios el beneficio llega desde el primer año: S/ 41.64 de ahorro por persona.}
+
+
+\begin{hojah}{Presupuesto: de la Estimación al Presupuesto Total}
+\begin{grande}
+\begin{tikzpicture}[font=\large]
+\def\s{0.00085}
+\foreach \v/\l in {0/0,2/2\,000,4/4\,000,6/6\,000,8/8\,000,10/10\,000,12/12\,000} {\draw[gray!25] (0,\v*1000*\s) -- (23,\v*1000*\s); \node[anchor=east, font=\normalsize] at (-0.1,\v*1000*\s) {\l};}
+\draw[line width=0.8pt] (0,0) -- (23,0);
+\newcommand{\barra}[6]{\fill[#5] (#1,#2*\s) rectangle (#1+2.6,#3*\s); \node[font=\normalsize\bfseries, above] at (#1+1.3,#3*\s) {#4}; \node[font=\normalsize, text width=3.0cm, align=center, below] at (#1+1.3,-0.1) {#6};}
+\barra{0.4}{0}{7681.40}{7,681.40}{Rama2}{Personal: 512 h con EsSalud}
+\barra{3.6}{7681.40}{8600.63}{919.23}{Rama3}{Depreciación de equipos}
+\barra{6.8}{8600.63}{11108.07}{2,507.44}{DoradoFIEI}{Gasto en efectivo}
+\barra{10.0}{0}{11108.07}{11,108.07}{AzulUNA}{Estimación de costos}
+\barra{13.2}{11108.07}{11663.47}{555.40}{SevMedia}{Contingencia (7 riesgos)}
+\barra{16.4}{0}{11663.47}{11,663.47}{AzulUNA}{Línea base (BAC)}
+\barra{19.6}{11663.47}{12829.82}{1,166.35}{RaciR}{Reserva de gestión (10\,\%)}
+\draw[dashed, gray] (3.0,7681.40*\s) -- (3.6,7681.40*\s); \draw[dashed, gray] (6.2,8600.63*\s) -- (6.8,8600.63*\s);
+\draw[dashed, gray] (12.6,11108.07*\s) -- (13.2,11108.07*\s); \draw[dashed, gray] (19.0,11663.47*\s) -- (19.6,11663.47*\s);
+\node[draw=RaciR, line width=1.3pt, fill=white, font=\large\bfseries, align=center] at (21.0,6.5) {Presupuesto total\\S/ 12,829.82};
+\end{tikzpicture}
+\end{grande}
+\vspace{0.2cm}
+{\large\noindent La contingencia cubre los riesgos conocidos y la usa el Project Manager; la reserva de gestión cubre lo imprevisto y solo se libera con un cambio aprobado por el sponsor. De los S/ 12,829.82, solo S/ 2,507.44 salen del bolsillo del equipo; el resto valoriza el tiempo y los equipos.}
+\end{hojah}
+
+\begin{hojah}{Costo por Integrante}
+\begin{minipage}[c]{8.8cm}
+\begin{adjustbox}{width=\linewidth}
+\begin{tikzpicture}[font=\large]
+\draw[gray!25] (0,0.000) -- (14,0.000); \node[anchor=east, font=\normalsize] at (-0.1,0.000) {0};
+\draw[gray!25] (0,4.200) -- (14,4.200); \node[anchor=east, font=\normalsize] at (-0.1,4.200) {1,000};
+\draw[gray!25] (0,8.400) -- (14,8.400); \node[anchor=east, font=\normalsize] at (-0.1,8.400) {2,000};
+\draw[gray!25] (0,12.600) -- (14,12.600); \node[anchor=east, font=\normalsize] at (-0.1,12.600) {3,000};
+\fill[Rama2] (0.60,0.000) rectangle (2.80,7.629);
+\fill[Rama3] (0.60,7.629) rectangle (2.80,9.488);
+\fill[Rama5] (0.60,9.488) rectangle (2.80,10.393);
+\fill[Rama4] (0.60,10.393) rectangle (2.80,13.025);
+\node[font=\large\bfseries, above] at (1.70,13.025) {3,101.30};
+\node[font=\normalsize\bfseries, below] at (1.70,-0.1) {Clyde};
+\fill[Rama2] (4.00,0.000) rectangle (6.20,6.102);
+\fill[Rama3] (4.00,6.102) rectangle (6.20,7.589);
+\fill[Rama5] (4.00,7.589) rectangle (6.20,8.494);
+\fill[Rama4] (4.00,8.494) rectangle (6.20,11.127);
+\node[font=\large\bfseries, above] at (5.10,11.127) {2,649.17};
+\node[font=\normalsize\bfseries, below] at (5.10,-0.1) {Ruth};
+\fill[Rama2] (7.40,0.000) rectangle (9.60,6.715);
+\fill[Rama3] (7.40,6.715) rectangle (9.60,8.351);
+\fill[Rama5] (7.40,8.351) rectangle (9.60,9.498);
+\fill[Rama4] (7.40,9.498) rectangle (9.60,12.131);
+\node[font=\large\bfseries, above] at (8.50,12.131) {2,888.34};
+\node[font=\normalsize\bfseries, below] at (8.50,-0.1) {Eliseo};
+\fill[Rama2] (10.80,0.000) rectangle (13.00,5.494);
+\fill[Rama3] (10.80,5.494) rectangle (13.00,6.833);
+\fill[Rama5] (10.80,6.833) rectangle (13.00,7.738);
+\fill[Rama4] (10.80,7.738) rectangle (13.00,10.371);
+\node[font=\large\bfseries, above] at (11.90,10.371) {2,469.26};
+\node[font=\normalsize\bfseries, below] at (11.90,-0.1) {Viviana};
+\end{tikzpicture}
+\end{adjustbox}
+{\small \textcolor{Rama2}{\rule{9pt}{9pt}}~128 h regulares \quad \textcolor{Rama3}{\rule{9pt}{9pt}}~24 h extra\\ \textcolor{Rama5}{\rule{9pt}{9pt}}~Equipos \quad \textcolor{Rama4}{\rule{9pt}{9pt}}~Efectivo}
+\end{minipage}\hfill
+\begin{minipage}[c]{14.4cm}
+{\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\linewidth}{@{}L P{2.3cm} Q{0.8cm} Q{1.4cm} Q{1.3cm} Q{1.2cm} Q{1.3cm} Q{1.5cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{Integrante} & \textbf{Rol} & \textbf{S/ h} & \textbf{128 h} & \textbf{Extra} & \textbf{Equipos} & \textbf{Efectivo} & \textbf{Total} \\
+\midrule
+Clyde N. Paricahua Pari & Project Manager & 14.19 & 1,816.32 & 442.73 & 215.39 & 626.86 & \textbf{3,101.30} \\
+Ruth K. Apaza Solis & Analista de Planificación & 11.35 & 1,452.80 & 354.12 & 215.39 & 626.86 & \textbf{2,649.17} \\
+Eliseo Tarqui Ajahuana & Especialista Técnico & 12.49 & 1,598.72 & 389.69 & 273.07 & 626.86 & \textbf{2,888.34} \\
+Viviana M. Quisbert Quispe & Gestora de Comunicación & 10.22 & 1,308.16 & 318.86 & 215.38 & 626.86 & \textbf{2,469.26} \\
+\midrule
+\rowcolor{white}\textbf{Total} & 512 h & & \textbf{6,176.00} & \textbf{1,505.40} & \textbf{919.23} & \textbf{2,507.44} & \textbf{11,108.07} \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{0.25cm}
+{\normalsize\noindent\textbf{Cómo se calcula.} Tarifa por hora $=$ sueldo de mercado $/$ 192 h $\times$ 1.09 (EsSalud). Cada integrante dedica 128 horas regulares y 24 horas extra en 6 jornadas nocturnas (sobretasa de 25\,\% y 35\,\%). Los equipos son la depreciación de su laptop al 25\,\% anual (y del celular de pruebas para el Especialista Técnico). Las horas y los equipos se \textbf{valorizan}: no se pagan, pero muestran cuánto cuesta realmente el proyecto. El \textbf{efectivo} sí sale del bolsillo: S/ 626.86 por integrante para alimentación, salud, servicios, transporte, licencia y piloto.}
+\end{minipage}
+\end{hojah}
+
+\begin{hojah}{Ingresos de la App a 10 Años: Región Puno}
+\begin{grande}[10.6cm]
+\begin{tikzpicture}[font=\large]
+\draw[gray!25] (0,0.000) -- (22.4,0.000); \node[anchor=east, font=\normalsize] at (-0.1,0.000) {0};
+\draw[gray!25] (0,2.600) -- (22.4,2.600); \node[anchor=east, font=\normalsize] at (-0.1,2.600) {10,000};
+\draw[gray!25] (0,5.200) -- (22.4,5.200); \node[anchor=east, font=\normalsize] at (-0.1,5.200) {20,000};
+\draw[gray!25] (0,7.800) -- (22.4,7.800); \node[anchor=east, font=\normalsize] at (-0.1,7.800) {30,000};
+\draw[gray!25] (0,10.400) -- (22.4,10.400); \node[anchor=east, font=\normalsize] at (-0.1,10.400) {40,000};
+\fill[Rama2] (0.40,0.0000) rectangle (1.90,0.5850);
+\fill[RaciR] (0.40,0.5850) rectangle (1.90,0.6654);
+\fill[DoradoFIEI] (0.40,0.6654) rectangle (1.90,0.8994);
+\fill[Rama4] (0.40,0.8994) rectangle (1.90,0.9187);
+\fill[Rama5] (0.40,0.9187) rectangle (1.90,0.9295);
+\node[font=\large\bfseries, above] at (1.15,0.9295) {3,575};
+\node[font=\normalsize\bfseries, below] at (1.15,-0.05) {2027};
+\node[font=\normalsize, below] at (1.15,-0.5) {500 usu.};
+\fill[Rama2] (2.60,0.0000) rectangle (4.10,1.5666);
+\fill[RaciR] (2.60,1.5666) rectangle (4.10,1.7819);
+\fill[DoradoFIEI] (2.60,1.7819) rectangle (4.10,2.2640);
+\fill[Rama4] (2.60,2.2640) rectangle (4.10,2.3157);
+\fill[Rama5] (2.60,2.3157) rectangle (4.10,2.3447);
+\node[font=\large\bfseries, above] at (3.35,2.3447) {9,018};
+\node[font=\normalsize\bfseries, below] at (3.35,-0.05) {2028};
+\node[font=\normalsize, below] at (3.35,-0.5) {1,300 usu.};
+\fill[Rama2] (4.80,0.0000) rectangle (6.30,2.6066);
+\fill[RaciR] (4.80,2.6066) rectangle (6.30,2.9649);
+\fill[DoradoFIEI] (4.80,2.9649) rectangle (6.30,3.7096);
+\fill[Rama4] (4.80,3.7096) rectangle (6.30,3.7956);
+\fill[Rama5] (4.80,3.7956) rectangle (6.30,3.8439);
+\node[font=\large\bfseries, above] at (5.55,3.8439) {14,784};
+\node[font=\normalsize\bfseries, below] at (5.55,-0.05) {2029};
+\node[font=\normalsize, below] at (5.55,-0.5) {2,100 usu.};
+\fill[Rama2] (7.00,0.0000) rectangle (8.50,3.7076);
+\fill[RaciR] (7.00,3.7076) rectangle (8.50,4.2172);
+\fill[DoradoFIEI] (7.00,4.2172) rectangle (8.50,5.2400);
+\fill[Rama4] (7.00,5.2400) rectangle (8.50,5.3623);
+\fill[Rama5] (7.00,5.3623) rectangle (8.50,5.4309);
+\node[font=\large\bfseries, above] at (7.75,5.4309) {20,888};
+\node[font=\normalsize\bfseries, below] at (7.75,-0.05) {2030};
+\node[font=\normalsize, below] at (7.75,-0.5) {2,900 usu.};
+\fill[Rama2] (9.20,0.0000) rectangle (10.70,4.7406);
+\fill[RaciR] (9.20,4.7406) rectangle (10.70,5.3922);
+\fill[DoradoFIEI] (9.20,5.3922) rectangle (10.70,6.4457);
+\fill[Rama4] (9.20,6.4457) rectangle (10.70,6.6020);
+\fill[Rama5] (9.20,6.6020) rectangle (10.70,6.6898);
+\node[font=\large\bfseries, above] at (9.95,6.6898) {25,730};
+\node[font=\normalsize\bfseries, below] at (9.95,-0.05) {2031};
+\node[font=\normalsize, below] at (9.95,-0.5) {3,600 usu.};
+\fill[Rama2] (11.40,0.0000) rectangle (12.90,5.4254);
+\fill[RaciR] (11.40,5.4254) rectangle (12.90,6.1711);
+\fill[DoradoFIEI] (11.40,6.1711) rectangle (12.90,7.2562);
+\fill[Rama4] (11.40,7.2562) rectangle (12.90,7.4351);
+\fill[Rama5] (11.40,7.4351) rectangle (12.90,7.5355);
+\node[font=\large\bfseries, above] at (12.15,7.5355) {28,983};
+\node[font=\normalsize\bfseries, below] at (12.15,-0.05) {2032};
+\node[font=\normalsize, below] at (12.15,-0.5) {4,000 usu.};
+\fill[Rama2] (13.60,0.0000) rectangle (15.10,5.5882);
+\fill[RaciR] (13.60,5.5882) rectangle (15.10,6.3562);
+\fill[DoradoFIEI] (13.60,6.3562) rectangle (15.10,7.4738);
+\fill[Rama4] (13.60,7.4738) rectangle (15.10,7.6582);
+\fill[Rama5] (13.60,7.6582) rectangle (15.10,7.7616);
+\node[font=\large\bfseries, above] at (14.35,7.7616) {29,852};
+\node[font=\normalsize\bfseries, below] at (14.35,-0.05) {2033};
+\node[font=\normalsize, below] at (14.35,-0.5) {4,000 usu.};
+\fill[Rama2] (15.80,0.0000) rectangle (17.30,5.7558);
+\fill[RaciR] (15.80,5.7558) rectangle (17.30,6.5469);
+\fill[DoradoFIEI] (15.80,6.5469) rectangle (17.30,7.6981);
+\fill[Rama4] (15.80,7.6981) rectangle (17.30,7.8879);
+\fill[Rama5] (15.80,7.8879) rectangle (17.30,7.9945);
+\node[font=\large\bfseries, above] at (16.55,7.9945) {30,748};
+\node[font=\normalsize\bfseries, below] at (16.55,-0.05) {2034};
+\node[font=\normalsize, below] at (16.55,-0.5) {4,000 usu.};
+\fill[Rama2] (18.00,0.0000) rectangle (19.50,5.9285);
+\fill[RaciR] (18.00,5.9285) rectangle (19.50,6.7433);
+\fill[DoradoFIEI] (18.00,6.7433) rectangle (19.50,7.9290);
+\fill[Rama4] (18.00,7.9290) rectangle (19.50,8.1245);
+\fill[Rama5] (18.00,8.1245) rectangle (19.50,8.2343);
+\node[font=\large\bfseries, above] at (18.75,8.2343) {31,670};
+\node[font=\normalsize\bfseries, below] at (18.75,-0.05) {2035};
+\node[font=\normalsize, below] at (18.75,-0.5) {4,000 usu.};
+\fill[Rama2] (20.20,0.0000) rectangle (21.70,6.1063);
+\fill[RaciR] (20.20,6.1063) rectangle (21.70,6.9456);
+\fill[DoradoFIEI] (20.20,6.9456) rectangle (21.70,8.1669);
+\fill[Rama4] (20.20,8.1669) rectangle (21.70,8.3683);
+\fill[Rama5] (20.20,8.3683) rectangle (21.70,8.4813);
+\node[font=\large\bfseries, above] at (20.95,8.4813) {32,620};
+\node[font=\normalsize\bfseries, below] at (20.95,-0.05) {2036};
+\node[font=\normalsize, below] at (20.95,-0.5) {4,000 usu.};
+\draw[black, line width=2pt, dashed] (1.15,1.3085) -- (3.35,2.0747) -- (5.55,2.4898) -- (7.75,2.7971) -- (9.95,3.0206) -- (12.15,3.1359) -- (14.35,3.1359) -- (16.55,3.1359) -- (18.75,3.1359) -- (20.95,3.1359);
+\node[font=\large\bfseries, anchor=west] at (21.80,3.1359) {costo de operación};
+\end{tikzpicture}
+\end{grande}
+{\small\noindent \textcolor{Rama2}{\rule{9pt}{9pt}}~Suscripción por cuarto publicado \quad \textcolor{RaciR}{\rule{9pt}{9pt}}~Publicidad general en internet \quad \textcolor{DoradoFIEI}{\rule{9pt}{9pt}}~Anunciantes locales \quad \textcolor{Rama4}{\rule{9pt}{9pt}}~Anuncios recompensados \quad \textcolor{Rama5}{\rule{9pt}{9pt}}~Versión Premium \quad \textcolor{black}{\rule[2pt]{14pt}{1.5pt}}~Costo de operación}
+
+\vspace{0.15cm}
+{\small
+\setlength{\tabcolsep}{3pt}
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\linewidth}{@{}P{4.4cm} L Q{1.7cm} Q{1.7cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{Fuente de ingreso} & \textbf{Supuesto (precios suben 3\,\% al año)} & \textbf{Año 1} & \textbf{Año 10} \\
+\midrule
+Suscripción por cuarto publicado & 1 cuarto publicado por cada 10 usuarios activos; 75\,\% de los propietarios paga S/ 5 al mes & 2,250.00 & 23,485.92 \\
+Publicidad general en internet & Anuncios de marcas en la web y la app, como en cualquier página: 30 páginas por usuario al mes y US\$ 0.50 por 1,000 impresiones & 309.24 & 3,227.90 \\
+Anunciantes locales & 5 negocios por ciudad al inicio y 10 cuando la ciudad pasa de 1,000 usuarios; S/ 15 al mes & 900.00 & 4,697.18 \\
+Anuncios recompensados y Premium & 2 videos por usuario al mes (US\$ 1.8 por 1,000) y 2\,\% de usuarios paga S/ 4.90 & 115.87 & 1,209.45 \\
+\bottomrule
+\end{tabularx}
+}
+\end{hojah}
+
+\begin{hojah}{Rentabilidad a Tres Años}
+\begin{minipage}[c]{13.2cm}
+\begin{adjustbox}{width=\linewidth}
+\begin{tikzpicture}[x=4.2cm, y=0.06cm, font=\large]
+\foreach \v in {-20,0,20,40,60,80,100,120} {\draw[gray!25] (0,\v) -- (3,\v); \node[anchor=east, font=\normalsize] at (-0.03,\v) {\v};}
+\draw[line width=1.2pt] (0,0) -- (3.05,0);
+\foreach \a in {0,1,2,3} {\node[font=\normalsize\bfseries] at (\a,-28) {Año \a};}
+\node[rotate=90, font=\normalsize\bfseries] at (-0.36,50) {Miles de soles acumulados};
+\draw[Rama4, line width=2.6pt] (0,-11.108) -- (1,2.008) -- (2,40.939) -- (3,107.358);
+\draw[AzulUNA, line width=2.6pt, dashed] (0,-11.108) -- (1,0.816) -- (2,32.990) -- (3,82.891);
+\draw[RaciR, line width=2.6pt, dotted] (0,-11.108) -- (1,-12.566) -- (2,-11.528) -- (3,-6.320);
+\node[right, font=\normalsize\bfseries, text=Rama4] at (3.02,107.358) {107.4};
+\node[right, font=\normalsize\bfseries, text=AzulUNA] at (3.02,82.891) {82.9};
+\node[right, font=\normalsize\bfseries, text=RaciR] at (3.02,-6.320) {-6.3};
+\fill[RaciR] (0.85,0) circle (4pt);
+\draw[RaciR, line width=1.2pt, ->, >=Stealth] (0.55,30) node[above, font=\normalsize\bfseries, text=RaciR, align=center]{payback económico\\0.85 años} -- (0.85,2);
+\end{tikzpicture}
+\end{adjustbox}
+{\small \textcolor{Rama4}{\rule{16pt}{3pt}}~Económico acumulado \quad \textcolor{AzulUNA}{\rule{16pt}{3pt}}~Económico descontado (10\,\%)\\ \textcolor{RaciR}{\rule{16pt}{3pt}}~Financiero acumulado}
+\end{minipage}\hfill
+\begin{minipage}[c]{9.8cm}
+{\normalsize
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\linewidth}{@{}L Q{2.6cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{Indicador (3 años)} & \textbf{Resultado} \\
+\midrule
+Inversión (año 0) & S/ 11,108.07 \\
+Flujo económico del año 1 & S/ 13,116.28 \\
+\textbf{Payback económico} & \textbf{0.85 años} \\
+VAN económico (10\,\%) & S/ +82,891.36 \\
+TIR económica & 200.7\,\% \\
+Relación beneficio/costo & 8.46 \\
+VAN financiero a 3 años & S/ $-$7,662.35 \\
+Flujo financiero anual & desde el año 2 \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{0.25cm}
+{\normalsize\noindent\textbf{Conceptos.} El \textbf{VAN} trae a hoy los flujos futuros con una tasa de 10\,\% y les resta la inversión: si es positivo, el proyecto crea valor. La \textbf{TIR} es la tasa que hace cero el VAN. El \textbf{payback} es el tiempo para recuperar la inversión. El flujo \textbf{financiero} solo cuenta el dinero de la app; el \textbf{económico} suma el beneficio para los arrendatarios: S/ 41.64 al año por cada persona que encuentra cuarto (70\,\% de los usuarios activos). En 3 años la app aún no recupera la inversión con su propio dinero, aunque desde el año 2 ya gana más de lo que gasta.}
+\end{minipage}
+\end{hojah}
+
+\begin{hojah}{Ganancias contra Costos a 10 Años: Región Puno o Expansión}
+\begin{minipage}[c]{14.6cm}
+\begin{adjustbox}{width=\linewidth}
+\begin{tikzpicture}[font=\large]
+\draw[gray!25] (0,0.000) -- (20.6,0.000); \node[anchor=east, font=\Large] at (-0.1,0.000) {0};
+\draw[gray!25] (0,4.400) -- (20.6,4.400); \node[anchor=east, font=\Large] at (-0.1,4.400) {20,000};
+\draw[gray!25] (0,8.800) -- (20.6,8.800); \node[anchor=east, font=\Large] at (-0.1,8.800) {40,000};
+\draw[gray!25] (0,13.200) -- (20.6,13.200); \node[anchor=east, font=\Large] at (-0.1,13.200) {60,000};
+\draw[gray!25] (0,17.600) -- (20.6,17.600); \node[anchor=east, font=\Large] at (-0.1,17.600) {80,000};
+\draw[Rama4, line width=2.6pt] (0.50,0.787) -- (2.70,1.984) -- (4.90,3.253) -- (7.10,4.595) -- (9.30,5.661) -- (11.50,6.376) -- (13.70,6.568) -- (15.90,6.765) -- (18.10,6.967) -- (20.30,7.176);
+\draw[Rama4, line width=2.2pt, dashed] (0.50,1.107) -- (2.70,1.756) -- (4.90,2.107) -- (7.10,2.367) -- (9.30,2.556) -- (11.50,2.653) -- (13.70,2.653) -- (15.90,2.653) -- (18.10,2.653) -- (20.30,2.653);
+\draw[AzulUNA, line width=2.6pt] (0.50,0.787) -- (2.70,1.984) -- (4.90,3.253) -- (7.10,5.326) -- (9.30,7.696) -- (11.50,10.433) -- (13.70,12.528) -- (15.90,14.496) -- (18.10,16.226) -- (20.30,17.173);
+\draw[AzulUNA, line width=2.2pt, dashed] (0.50,1.107) -- (2.70,1.756) -- (4.90,2.107) -- (7.10,2.544) -- (9.30,2.964) -- (11.50,3.324) -- (13.70,3.517) -- (15.90,3.698) -- (18.10,3.807) -- (20.30,3.853);
+\node[font=\Large\bfseries, below] at (0.50,-0.05) {2027};
+\node[font=\Large\bfseries, below] at (2.70,-0.05) {2028};
+\node[font=\Large\bfseries, below] at (4.90,-0.05) {2029};
+\node[font=\Large\bfseries, below] at (7.10,-0.05) {2030};
+\node[font=\Large\bfseries, below] at (9.30,-0.05) {2031};
+\node[font=\Large\bfseries, below] at (11.50,-0.05) {2032};
+\node[font=\Large\bfseries, below] at (13.70,-0.05) {2033};
+\node[font=\Large\bfseries, below] at (15.90,-0.05) {2034};
+\node[font=\Large\bfseries, below] at (18.10,-0.05) {2035};
+\node[font=\Large\bfseries, below] at (20.30,-0.05) {2036};
+\node[font=\LARGE\bfseries, anchor=west, text=AzulUNA] at (20.50,17.173) {ingresos expansión 78,061};
+\node[font=\LARGE\bfseries, anchor=west, text=AzulUNA] at (20.50,4.103) {costos expansión 17,513};
+\node[font=\LARGE\bfseries, anchor=west, text=Rama4] at (20.50,7.176) {ingresos región Puno 32,620};
+\node[font=\LARGE\bfseries, anchor=west, text=Rama4] at (20.50,2.353) {costos región Puno 12,061};
+\draw[RaciR, line width=1.2pt, dashed] (2.70,0) -- (2.70,4.400) node[above, font=\LARGE\bfseries, text=RaciR, align=center]{la operación deja\\ganancia desde 2028};
+\end{tikzpicture}
+\end{adjustbox}
+{\small \textcolor{Rama4}{\rule{16pt}{3pt}}~Región Puno (Puno y Juliaca) \quad \textcolor{AzulUNA}{\rule{16pt}{3pt}}~Expansión (más Cusco, Arequipa y Tacna)\\ Línea llena: ingresos. Línea discontinua: costos de operación.}
+\end{minipage}\hfill
+\begin{minipage}[c]{8.6cm}
+{\small
+\setlength{\tabcolsep}{3pt}
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\linewidth}{@{}L Q{1.9cm} Q{1.9cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{A 10 años (2027--2036)} & \textbf{Región Puno} & \textbf{Expansión} \\
+\midrule
+Usuarios al mes (año 10) & 4,000 & 9,500 \\
+Ingresos del año 10 & 32,620 & 78,061 \\
+Costos del año 10 & 12,061 & 17,513 \\
+\textbf{VAN financiero} & \textbf{51,661} & \textbf{123,772} \\
+TIR financiera & 44.7\,\% & 59.1\,\% \\
+\textbf{Payback financiero} & \textbf{3.6 años} & \textbf{3.5 años} \\
+Payback descontado & 4.1 años & 3.9 años \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{0.2cm}
+{\small\noindent\textbf{Lectura.} Los dos escenarios son rentables en 10 años con el dinero de la app: la inversión del semestre se recupera en unos 3.5 años (4 años si se descuenta al 10\,\%). Quedarse en la región Puno es más seguro (los usuarios llegan al tope de 2,000 por ciudad en 2032); expandirse duplica el VAN, pero exige difusión y moderación en cada ciudad nueva. La decisión recomendada es consolidar Puno y Juliaca hasta 2029 y expandirse solo si se cumplen las metas de usuarios.}
+
+\vspace{0.1cm}
+{\footnotesize\noindent\textbf{Supuestos:} usuarios por ciudad crecen 400 al año hasta 2,000 (1,500 en Tacna), según la migración estudiantil a cada ciudad; precios +3\,\% al año; costos con las mismas tarifas del plan, crecen con los usuarios y con cada ciudad; tasa de 10\,\%.}
+\end{minipage}
+\end{hojah}
+\parte{3}{Planificación}
+
+\Needspace{22\baselineskip}
+\section{Enfoques de Gestión Aplicados}
+{\footnotesize
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\textwidth}{@{}P{3.0cm} L L@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{Enfoque} & \textbf{Qué propone} & \textbf{Cómo lo aplicamos} \\
+\midrule
+Marco lógico & Ordenar el proyecto en fin, propósito, resultados y actividades, con indicadores, medios de verificación y supuestos. & Jerarquía de objetivos de tres niveles. \\
+Gestión por resultados & Medir el avance por los resultados logrados y no por el esfuerzo. & Indicadores con semáforo cada martes (SPI, CPI y metas del producto). \\
+Ciclo de vida por fases & Avanzar por inicio, planificación, implementación, monitoreo, adaptación y cierre, con una decisión al final de cada fase. & Cinco gates (G1 a G5) aprobados por el sponsor. \\
+Restricciones del proyecto & Controlar juntos alcance, tiempo, costo y calidad con líneas base. & EDT, cronograma PERT, presupuesto con reservas y plan de calidad. \\
+Procesos de soporte & Gestionar equipo, interesados, información, riesgos y contratos. & Matriz RACI, matriz poder--interés, actas en 24 h y riesgos cada dos semanas. \\
+Gestión adaptativa & Ajustar el producto con entregas cortas y retroalimentación. & Sprints semanales, revisión con el sponsor y control de cambios. \\
+\bottomrule
+\end{tabularx}
+}
+
+\begin{hojah}{Modelo Híbrido: Ciclo de Vida y Sprint Semanal}
+\begin{grande}
+\begin{tikzpicture}[>=Stealth, font=\normalsize]
+% ciclo predictivo
+\node[font=\Large\bfseries, text=AzulUNA, anchor=west] at (0,6.4) {Parte predictiva: fases con líneas base y gates};
+\foreach \x/\w/\c/\t/\s in {0/4.6/Rama1/F1 Inicio y planificación/sem. 2 a 5, 4.8/4.6/Rama2/F2 MVP de la Unidad I/sem. 4 a 8, 9.6/4.6/Rama3/F3 Nube y nuevas funciones/sem. 10 a 13, 14.4/4.6/Rama4/F4 Piloto y aceptación/sem. 13 a 15, 19.2/4.6/Rama5/F5 Entrega y cierre/sem. 15 a 17} {
+ \node[fill=\c, text=white, minimum width=\w cm, minimum height=1.3cm, align=center, anchor=west, font=\small\bfseries, text width=4.3cm] at (\x,5.0) {\t\\{\small\mdseries \s}};}
+\foreach \x/\g/\d in {4.7/G1/11-09, 9.5/G2/09-10, 14.3/G3/27-11, 19.1/G4/04-12, 23.9/G5/18-12} {
+ \node[diamond, fill=RaciR, inner sep=3pt] at (\x,3.9) {}; \node[font=\small\bfseries, text=RaciR, below] at (\x,3.7) {\g\ \d};}
+% sprint loop
+\node[font=\Large\bfseries, text=AzulUNA, anchor=west] at (0,2.2) {Parte ágil: sprint de una semana};
+\node[circle, draw=AzulUNA, line width=1.4pt, fill=AzulClaro, minimum size=2.8cm, align=center, font=\large\bfseries] (inc) at (5.2,-3.0) {Incremento\\{\normalsize\mdseries probado}};
+\foreach \a/\t/\c in {90/{Lunes\\planificación}/Rama1, 18/{Martes 20:00\\control: EVM y riesgos}/RaciR, -54/{Mié. y jue.\\desarrollo y documentos}/Rama3, -126/{Viernes 20:00\\revisión del sprint}/Rama4, 162/{Viernes\\retrospectiva}/Rama5} {
+ \node[draw=\c, fill=\c!12, line width=1.1pt, rounded corners=5pt, align=center, font=\normalsize, minimum width=3.6cm, minimum height=1.2cm] at ($(inc)+(\a:4.1cm)$) {\t};}
+\draw[->, line width=2pt, AzulUNA!60] ($(inc)+(80:2.6cm)$) arc[start angle=80, end angle=-260, radius=2.6cm];
+% kanban
+\node[font=\Large\bfseries, text=AzulUNA, anchor=west] at (11.2,1.6) {Tablero Kanban en GitHub Projects};
+\foreach \i/\t/\s/\c in {0/Backlog/requisitos y tareas futuras/GrisOscuro, 1/Por hacer/comprometido en el sprint/Rama2, 2/En Progreso/límite: 2 tarjetas por integrante/SevMedia, 3/En Revisión/Pull Request o revisión cruzada/Rama5, 4/Hecho/criterio cumplido y evidencia/Rama4} {
+ \node[draw=\c, fill=\c!12, line width=1.1pt, minimum width=2.45cm, minimum height=4.6cm, anchor=north] (k\i) at (12.5+\i*2.65,1.0) {};
+ \node[fill=\c, text=white, font=\small\bfseries, minimum width=2.45cm, minimum height=0.7cm, anchor=north] at (12.5+\i*2.65,1.0) {\t};
+ \node[font=\small, text width=2.2cm, align=center, anchor=north] at (12.5+\i*2.65,0.1) {\s};}
+\foreach \i in {0,1,2,3} {\draw[->, line width=1.4pt, AzulUNA] (12.5+\i*2.65+1.25,-1.6) -- (12.5+\i*2.65+1.4,-1.6);}
+\node[font=\normalsize, text width=12.8cm, align=left, anchor=north west] at (11.2,-3.9) {Cada tarjeta tiene responsable, apoyo, sprint, paquete de la EDT, estimación, horas reales y fecha límite. Pasa a Hecho solo con su enlace al commit o al Pull Request.};
+\end{tikzpicture}
+\end{grande}
+\end{hojah}
+
+\begin{hojah}{Comunicación con el Sponsor}
+\begin{grande}
+\begin{tikzpicture}[fl]
+\node[actor=RaciR, minimum width=5.0cm, minimum height=1.8cm] (sp) at (0,0) {\textbf{Sponsor}\\{\normalsize Team Sobrevivientes}\\{\small decide por votación}};
+\node[actor=AzulUNA, minimum width=4.4cm, minimum height=1.4cm] (pm) at (-10.5,0) {\textbf{Project Manager}\\{\small Clyde}};
+\node[actor=Rama4, minimum width=4.4cm, minimum height=1.4cm] (int) at (-10.5,-4.2) {\textbf{Integrantes}\\{\small tablero y horas cada día}};
+\node[actor=GrisOscuro, minimum width=4.4cm, minimum height=1.4cm] (as) at (-10.5,4.2) {\textbf{Asesor}\\{\small Ing. Renzo Apaza Cutipa}};
+\draw[fle] (int) -- node[etq, right, align=left]{avance, horas\\y bloqueos} (pm);
+\draw[fle] ([yshift=0.3cm]pm.east) -- node[etq, above, align=center]{martes: informe\\con semáforo} ([yshift=0.3cm]sp.west);
+\draw[fle, RaciR] ([yshift=-0.3cm]sp.west) -- node[etq, below, align=center]{decisiones y acuerdos\\(acta en 24 h)} ([yshift=-0.3cm]pm.east);
+\draw[<->, line width=1.1pt, GrisOscuro, >=Stealth] (as) -- node[etq, right, align=left]{entregables\\y observaciones} (pm);
+\node[draw=Rama4, fill=Rama4!12, line width=1.1pt, rounded corners=4pt, text width=6.4cm, align=left, font=\normalsize] (v) at (8.6,3.6) {\textbf{\textcolor{Rama4}{VERDE} (0.95 o más)}\\Se informa en el control y queda en el acta.};
+\node[draw=SevMedia, fill=SevMedia!12, line width=1.1pt, rounded corners=4pt, text width=6.4cm, align=left, font=\normalsize] (a) at (8.6,1.2) {\textbf{\textcolor{SevMedia}{ÁMBAR} (0.90 a 0.94)}\\El PM aplica una acción correctiva dentro del sprint e informa el viernes.};
+\node[draw=RaciR, fill=RaciR!10, line width=1.1pt, rounded corners=4pt, text width=6.4cm, align=left, font=\normalsize] (r) at (8.6,-1.4) {\textbf{\textcolor{RaciR}{ROJO} (menos de 0.90)}\\Plan de recuperación o solicitud de cambio; análisis en 3 días y votación del sponsor.};
+\node[draw=AzulUNA, fill=AzulClaro, line width=1.1pt, rounded corners=4pt, text width=6.4cm, align=left, font=\normalsize] (g) at (8.6,-4.0) {\textbf{GATE}\\El PM presenta el entregable con su criterio de aceptación; el sponsor vota si pasa a la siguiente fase.};
+\foreach \n in {v,a,r,g} {\draw[->, line width=1.1pt, gray] (sp.east) -- (\n.west);}
+\end{tikzpicture}
+\end{grande}
+\vspace{0.2cm}
+{\footnotesize
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\linewidth}{@{}P{5.6cm} P{3.4cm} P{4.2cm} L@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{Qué recibe el sponsor} & \textbf{Cuándo} & \textbf{Canal} & \textbf{Para qué} \\
+\midrule
+Informe de valor ganado (SPI, CPI) y riesgos & Martes 20:00 & Google Meet y acta en GitHub & Decidir si hace falta una acción o un cambio \\
+Demostración del incremento & Viernes 20:00 & Google Meet & Aceptar o rechazar lo construido en el sprint \\
+Solicitud de cambio con análisis de impacto & Cuando se presenta & Issue con etiqueta \texttt{cambio} & Aprobar por unanimidad un cambio mayor \\
+Entregable de cada gate & G1 a G5 & Reunión y repositorio & Votar el paso a la siguiente fase \\
+\bottomrule
+\end{tabularx}
+}
+\end{hojah}
+
+\begin{hojah}{Interesados: Poder e Interés}
+\begin{minipage}[c]{11.0cm}
+\begin{adjustbox}{width=\linewidth}
+\begin{tikzpicture}[font=\large]
+\fill[CuadSatisf!15] (0,4) rectangle (4,8); \fill[CuadCerca!15] (4,4) rectangle (8,8); \fill[CuadMonit!12] (0,0) rectangle (4,4); \fill[CuadInfo!12] (4,0) rectangle (8,4);
+\draw[line width=1pt] (0,0) rectangle (8,8); \draw[line width=1pt] (4,0) -- (4,8); \draw[line width=1pt] (0,4) -- (8,4);
+\node[font=\normalsize\bfseries, text=CuadSatisf] at (2,7.6) {Mantener satisfecho}; \node[font=\normalsize\bfseries, text=CuadCerca] at (6,7.6) {Gestionar de cerca};
+\node[font=\normalsize\bfseries, text=CuadMonit] at (2,0.4) {Monitorear}; \node[font=\normalsize\bfseries, text=CuadInfo] at (6,0.4) {Mantener informado};
+\draw[->, line width=1.2pt, >=Stealth] (-0.4,0) -- (-0.4,8.3) node[above]{Poder}; \draw[->, line width=1.2pt, >=Stealth] (0,-0.4) -- (8.3,-0.4) node[right]{Interés};
+\foreach \p/\i/\n in {5/5/I1, 4/5/I2, 4/4/I3, 3/4/I4, 4/3/I5, 4/2/I6, 2/3/I7, 3/1/I8} {
+  \pgfmathsetmacro{\X}{ifthenelse(\i<=3,\i*1.25-0.5,5+(\i-4)*1.7)} \pgfmathsetmacro{\Y}{ifthenelse(\p<=3,\p*1.25-0.5,5+(\p-4)*1.7)}
+  \fill[AzulUNA] (\X,\Y) circle (4pt); \node[anchor=south west, font=\large\bfseries] at (\X+0.05,\Y+0.05) {\n};}
+\end{tikzpicture}
+\end{adjustbox}
+\end{minipage}\hfill
+\begin{minipage}[c]{11.6cm}
+{\normalsize
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\linewidth}{@{}C{0.8cm} L C{1.2cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{ID} & \textbf{Interesado y estrategia} & \textbf{P, I} \\
+\midrule
+I1 & Team Sobrevivientes (sponsor): decide en cada gate & 5, 5 \\
+I2 & Arrendatarios estudiantes: entrevistas, piloto y encuesta & 4, 5 \\
+I3 & Propietarios: visitas, guía de publicación y WhatsApp & 4, 4 \\
+I4 & Trabajadores y familias: avances por WhatsApp & 3, 4 \\
+I5 & Docente asesor: entregables según la ruta & 4, 3 \\
+I6 & Concursos y ferias: postulación con el MVP & 4, 2 \\
+I7 & Anunciantes locales: lista de negocios del año 1 & 2, 3 \\
+I8 & Proveedores de servicios: revisión mensual de límites & 3, 1 \\
+\bottomrule
+\end{tabularx}
+}
+\end{minipage}
+\vspace{0.3cm}
+{\large\noindent \textbf{Concepto.} Un interesado es toda persona u organización que influye en el proyecto o es afectada por él. La matriz poder--interés define cuánta atención recibe cada uno: a los de alto poder y alto interés se les gestiona de cerca (participan en decisiones y pruebas), y a los de bajo poder y bajo interés solo se les monitorea.}
+\end{hojah}
+
+\begin{hojah}{Estructura de Desglose del Trabajo (EDT)}
+\begin{grande}
+\begin{tikzpicture}[font=\normalsize]
+\node[draw=AzulUNA, fill=AzulUNA, text=white, font=\Large\bfseries, minimum width=7cm, minimum height=1.2cm, rounded corners=4pt] (root) at (12.8,0) {CasaScore (AlquilaPuno) -- 512 h};
+\foreach \i/\t/\h/\c in {0/1 Gestión del proyecto/168 h/Rama1, 1/2 Análisis y diseño/64 h/Rama2, 2/3 Construcción del software/160 h/Rama3, 3/4 Pruebas y validación/72 h/Rama4, 4/5 Cierre/48 h/Rama5} {
+  \node[draw=\c, fill=\c, text=white, font=\normalsize\bfseries, text width=4.4cm, align=center, minimum height=1.2cm, rounded corners=3pt] (b\i) at (\i*5.4+2.0,-2.2) {\t\\\h};
+  \draw[line width=1.2pt] (root.south) -- ++(0,-0.5) -| (b\i.north);}
+\newcommand{\pq}[4]{\node[draw=#1, fill=#1!10, line width=0.9pt, text width=4.0cm, align=left, font=\normalsize, inner sep=4pt, minimum height=1.15cm, anchor=north west] (#2) at (#3) {#4}; \draw[#1, line width=0.9pt] ($(#3)+(-0.25,0.0)$) |- (#2.west);}
+\foreach \k/\t in {1/1.1 Gobernanza del equipo,2/1.2 Viabilidad y Acta,3/1.3 Planificación base,4/1.4 Planes de soporte,5/1.5 Seguimiento y control,6/1.6 Entregas de la Unidad II} {\pq{Rama1}{a\k}{0.0+0.3,-2.5-\k*1.35}{\t}}
+\foreach \k/\t in {1/2.1 Ficha y requerimientos,2/2.2 Modelo de datos y arquitectura,3/2.3 Diseño de pantallas} {\pq{Rama2}{c\k}{5.4+0.3,-2.5-\k*1.35}{\t}}
+\foreach \k/\t in {1/3.1 Motor CASA SCORE,2/3.2 Publicación de cuartos,3/3.3 Ranking y detalle,4/3.4 Nube y registro,5/3.5 Punto de referencia,6/3.6 Perfil y mis cuartos} {\pq{Rama3}{d\k}{10.8+0.3,-2.5-\k*1.35}{\t}}
+\foreach \k/\t in {1/4.1 Pruebas del motor,2/4.2 Levantamiento de cuartos,3/4.3 Piloto con clientes,4/4.4 Pruebas de aceptación} {\pq{Rama4}{e\k}{16.2+0.3,-2.5-\k*1.35}{\t}}
+\foreach \k/\t in {1/5.1 Manuales,2/5.2 Informe final y exposición,3/5.3 Lecciones y acta de cierre} {\pq{Rama5}{f\k}{21.6+0.3,-2.5-\k*1.35}{\t}}
+\end{tikzpicture}
+\end{grande}
+\vspace{0.2cm}
+{\large\noindent 23 paquetes de 3 a 5 días. La suma de las ramas es igual a las 512 horas del equipo (regla del 100\,\%).}
+\end{hojah}
+
+\begin{hojah}{Diagrama de Gantt Detallado}
+\begin{grande}[14.2cm]
+\begin{tikzpicture}
+\fill[AzulClaro] (0,0.15) rectangle (16.00,1.05);
+\node[font=\small\bfseries, text=AzulUNA] at (0.50,0.78) {S2};
+\node[font=\scriptsize, text=GrisOscuro] at (0.50,0.38) {31/08};
+\node[font=\small\bfseries, text=AzulUNA] at (1.50,0.78) {S3};
+\node[font=\scriptsize, text=GrisOscuro] at (1.50,0.38) {07/09};
+\node[font=\small\bfseries, text=AzulUNA] at (2.50,0.78) {S4};
+\node[font=\scriptsize, text=GrisOscuro] at (2.50,0.38) {14/09};
+\node[font=\small\bfseries, text=AzulUNA] at (3.50,0.78) {S5};
+\node[font=\scriptsize, text=GrisOscuro] at (3.50,0.38) {21/09};
+\node[font=\small\bfseries, text=AzulUNA] at (4.50,0.78) {S6};
+\node[font=\scriptsize, text=GrisOscuro] at (4.50,0.38) {28/09};
+\node[font=\small\bfseries, text=AzulUNA] at (5.50,0.78) {S7};
+\node[font=\scriptsize, text=GrisOscuro] at (5.50,0.38) {05/10};
+\node[font=\small\bfseries, text=AzulUNA] at (6.50,0.78) {S8};
+\node[font=\scriptsize, text=GrisOscuro] at (6.50,0.38) {12/10};
+\node[font=\small\bfseries, text=AzulUNA] at (7.50,0.78) {S9};
+\node[font=\scriptsize, text=GrisOscuro] at (7.50,0.38) {19/10};
+\node[font=\small\bfseries, text=AzulUNA] at (8.50,0.78) {S10};
+\node[font=\scriptsize, text=GrisOscuro] at (8.50,0.38) {26/10};
+\node[font=\small\bfseries, text=AzulUNA] at (9.50,0.78) {S11};
+\node[font=\scriptsize, text=GrisOscuro] at (9.50,0.38) {02/11};
+\node[font=\small\bfseries, text=AzulUNA] at (10.50,0.78) {S12};
+\node[font=\scriptsize, text=GrisOscuro] at (10.50,0.38) {09/11};
+\node[font=\small\bfseries, text=AzulUNA] at (11.50,0.78) {S13};
+\node[font=\scriptsize, text=GrisOscuro] at (11.50,0.38) {16/11};
+\node[font=\small\bfseries, text=AzulUNA] at (12.50,0.78) {S14};
+\node[font=\scriptsize, text=GrisOscuro] at (12.50,0.38) {23/11};
+\node[font=\small\bfseries, text=AzulUNA] at (13.50,0.78) {S15};
+\node[font=\scriptsize, text=GrisOscuro] at (13.50,0.38) {30/11};
+\node[font=\small\bfseries, text=AzulUNA] at (14.50,0.78) {S16};
+\node[font=\scriptsize, text=GrisOscuro] at (14.50,0.38) {07/12};
+\node[font=\small\bfseries, text=AzulUNA] at (15.50,0.78) {S17};
+\node[font=\scriptsize, text=GrisOscuro] at (15.50,0.38) {14/12};
+\draw[gray!25] (0.00,0.15) -- (0.00,-13.70);
+\draw[gray!25] (1.00,0.15) -- (1.00,-13.70);
+\draw[gray!25] (2.00,0.15) -- (2.00,-13.70);
+\draw[gray!25] (3.00,0.15) -- (3.00,-13.70);
+\draw[gray!25] (4.00,0.15) -- (4.00,-13.70);
+\draw[gray!25] (5.00,0.15) -- (5.00,-13.70);
+\draw[gray!25] (6.00,0.15) -- (6.00,-13.70);
+\draw[gray!25] (7.00,0.15) -- (7.00,-13.70);
+\draw[gray!25] (8.00,0.15) -- (8.00,-13.70);
+\draw[gray!25] (9.00,0.15) -- (9.00,-13.70);
+\draw[gray!25] (10.00,0.15) -- (10.00,-13.70);
+\draw[gray!25] (11.00,0.15) -- (11.00,-13.70);
+\draw[gray!25] (12.00,0.15) -- (12.00,-13.70);
+\draw[gray!25] (13.00,0.15) -- (13.00,-13.70);
+\draw[gray!25] (14.00,0.15) -- (14.00,-13.70);
+\draw[gray!25] (15.00,0.15) -- (15.00,-13.70);
+\draw[gray!25] (16.00,0.15) -- (16.00,-13.70);
+\fill[gray!18] (7.00,0.15) rectangle (8.00,-13.70);
+\fill[gray!18] (15.00,0.15) rectangle (16.00,-13.70);
+\node[font=\tiny, text=GrisOscuro, rotate=90] at (7.50,-12.50) {exámenes};
+\node[font=\tiny, text=GrisOscuro, rotate=90] at (15.50,-12.50) {exámenes};
+\node[anchor=east, font=\small\bfseries, text=AzulUNA] at (-1.25,0.6) {Paquete de trabajo};
+\node[font=\small\bfseries, text=AzulUNA] at (-0.65,0.6) {Resp.};
+\node[anchor=east, font=\normalsize\bfseries, text=Rama1] at (-1.25,-0.50) {1 Gestión del proyecto};
+\node[anchor=east, font=\small] at (-1.25,-1.00) {1.1 Gobernanza del equipo};
+\node[font=\small\bfseries, text=GrisOscuro] at (-0.65,-1.00) {VQ};
+\fill[gray!55] (0.00,-0.90) rectangle (1.71,-0.80);
+\fill[Rama4!25] (0.00,-1.20) rectangle (1.71,-0.94);
+\fill[Rama4] (0.00,-1.20) rectangle (1.71,-0.94);
+\draw[Rama4] (0.00,-1.20) rectangle (1.71,-0.94);
+\node[anchor=west, font=\scriptsize\bfseries] at (1.76,-1.05) {100\,\%};
+\node[anchor=east, font=\small] at (-1.25,-1.50) {1.2 Viabilidad y Acta de Constitución};
+\node[font=\small\bfseries, text=GrisOscuro] at (-0.65,-1.50) {CP};
+\fill[gray!55] (1.00,-1.40) rectangle (1.71,-1.30);
+\fill[Rama4!25] (1.00,-1.70) rectangle (1.71,-1.44);
+\fill[Rama4] (1.00,-1.70) rectangle (1.71,-1.44);
+\draw[Rama4] (1.00,-1.70) rectangle (1.71,-1.44);
+\node[anchor=west, font=\scriptsize\bfseries] at (1.76,-1.55) {100\,\%};
+\node[anchor=east, font=\small] at (-1.25,-2.00) {1.3 Planificación base};
+\node[font=\small\bfseries, text=GrisOscuro] at (-0.65,-2.00) {RA};
+\fill[gray!55] (2.00,-1.90) rectangle (3.14,-1.80);
+\fill[Rama4!25] (2.00,-2.20) rectangle (8.71,-1.94);
+\fill[Rama4] (2.00,-2.20) rectangle (8.71,-1.94);
+\draw[Rama4] (2.00,-2.20) rectangle (8.71,-1.94);
+\node[anchor=west, font=\scriptsize\bfseries] at (8.76,-2.05) {100\,\%};
+\node[anchor=east, font=\small] at (-1.25,-2.50) {1.4 Planes de soporte};
+\node[font=\small\bfseries, text=GrisOscuro] at (-0.65,-2.50) {VQ};
+\fill[gray!55] (3.00,-2.40) rectangle (4.14,-2.30);
+\fill[Rama4!25] (3.00,-2.70) rectangle (8.71,-2.44);
+\fill[Rama4] (3.00,-2.70) rectangle (8.71,-2.44);
+\draw[Rama4] (3.00,-2.70) rectangle (8.71,-2.44);
+\node[anchor=west, font=\scriptsize\bfseries] at (8.76,-2.55) {100\,\%};
+\node[anchor=east, font=\small] at (-1.25,-3.00) {1.5 Seguimiento y control};
+\node[font=\small\bfseries, text=GrisOscuro] at (-0.65,-3.00) {CP};
+\fill[gray!55] (4.00,-2.90) rectangle (15.43,-2.80);
+\fill[pattern=north east lines, pattern color=Rama1] (4.00,-3.20) rectangle (15.71,-2.94); \draw[Rama1] (4.00,-3.20) rectangle (15.71,-2.94);
+\node[anchor=west, font=\scriptsize\bfseries] at (15.76,-3.07) {continuo};
+\node[anchor=east, font=\small] at (-1.25,-3.50) {1.6 Entregas de la Unidad II};
+\node[font=\small\bfseries, text=GrisOscuro] at (-0.65,-3.50) {CP};
+\fill[gray!55] (6.14,-3.40) rectangle (8.14,-3.30);
+\fill[Rama4!25] (6.14,-3.70) rectangle (8.71,-3.44);
+\fill[Rama4] (6.14,-3.70) rectangle (8.71,-3.44);
+\draw[Rama4] (6.14,-3.70) rectangle (8.71,-3.44);
+\node[anchor=west, font=\scriptsize\bfseries] at (8.76,-3.55) {100\,\%};
+\node[anchor=east, font=\normalsize\bfseries, text=Rama2] at (-1.25,-4.00) {2 Análisis y diseño};
+\node[anchor=east, font=\small] at (-1.25,-4.50) {2.1 Ficha técnica y requerimientos};
+\node[font=\small\bfseries, text=GrisOscuro] at (-0.65,-4.50) {CP};
+\fill[gray!55] (0.00,-4.40) rectangle (0.71,-4.30);
+\fill[Rama4!25] (0.00,-4.70) rectangle (0.71,-4.44);
+\fill[Rama4] (0.00,-4.70) rectangle (0.71,-4.44);
+\draw[Rama4] (0.00,-4.70) rectangle (0.71,-4.44);
+\node[anchor=west, font=\scriptsize\bfseries] at (0.76,-4.55) {100\,\%};
+\node[anchor=east, font=\small] at (-1.25,-5.00) {2.2 Modelo de datos y arquitectura};
+\node[font=\small\bfseries, text=GrisOscuro] at (-0.65,-5.00) {ET};
+\fill[gray!55] (2.00,-4.90) rectangle (3.14,-4.80);
+\fill[Rama4!25] (2.00,-5.20) rectangle (6.71,-4.94);
+\fill[Rama4] (2.00,-5.20) rectangle (6.71,-4.94);
+\draw[Rama4] (2.00,-5.20) rectangle (6.71,-4.94);
+\node[anchor=west, font=\scriptsize\bfseries] at (6.76,-5.05) {100\,\%};
+\node[anchor=east, font=\small] at (-1.25,-5.50) {2.3 Diseño de pantallas};
+\node[font=\small\bfseries, text=GrisOscuro] at (-0.65,-5.50) {ET};
+\fill[gray!55] (2.00,-5.40) rectangle (3.14,-5.30);
+\fill[Rama4!25] (2.00,-5.70) rectangle (6.71,-5.44);
+\fill[Rama4] (2.00,-5.70) rectangle (6.71,-5.44);
+\draw[Rama4] (2.00,-5.70) rectangle (6.71,-5.44);
+\node[anchor=west, font=\scriptsize\bfseries] at (6.76,-5.55) {100\,\%};
+\node[anchor=east, font=\normalsize\bfseries, text=Rama3] at (-1.25,-6.00) {3 Construcción del software};
+\node[anchor=east, font=\small] at (-1.25,-6.50) {3.1 Motor CASA SCORE};
+\node[font=\small\bfseries, text=GrisOscuro] at (-0.65,-6.50) {ET};
+\fill[gray!55] (2.00,-6.40) rectangle (4.14,-6.30);
+\fill[Rama4!25] (2.00,-6.70) rectangle (3.71,-6.44);
+\fill[Rama4] (2.00,-6.70) rectangle (3.71,-6.44);
+\draw[Rama4] (2.00,-6.70) rectangle (3.71,-6.44);
+\node[anchor=west, font=\scriptsize\bfseries] at (4.19,-6.55) {100\,\%};
+\node[anchor=east, font=\small] at (-1.25,-7.00) {3.2 Publicación de cuartos};
+\node[font=\small\bfseries, text=GrisOscuro] at (-0.65,-7.00) {ET};
+\fill[gray!55] (3.00,-6.90) rectangle (4.14,-6.80);
+\fill[Rama4!25] (3.00,-7.20) rectangle (5.71,-6.94);
+\fill[Rama4] (3.00,-7.20) rectangle (5.71,-6.94);
+\draw[Rama4] (3.00,-7.20) rectangle (5.71,-6.94);
+\node[anchor=west, font=\scriptsize\bfseries] at (5.76,-7.05) {100\,\%};
+\node[anchor=east, font=\small] at (-1.25,-7.50) {3.3 Ranking y detalle (MVP Unidad I)};
+\node[font=\small\bfseries, text=GrisOscuro] at (-0.65,-7.50) {ET};
+\fill[gray!55] (4.00,-7.40) rectangle (6.14,-7.30);
+\fill[Rama4!25] (4.00,-7.70) rectangle (5.71,-7.44);
+\fill[Rama4] (4.00,-7.70) rectangle (5.71,-7.44);
+\draw[Rama4] (4.00,-7.70) rectangle (5.71,-7.44);
+\node[anchor=west, font=\scriptsize\bfseries] at (6.19,-7.55) {100\,\%};
+\node[anchor=east, font=\small] at (-1.25,-8.00) {3.4 Nube, registro e inicio de sesión};
+\node[font=\small\bfseries, text=GrisOscuro] at (-0.65,-8.00) {ET};
+\fill[gray!55] (6.14,-7.90) rectangle (10.29,-7.80);
+\fill[SevMedia!25] (6.14,-8.20) rectangle (10.57,-7.94);
+\fill[SevMedia] (6.14,-8.20) rectangle (8.80,-7.94);
+\draw[SevMedia] (6.14,-8.20) rectangle (10.57,-7.94);
+\node[anchor=west, font=\scriptsize\bfseries] at (10.62,-8.05) {60\,\% + fase 2};
+\node[anchor=east, font=\small] at (-1.25,-8.50) {3.5 Punto de referencia y criterios};
+\node[font=\small\bfseries, text=GrisOscuro] at (-0.65,-8.50) {ET};
+\fill[gray!55] (6.14,-8.40) rectangle (9.29,-8.30);
+\fill[SevMedia!25] (6.14,-8.70) rectangle (10.57,-8.44);
+\fill[SevMedia] (6.14,-8.70) rectangle (8.80,-8.44);
+\draw[SevMedia] (6.14,-8.70) rectangle (10.57,-8.44);
+\node[anchor=west, font=\scriptsize\bfseries] at (10.62,-8.55) {60\,\% + fase 2};
+\node[anchor=east, font=\small] at (-1.25,-9.00) {3.6 Perfil y mis cuartos};
+\node[font=\small\bfseries, text=GrisOscuro] at (-0.65,-9.00) {ET};
+\fill[gray!55] (10.14,-8.90) rectangle (11.29,-8.80);
+\fill[Rama4!25] (9.00,-9.20) rectangle (10.57,-8.94);
+\fill[Rama4] (9.00,-9.20) rectangle (10.57,-8.94);
+\draw[Rama4] (9.00,-9.20) rectangle (10.57,-8.94);
+\node[anchor=west, font=\scriptsize\bfseries] at (11.34,-9.05) {100\,\%};
+\node[anchor=east, font=\normalsize\bfseries, text=Rama4] at (-1.25,-9.50) {4 Pruebas y validación};
+\node[anchor=east, font=\small] at (-1.25,-10.00) {4.1 Pruebas del motor};
+\node[font=\small\bfseries, text=GrisOscuro] at (-0.65,-10.00) {VQ};
+\fill[gray!55] (4.00,-9.90) rectangle (5.14,-9.80);
+\fill[Rama4!25] (4.00,-10.20) rectangle (5.71,-9.94);
+\fill[Rama4] (4.00,-10.20) rectangle (5.71,-9.94);
+\draw[Rama4] (4.00,-10.20) rectangle (5.71,-9.94);
+\node[anchor=west, font=\scriptsize\bfseries] at (5.76,-10.05) {100\,\%};
+\node[anchor=east, font=\small] at (-1.25,-10.50) {4.2 Levantamiento de cuartos};
+\node[font=\small\bfseries, text=GrisOscuro] at (-0.65,-10.50) {CP};
+\fill[gray!55] (3.00,-10.40) rectangle (4.14,-10.30);
+\fill[Rama4!25] (3.00,-10.70) rectangle (11.14,-10.44);
+\fill[Rama4] (3.00,-10.70) rectangle (11.14,-10.44);
+\draw[Rama4] (3.00,-10.70) rectangle (11.14,-10.44);
+\node[anchor=west, font=\scriptsize\bfseries] at (11.19,-10.55) {100\,\%};
+\node[anchor=east, font=\small] at (-1.25,-11.00) {4.3 Piloto con clientes};
+\node[font=\small\bfseries, text=GrisOscuro] at (-0.65,-11.00) {CP};
+\fill[gray!55] (10.14,-10.90) rectangle (11.29,-10.80);
+\fill[SevMedia!25] (10.57,-11.20) rectangle (11.14,-10.94);
+\fill[SevMedia] (10.57,-11.20) rectangle (10.97,-10.94);
+\draw[SevMedia] (10.57,-11.20) rectangle (11.14,-10.94);
+\node[anchor=west, font=\scriptsize\bfseries] at (11.34,-11.05) {70\,\% + fase 2};
+\node[anchor=east, font=\small] at (-1.25,-11.50) {4.4 Pruebas de aceptación};
+\node[font=\small\bfseries, text=GrisOscuro] at (-0.65,-11.50) {ET};
+\fill[gray!55] (11.29,-11.40) rectangle (12.43,-11.30);
+\fill[SevMedia!25] (14.00,-11.70) rectangle (14.57,-11.44);
+\fill[SevMedia] (14.00,-11.70) rectangle (14.34,-11.44);
+\draw[SevMedia] (14.00,-11.70) rectangle (14.57,-11.44);
+\node[anchor=west, font=\scriptsize\bfseries] at (14.62,-11.55) {60\,\% + fase 2};
+\node[anchor=east, font=\normalsize\bfseries, text=Rama5] at (-1.25,-12.00) {5 Cierre};
+\node[anchor=east, font=\small] at (-1.25,-12.50) {5.1 Manuales};
+\node[font=\small\bfseries, text=GrisOscuro] at (-0.65,-12.50) {ET};
+\fill[gray!55] (12.29,-12.40) rectangle (13.43,-12.30);
+\fill[Rama4!25] (14.00,-12.70) rectangle (15.00,-12.44);
+\fill[Rama4] (14.00,-12.70) rectangle (15.00,-12.44);
+\draw[Rama4] (14.00,-12.70) rectangle (15.00,-12.44);
+\node[anchor=west, font=\scriptsize\bfseries] at (15.05,-12.55) {100\,\%};
+\node[anchor=east, font=\small] at (-1.25,-13.00) {5.2 Informe final y exposición};
+\node[font=\small\bfseries, text=GrisOscuro] at (-0.65,-13.00) {CP};
+\fill[gray!55] (13.29,-12.90) rectangle (15.14,-12.80);
+\fill[Rama4!25] (13.29,-13.20) rectangle (15.00,-12.94);
+\fill[Rama4] (13.29,-13.20) rectangle (15.00,-12.94);
+\draw[Rama4] (13.29,-13.20) rectangle (15.00,-12.94);
+\node[anchor=west, font=\scriptsize\bfseries] at (15.19,-13.05) {100\,\%};
+\node[anchor=east, font=\small] at (-1.25,-13.50) {5.3 Lecciones aprendidas y acta de cierre};
+\node[font=\small\bfseries, text=GrisOscuro] at (-0.65,-13.50) {VQ};
+\fill[gray!55] (15.00,-13.40) rectangle (15.43,-13.30);
+\fill[Rama4!25] (15.00,-13.70) rectangle (15.57,-13.44);
+\fill[Rama4] (15.00,-13.70) rectangle (15.57,-13.44);
+\draw[Rama4] (15.00,-13.70) rectangle (15.57,-13.44);
+\node[anchor=west, font=\scriptsize\bfseries] at (15.62,-13.55) {100\,\%};
+\node[anchor=east, font=\normalsize\bfseries, text=RaciR] at (-1.25,-14.05) {Hitos};
+\node[diamond, fill=RaciR, inner sep=2.5pt] at (1.71,-14.05) {};
+\node[font=\scriptsize\bfseries, text=RaciR, above=1pt] at (1.71,-13.93) {H1};
+\node[diamond, fill=RaciR, inner sep=2.5pt] at (3.29,-14.05) {};
+\node[font=\scriptsize\bfseries, text=RaciR, above=1pt] at (3.29,-13.93) {H2};
+\node[diamond, fill=RaciR, inner sep=2.5pt] at (5.71,-14.05) {};
+\node[font=\scriptsize\bfseries, text=RaciR, above=1pt] at (5.71,-13.93) {H3};
+\node[diamond, fill=RaciR, inner sep=2.5pt] at (8.14,-14.05) {};
+\node[font=\scriptsize\bfseries, text=RaciR, above=1pt] at (8.14,-13.93) {H4};
+\node[diamond, draw=gray, inner sep=2pt] at (10.29,-14.05) {};
+\node[diamond, fill=RaciR, inner sep=2.5pt] at (11.43,-14.05) {};
+\node[font=\scriptsize\bfseries, text=RaciR, above=1pt] at (11.43,-13.93) {H5};
+\node[diamond, draw=gray, inner sep=2pt] at (11.29,-14.05) {};
+\node[diamond, fill=RaciR, inner sep=2.5pt] at (12.71,-14.05) {};
+\node[font=\scriptsize\bfseries, text=RaciR, above=1pt] at (12.71,-13.93) {H6};
+\node[diamond, draw=gray, inner sep=2pt] at (12.43,-14.05) {};
+\node[diamond, fill=RaciR, inner sep=2.5pt] at (13.71,-14.05) {};
+\node[font=\scriptsize\bfseries, text=RaciR, above=1pt] at (13.71,-13.93) {H7};
+\node[diamond, fill=RaciR, inner sep=2.5pt] at (15.14,-14.05) {};
+\node[font=\scriptsize\bfseries, text=RaciR, above=1pt] at (15.14,-13.93) {H8};
+\node[diamond, draw=gray, inner sep=2pt] at (15.43,-14.05) {};
+\node[diamond, fill=RaciR, inner sep=2.5pt] at (15.71,-14.05) {};
+\node[font=\scriptsize\bfseries, text=RaciR, above=1pt] at (15.71,-13.93) {H9};
+\draw[RaciR, line width=1.3pt, dashed] (15.57,1.1) -- (15.57,-14.40) node[below, font=\small\bfseries, text=RaciR]{cierre 18/12};
+\end{tikzpicture}
+\end{grande}
+\vspace{0.1cm}
+{\footnotesize\noindent \tikz{\fill[gray!55] (0,0) rectangle (0.5,0.1);}~Línea base \quad \tikz{\fill[Rama4] (0,0) rectangle (0.5,0.25);}~Terminado \quad \tikz{\fill[SevMedia] (0,0) rectangle (0.25,0.25); \fill[SevMedia!25] (0.25,0) rectangle (0.5,0.25);}~Parcial (parte llena = entregado; el resto pasa a la fase 2) \quad \tikz{\node[diamond, fill=RaciR, inner sep=2pt]{};}~Hito \quad \tikz{\node[diamond, draw=gray, inner sep=2pt]{};}~Hito en línea base \quad Responsables: CP Clyde, RA Ruth, ET Eliseo, VQ Viviana. Avance al cierre del 18/12.}
+\end{hojah}
+
+\begin{hojah}{Red de Actividades y Ruta Crítica}
+\begin{grande}
+\begin{tikzpicture}[>=Stealth, nd/.style={draw=#1, fill=#1!10, line width=1pt, rounded corners=3pt, minimum width=2.0cm, minimum height=1.2cm, align=center, font=\normalsize, inner sep=2pt}]
+\newcommand{\nd}[6]{\node[nd=#5, #6] (#1) at (#3) {\textbf{#2}\\{\small #4}};}
+\nd{n21}{2.1}{0,0}{1.00 sem}{RaciR}{line width=2pt}
+\nd{n11}{1.1}{0,-2.2}{2.00 sem}{Rama1}{}
+\nd{n12}{1.2}{2.8,0}{1.00 sem}{RaciR}{line width=2pt}
+\nd{n22}{2.2}{5.6,1.6}{1.05 sem}{RaciR}{line width=2pt}
+\nd{n23}{2.3}{5.6,0}{1.05 sem}{RaciR}{line width=2pt}
+\nd{n31}{3.1}{5.6,-1.6}{2.10 sem}{RaciR}{line width=2pt}
+\nd{n13}{1.3}{5.6,-3.6}{1.05 sem}{Rama1}{}
+\nd{n32}{3.2}{8.4,0.8}{1.05 sem}{RaciR}{line width=2pt}
+\nd{n42}{4.2}{8.4,-1.0}{1.05 sem}{Rama4}{}
+\nd{n14}{1.4}{8.4,-3.6}{1.05 sem}{Rama1}{}
+\nd{n33}{3.3}{11.2,0.8}{2.10 sem}{RaciR}{line width=2pt}
+\nd{n41}{4.1}{11.2,-1.0}{1.05 sem}{Rama4}{}
+\nd{n34}{3.4}{14.0,1.6}{3.15 sem}{RaciR}{line width=2pt}
+\nd{n35}{3.5}{14.0,-0.4}{2.10 sem}{Rama3}{}
+\nd{n16}{1.6}{14.0,-2.4}{1.89 sem}{Rama1}{}
+\nd{n36}{3.6}{16.8,1.6}{1.05 sem}{RaciR}{line width=2pt}
+\nd{n43}{4.3}{16.8,-0.4}{1.05 sem}{RaciR}{line width=2pt}
+\nd{n44}{4.4}{19.6,0.6}{1.05 sem}{RaciR}{line width=2pt}
+\nd{n51}{5.1}{19.6,-1.6}{1.05 sem}{RaciR}{line width=2pt}
+\nd{n52}{5.2}{22.4,-1.6}{1.57 sem}{RaciR}{line width=2pt}
+\nd{n53}{5.3}{22.4,-3.6}{0.53 sem}{RaciR}{line width=2pt}
+\foreach \a/\b in {n21/n12, n12/n22, n12/n23, n12/n31, n22/n32, n23/n32, n31/n33, n32/n33, n33/n34, n34/n36, n34/n43, n36/n44, n43/n44, n44/n51, n51/n52, n52/n53} {\draw[->, line width=1.6pt, RaciR] (\a) -- (\b);}
+\foreach \a/\b in {n12/n13, n13/n14, n23/n42, n31/n41, n32/n41, n33/n35, n35/n36, n35/n43, n42/n43, n41/n44, n33/n16} {\draw[->, line width=1pt, gray] (\a) -- (\b);}
+\end{tikzpicture}
+\end{grande}
+\vspace{0.3cm}
+{\large\noindent \textcolor{RaciR}{\textbf{Ruta crítica}} (holgura cero): 2.1, 1.2, 2.2, 2.3, 3.1, 3.2, 3.3, 3.4, 3.6, 4.3, 4.4, 5.1, 5.2 y 5.3. Dura 15.60 semanas y termina el 16/12/2026. Con $t_e = (o + 4m + p)/6$ y $\sigma = 0.60$ semanas, la probabilidad de terminar hasta el 18/12 es del \textbf{75\,\%}. Al cierre, la 3.4 quedó en 60\,\% porque la nube pasó a la fase 2; las demás actividades críticas terminaron.}
+\end{hojah}
+\parte{4}{Ejecución y Producto}
+
+\Needspace{30\baselineskip}
+\section{Objetivos por Iteración}
+Cada sprint dura una semana (sábado a viernes) y tiene un objetivo medible que se revisa el viernes de 20:00 a 21:00. Los 12 sprints se cerraron. Desde el sprint 9 el plan cambió: el piloto se hizo con un formulario a 17 compañeros (SC-04) y la nube pasó a la fase 2 (SC-05).
+
+\vspace{0.1cm}
+{\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\textwidth}{@{}C{0.8cm} C{0.6cm} L P{3.9cm} C{2.2cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{Sprint} & \textbf{Sem.} & \textbf{Objetivo del sprint (nivel bajo)} & \textbf{Se logra si} & \textbf{Resultado} \\
+\midrule
+1 & 4 & Terminar la planificación base y avanzar el motor CASA SCORE. & Motor al 45\,\%; planificación al 95\,\%. & \etiqueta{SevAlta}{SPI 0.78} \\
+2 & 5 & Cerrar el motor y el modelo de datos; decidir sobre Horus Sentinel. & Motor con 4 criterios; acta de exclusión votada. & \etiqueta{SevAlta}{SPI 0.65} \\
+3 & 6 & Terminar la publicación de cuartos e iniciar el levantamiento. & Formulario con 4 fotos; 5 cuartos reales. & \etiqueta{SevAlta}{SPI 0.56} \\
+4 & 7 & Entregar el prototipo con ranking explicado. & Ranking de 5 cuartos en el orden esperado. & \etiqueta{Rama4}{Cumplido} \\
+5 & 8 & Sustentar la Unidad I y cerrar ranking y detalle. & Sustentación aprobada; 9 cuartos. & \etiqueta{Rama4}{Cumplido} \\
+6 & 10 & Aprobar el Plan de Dirección y preparar la nube. & Plan v1.1 firmado; proyecto Supabase creado. & \etiqueta{Rama4}{Cumplido} \\
+7 & 11 & Avanzar el registro en la nube y medir el desempeño. & Registro al 60\,\%; corte de valor ganado. & \etiqueta{SevMedia}{40\,\%} \\
+8 & 12 & Registro, sesión y perfil en la web; preparar el piloto. & Registro y perfil funcionando; formulario listo. & \etiqueta{Rama4}{Cumplido} \\
+9 & 13 & Piloto con el formulario a compañeros que alquilan. & 12 cuartos reales o más con su calificación. & \etiqueta{Rama4}{17 cuartos} \\
+10 & 14 & Llevar el registro y los datos a la nube. & Inicio de sesión en la nube. & \etiqueta{GrisOscuro}{Fase 2} \\
+11 & 15 & Corregir defectos y aceptar el MVP final. & 0 errores críticos; casos de prueba. & \etiqueta{SevMedia}{Parcial} \\
+12 & 16 & Validar el motor, informe final y corte de cierre. & 17 cuartos en la app; SPI y CPI finales. & \etiqueta{Rama4}{Cumplido} \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{0.1cm}
+{\small\noindent La semana 9 (exámenes parciales) no tiene sprint y la semana 17 (exámenes finales) se dedica al cierre: exposición el 14/12 y acta de cierre el 18/12.}
+\section{Producto Entregado}
+La app web de CasaScore funciona completa en una computadora: el navegador muestra la web, una API calcula el ranking y una base de datos PostgreSQL guarda usuarios, cuartos, fotos y preferencias. Se instala desde el repositorio con tres comandos y trae 12 cuartos de ejemplo; con un cuarto comando se agregan los 17 cuartos del piloto.
+
+\vspace{0.1cm}
+{\small
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\textwidth}{@{}C{1.1cm} P{3.4cm} L C{1.8cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{Código} & \textbf{Función} & \textbf{Cómo quedó} & \textbf{Estado} \\
+\midrule
+RF-01 & Registro e inicio de sesión & Cuentas de arrendatario y propietario con contraseña cifrada y sesión por token. & \etiqueta{Rama4}{Hecho} \\
+RF-02 & Publicación de cuartos & Formulario en 5 pasos con fotos de fachada, habitación, baño y ventana. & \etiqueta{Rama4}{Hecho} \\
+RF-03 & Punto de referencia & El arrendatario marca un punto en el mapa de Puno y ve distancia y minutos a pie. & \etiqueta{Rama4}{Hecho} \\
+RF-04 & Prioridades & Pesos de 0 a 5 para precio, cercanía, seguridad, servicios y baño. & \etiqueta{Rama4}{Hecho} \\
+RF-05 & Normalización 0--100 & Cada criterio pasa a una escala común antes de combinarse. & \etiqueta{Rama4}{Hecho} \\
+RF-06 & CASA SCORE y ranking & Promedio ponderado, bonificaciones y penalizaciones; lista de mayor a menor. & \etiqueta{Rama4}{Hecho} \\
+RF-07 & Explicación del puntaje & Desglose de los 5 criterios, bonos y descuentos en el detalle de cada cuarto. & \etiqueta{Rama4}{Hecho} \\
+RF-08 & Perfil y mis cuartos & Prioridades guardadas, favoritos, y editar u ocultar cuartos propios. & \etiqueta{Rama4}{Hecho} \\
+RF-09 & Datos en la nube & Los datos se guardan en PostgreSQL local; publicarlos en la nube pasa a la fase 2. & \etiqueta{GrisOscuro}{Fase 2} \\
+\bottomrule
+\end{tabularx}
+}
+
+\Needspace{14\baselineskip}
+\subsection{Cómo Está Construida}
+{\small
+\noindent\begin{tabularx}{\textwidth}{@{}P{3.6cm} L@{}}
+\toprule
+\textbf{Web:} & React 19 con TypeScript y Vite; mapa con Leaflet y OpenStreetMap. \\
+\textbf{API:} & Express 5 en Node.js; el ranking usa el mismo código del motor que la web. \\
+\textbf{Base de datos:} & PostgreSQL 14 o superior con 8 tablas (usuarios, sesiones, cuartos, servicios, condiciones, fotos, preferencias y favoritos). \\
+\textbf{Calidad:} & 12 pruebas automáticas del motor y de la distancia (Vitest), todas aprobadas; compilación sin errores. \\
+\textbf{Datos de prueba:} & 12 cuartos de ejemplo y 17 cuartos reales del piloto, anonimizados y con ubicación aproximada. \\
+\textbf{Repositorio:} & \texttt{github.com/xClaIDx/ProyectoTics}, carpeta \texttt{src/web}. \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{0.1cm}
+\begin{lstlisting}
+cd src/web
+npm install        # solo la primera vez
+npm run db:init    # crea la base de datos con los 12 cuartos de ejemplo
+npm run db:piloto  # agrega los 17 cuartos del piloto
+npm run dev        # web en http://localhost:5173 y API en http://localhost:3001
+\end{lstlisting}
+
+{\small\noindent\textbf{Qué cambió respecto al plan.} La arquitectura planificada usaba Supabase como nube. La prueba de la nube se atrasó (riesgo R02) y el equipo decidió entregar la app con su propia API y PostgreSQL, que ya cubría registro, sesión, perfil y datos compartidos dentro de una misma instalación. Los diagramas de esta sección muestran la arquitectura entregada; llevarla a un servidor en internet es el primer trabajo de la fase 2.}
+
+
+\begin{hojah}{UML: Diagrama de Clases}
+\begin{grande}
+\begin{tikzpicture}[>=Stealth, cl/.style={rectangle split, rectangle split parts=3, draw=#1, line width=1.1pt, rectangle split part fill={#1!25,white,white}, font=\normalsize, text width=5.0cm, align=left, inner sep=4pt}]
+\node[cl=AzulUNA] (usu) at (0,4) {\centering\textbf{Usuario}\nodepart{second}id: uuid\\nombre: texto\\correo: texto\\rol: arrendatario \textbar\ propietario\nodepart{third}+ registrarse()\\+ iniciarSesion(): Sesion};
+\node[cl=Rama4] (pref) at (-7.6,4) {\centering\textbf{Preferencia}\nodepart{second}pesos: precio, cercanía, seguridad, servicios, baño (0 a 5)\\refLat, refLng: decimal\nodepart{third}+ guardar()};
+\node[cl=GrisOscuro] (ses) at (7.6,5.2) {\centering\textbf{Sesion}\nodepart{second}token: texto\\creadaEn: fecha\nodepart{third}+ cerrar()};
+\node[cl=DoradoFIEI] (cua) at (0,-2.6) {\centering\textbf{Cuarto}\nodepart{second}id, titulo, direccion\\precio: S/, area: m$^2$\\banoPrivado, luzNatural: lógico\\lat, lng: decimal\\estado: activo \textbar\ oculto\nodepart{third}+ publicar()\\+ ocultar()};
+\node[cl=Rama2] (serv) at (7.6,0.2) {\centering\textbf{Servicios}\nodepart{second}agua24h, luz24h, internet24h\nodepart{third}};
+\node[cl=Rama2] (cond) at (7.6,-3.2) {\centering\textbf{Condiciones}\nodepart{second}entradaLibre, horaLlegada\\visitas, cocina, mascotas\\declaracionTransparente\nodepart{third}};
+\node[cl=Rama5] (foto) at (7.6,-6.6) {\centering\textbf{Foto}\nodepart{second}tipo: fachada, habitación, baño, ventana\\url: texto\nodepart{third}};
+\node[cl=RaciR] (mot) at (-7.6,-2.4) {\centering\textbf{MotorCasaScore}\nodepart{second}bonos y penalidades\nodepart{third}+ calcular(cuarto, pref): Desglose\\+ ordenar(cuartos): lista};
+\node[cl=RaciR] (des) at (-7.6,-6.8) {\centering\textbf{Desglose}\nodepart{second}criterios: 5 valores 0 a 100\\bonos, penalidades\\total: 0 a 100\nodepart{third}};
+\draw[thick] (usu.west) -- node[etq, above, pos=0.15]{1} node[etq, above, pos=0.85]{0..1} (pref.east);
+\draw[thick] (usu.east) -- node[etq, above, pos=0.15]{1} node[etq, above, pos=0.85]{*} (ses.west);
+\draw[thick] (usu.south) -- node[etq, right, pos=0.12]{1 propietario} node[etq, right, pos=0.82]{publica *} (cua.north);
+\draw[thick, dashed] ([xshift=1.2cm]usu.south) to[out=-60,in=60] node[etq, right]{favorito * a *} ([xshift=1.2cm]cua.north);
+\draw[thick] (cua.east) -- node[etq, above, pos=0.8]{1} (serv.west);
+\draw[thick] (cua.east) -- node[etq, above, pos=0.8]{1} (cond.west);
+\draw[thick] (cua.east) -- node[etq, below, pos=0.8]{4..*} (foto.west);
+\draw[->, thick, dashed] (mot.east) -- node[etq, above]{usa} (cua.west);
+\draw[->, thick, dashed] (mot.north) -- node[etq, right]{usa} (pref.south);
+\draw[->, thick] (mot.south) -- node[etq, right]{produce} (des.north);
+\end{tikzpicture}
+\end{grande}
+\vspace{0.3cm}
+{\large\noindent \textbf{Concepto.} El diagrama de clases muestra las entidades del sistema con sus datos (atributos) y lo que pueden hacer (métodos), y cómo se relacionan: 1 a 1, 1 a muchos (*) o muchos a muchos. Es la base del modelo de datos de 8 tablas de la base de datos.}
+\end{hojah}
+
+\begin{hojah}{UML: Diagrama de Secuencia del Ranking}
+\begin{grande}
+\begin{tikzpicture}[>=Stealth, font=\normalsize]
+\foreach \x/\n/\c in {0/Arrendatario/Rama4, 5.2/App web (React)/AzulUNA, 10.4/API (Express)/Rama2, 15.6/Motor CASA SCORE/RaciR, 20.8/Base de datos/Rama5} {
+  \node[draw=\c, fill=\c!15, line width=1.1pt, minimum width=4.2cm, minimum height=1.0cm, font=\large\bfseries] at (\x,0) {\n};
+  \draw[dashed, gray, line width=0.8pt] (\x,-0.5) -- (\x,-12.2);}
+\fill[Rama2!25] (10.25,-2.1) rectangle (10.55,-10.6);
+\fill[RaciR!25] (15.45,-5.6) rectangle (15.75,-9.6);
+\fill[Rama5!25] (20.65,-3.0) rectangle (20.95,-4.6);
+\newcommand{\msg}[5]{\draw[->, line width=1.1pt, #5] (#1,#3) -- node[above, font=\normalsize]{#4} (#2,#3);}
+\msg{0}{5.2}{-1.4}{1. elige pesos y punto}{}
+\msg{5.2}{10.4}{-2.3}{2. GET /api/ranking?lat\&lng\&pesos}{}
+\msg{10.4}{20.8}{-3.2}{3. leer cuartos activos}{}
+\msg{20.8}{10.4}{-4.3}{4. cuartos, servicios, condiciones y fotos}{dashed}
+\msg{10.4}{15.6}{-5.8}{5. calcular(cuartos, pesos, punto)}{}
+\draw[line width=1pt, DoradoFIEI] (14.0,-6.4) rectangle (19.6,-8.9);
+\node[draw=DoradoFIEI, fill=DoradoFIEI!20, font=\small\bfseries, anchor=north west] at (14.0,-6.4) {loop: cada cuarto};
+\draw[->, line width=1.1pt] (15.75,-7.0) -- ++(1.2,0) -- ++(0,-0.6) node[right=4pt, font=\normalsize, align=left, midway, fill=white]{6. distancia, normalizar,\\bonos y penalidades} -- ++(-1.2,0);
+\msg{15.6}{10.4}{-9.4}{7. lista ordenada con desglose}{dashed}
+\msg{10.4}{5.2}{-10.4}{8. JSON del ranking}{dashed}
+\msg{5.2}{0}{-11.4}{9. muestra la lista y los puntajes}{dashed}
+\end{tikzpicture}
+\end{grande}
+\vspace{0.2cm}
+{\large\noindent Flecha continua: llamada. Flecha discontinua: respuesta. El mismo código del motor se usa en la web, en la API y en la validación con el piloto; la app Android pasa a la fase 2.}
+\end{hojah}
+
+\begin{hojah}{UML: Despliegue y Estados del Cuarto}
+\begin{grande}
+\begin{tikzpicture}[>=Stealth, font=\normalsize, nodo/.style={draw=#1, line width=1.2pt, fill=#1!6, align=left, inner sep=8pt}, comp/.style={draw=#1, fill=white, line width=0.9pt, minimum width=3.6cm, minimum height=0.9cm, align=center}]
+\node[font=\Large\bfseries, text=AzulUNA] at (5.5,7.6) {Despliegue};
+\node[nodo=Rama4, minimum width=5.2cm, minimum height=3.4cm] (cel) at (0,4.6) {};
+\node[font=\large\bfseries, anchor=north west, text=Rama4] at (cel.north west) {\guillemotleft fase 2\guillemotright\ Celular Android};
+\node[comp=Rama4] at (0,4.1) {App Expo + motor};
+\node[comp=Rama4] at (0,3.1) {Caché SQLite};
+\node[nodo=AzulUNA, minimum width=5.2cm, minimum height=3.4cm] (nav) at (0,0) {};
+\node[font=\large\bfseries, anchor=north west, text=AzulUNA] at (nav.north west) {\guillemotleft dispositivo\guillemotright\ Navegador};
+\node[comp=AzulUNA] at (0,-0.5) {Web React (Vite)};
+\node[nodo=Rama2, minimum width=5.2cm, minimum height=3.4cm] (srv) at (7.0,0) {};
+\node[font=\large\bfseries, anchor=north west, text=Rama2] at (srv.north west) {\guillemotleft servidor\guillemotright\ API};
+\node[comp=Rama2] at (7.0,-0.1) {Express 5};
+\node[comp=Rama2] at (7.0,-1.1) {Motor CASA SCORE};
+\node[nodo=Rama5, minimum width=5.2cm, minimum height=3.4cm] (sb) at (7.0,4.6) {};
+\node[font=\large\bfseries, anchor=north west, text=Rama5] at (sb.north west) {\guillemotleft servidor\guillemotright\ Base de datos};
+\node[comp=Rama5] at (7.0,4.6) {PostgreSQL (8 tablas)};
+\node[comp=Rama5] at (7.0,3.6) {Usuarios y sesiones};
+\node[nodo=GrisOscuro, minimum width=5.2cm, minimum height=1.6cm, align=center, font=\large\bfseries] (osm) at (3.5,-4.0) {OpenStreetMap\\{\normalsize\mdseries teselas del mapa}};
+\draw[<->, line width=1.2pt, dashed, gray] (cel.east) -- node[etq, above]{fase 2} (sb.west);
+\draw[<->, line width=1.2pt] (nav.east) -- node[etq, above]{HTTPS / JSON} (srv.west);
+\draw[<->, line width=1.2pt] (srv.north) -- node[etq, right]{SQL} (sb.south);
+\draw[->, line width=1.2pt] (nav.south) -- (osm.north west);
+\draw[->, line width=1.2pt] (cel.south west) to[out=-120,in=150] (osm.west);
+\draw[gray, line width=1pt] (11.6,7.8) -- (11.6,-5.2);
+\node[font=\Large\bfseries, text=AzulUNA] at (17.6,7.6) {Estados de un cuarto};
+\fill (13.4,4.6) circle (0.25);
+\node[draw=AzulUNA, fill=AzulClaro, line width=1.1pt, rounded corners=10pt, minimum width=3.4cm, minimum height=1.2cm, font=\large\bfseries] (bor) at (16.6,4.6) {Borrador};
+\node[draw=Rama4, fill=Rama4!15, line width=1.1pt, rounded corners=10pt, minimum width=3.4cm, minimum height=1.2cm, font=\large\bfseries] (act) at (16.6,0.4) {Activo};
+\node[draw=GrisOscuro, fill=gray!15, line width=1.1pt, rounded corners=10pt, minimum width=3.4cm, minimum height=1.2cm, font=\large\bfseries] (ocu) at (21.4,0.4) {Oculto};
+\draw[->, line width=1.2pt] (13.65,4.6) -- node[etq, above]{nuevo} (bor.west);
+\draw[->, line width=1.2pt] (bor.south) -- node[etq, right, align=left]{publicar\\{[}datos y 4 fotos completos{]}} (act.north);
+\draw[->, line width=1.2pt] (bor.east) to[out=20,in=-20, looseness=4] node[etq, right]{guardar borrador} (bor.north east);
+\draw[->, line width=1.2pt] ([yshift=0.25cm]act.east) -- node[etq, above]{ocultar} ([yshift=0.25cm]ocu.west);
+\draw[->, line width=1.2pt] ([yshift=-0.25cm]ocu.west) -- node[etq, below]{mostrar} ([yshift=-0.25cm]act.east);
+\draw[->, line width=1.2pt] (act.west) to[out=200,in=160, looseness=4] node[etq, left]{editar} (act.south west);
+\end{tikzpicture}
+\end{grande}
+\vspace{0.2cm}
+{\large\noindent Solo los cuartos \textbf{activos} entran al ranking. La API revisa la sesión para que cada propietario edite y oculte únicamente sus propios cuartos. En la fase 1 la web, la API y la base de datos corren en la misma computadora; en la fase 2 se publican en un servidor en internet.}
+\end{hojah}
+\begin{hojah}{Ciclo de Vida del Software: Despliegue y Pruebas Continuas en Producción}
+\begin{grande}[11.8cm]
+\begin{tikzpicture}[>=Stealth]
+\newcommand{\et}[5]{\node[draw=#3, fill=#3!#5, line width=1.3pt, rounded corners=6pt, minimum width=3.6cm, minimum height=2.6cm, align=center, font=\large\bfseries, text=#4] (#1) at (#2) {};}
+\et{r}{0,0}{GrisOscuro}{black}{10}
+\et{d}{4.2,0}{GrisOscuro}{black}{10}
+\et{c}{8.4,0}{GrisOscuro}{black}{10}
+\et{p}{12.6,0}{GrisOscuro}{black}{10}
+\et{dep}{16.8,0}{RaciR}{RaciR}{12}
+\et{pc}{21.0,0}{RaciR}{RaciR}{12}
+\foreach \n/\t/\s in {r/Requisitos/RF-01 a RF-09, d/Diseño/{arquitectura\\y pantallas}, c/Construcción/sprints semanales, p/Pruebas/{12 automáticas\\y piloto}, dep/Despliegue/{local\\(nube en fase 2)}, pc/{Pruebas\\continuas}/{con datos reales}} {
+  \node[font=\large\bfseries, align=center] at ($(\n)+(0,0.5)$) {\t};
+  \node[font=\normalsize, align=center] at ($(\n)+(0,-0.6)$) {\s};}
+\foreach \a/\b in {r/d,d/c,c/p,p/dep,dep/pc} {\draw[->, line width=2pt, AzulUNA] (\a) -- (\b);}
+\draw[->, line width=2pt, Rama4, dashed] (pc.south) -- ++(0,-0.9) -| node[pos=0.25, below, font=\large\bfseries, text=Rama4]{retroalimentación de los usuarios al backlog} (c.south);
+\node[font=\Large\bfseries, text=RaciR] at (18.9,1.75) {Etapas de esta fase};
+\draw[RaciR, line width=1.2pt, dashed, rounded corners=8pt] (14.8,-1.4) rectangle (23.0,2.15);
+% detalle despliegue
+\node[draw=RaciR, fill=white, line width=1.1pt, rounded corners=5pt, text width=10.6cm, align=left, font=\large, anchor=north west] at (0,-3.3) {\textbf{\textcolor{RaciR}{Despliegue}}\\[2pt]
+1. Pull Request revisado por otro integrante y unido a \texttt{main}.\\
+2. Pasan las 12 pruebas automáticas y la compilación sin errores.\\
+3. Se instala con base de datos local y se etiqueta (v1.0); en la fase 2, en la nube.\\
+4. Prueba de humo: ingresar, ver el ranking, abrir un detalle y publicar.\\
+5. Si algo falla, se vuelve a la versión anterior en el mismo día.};
+\node[draw=RaciR, fill=white, line width=1.1pt, rounded corners=5pt, text width=11.4cm, align=left, font=\large, anchor=north west] at (11.4,-3.3) {\textbf{\textcolor{RaciR}{Pruebas continuas en producción}}\\[2pt]
+1. Los 17 cuartos del piloto se cargan con \texttt{npm run db:piloto}.\\
+2. Ranking desde distintos puntos de Puno: orden y desglose correctos.\\
+3. Tiempo de respuesta del ranking menor a 250 ms.\\
+4. En la nube (fase 2): uso de los planes gratuitos menor al 70\,\%.\\
+5. Cada defecto se registra como tarjeta \textit{Defecto} en el tablero.};
+\end{tikzpicture}
+\end{grande}
+\end{hojah}
+\parte{5}{Seguimiento y Control}
+\Needspace{24\baselineskip}
+\section{Corte de Valor Ganado al Cierre}
+El último corte medido es del 06/11. El corte de cierre se estima con el avance real de cada paquete al 18/12 y con el mismo rendimiento de costo observado (CPI 0.95). Lo que no se entrega no suma valor ganado y pasa a la fase 2.
+
+\vspace{0.1cm}
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\textwidth}{@{}C{0.7cm} P{3.6cm} Q{1.4cm} C{1.1cm} C{1.1cm} Q{1.4cm} L@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{Cód.} & \textbf{Paquete} & \textbf{BAC} & \textbf{06/11} & \textbf{Cierre} & \textbf{EV} & \textbf{Qué se entrega} \\
+\midrule
+3.4 & Nube, registro e inicio de sesión & 827.76 & 40\,\% & 60\,\% & 496.66 & Registro y sesión locales; la nube pasa a la fase 2. \\
+3.5 & Punto de referencia y criterios & 496.86 & 20\,\% & 60\,\% & 298.11 & Punto en el mapa; criterios nuevos a la fase 2. \\
+3.6 & Perfil y mis cuartos & 248.43 & 0\,\% & 100\,\% & 248.43 & Perfil, mis cuartos, prioridades y favoritos. \\
+4.2 & Levantamiento de cuartos & 474.43 & 67\,\% & 100\,\% & 474.43 & 17 cuartos reales (meta 12). \\
+4.3 & Piloto con clientes & 819.55 & 0\,\% & 70\,\% & 573.68 & 17 compañeros; la encuesta de la app pasa a la fase 2. \\
+4.4 & Pruebas de aceptación & 579.33 & 0\,\% & 60\,\% & 347.60 & Motor validado y API verificada; casos formales a la fase 2. \\
+5.1--5.3 & Manuales, informe final, lecciones y acta & 1,467.10 & 0\,\% & 100\,\% & 1,467.10 & Entregados entre el 14 y el 18/12. \\
+1.5 & Seguimiento y control & 1,061.03 & continuo & 100\,\% & 1,061.03 & Cortes, cambios y tablero hasta el cierre. \\
+-- & Los demás paquetes (1.1--1.4, 1.6, 2.1--2.3, 3.1--3.3 y 4.1) & 5,133.58 & 100\,\% & 100\,\% & 5,133.58 & Terminados antes del 06/11. \\
+\midrule
+\rowcolor{white}\multicolumn{2}{@{}l}{\textbf{Total}} & \textbf{11,108.07} & & & \textbf{10,100.62} & \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{0.15cm}
+\begin{center}
+\begin{tikzpicture}
+\tile{0}{0}{AzulUNA}{PV AL CIERRE}{11,108.07}{todo lo planificado}
+\tile{4.25}{0}{Rama4}{EV AL CIERRE}{10,100.62}{90.9\,\% del trabajo}
+\tile{8.5}{0}{SevMedia}{AC AL CIERRE}{10,636.68}{costo estimado}
+\tile{12.75}{0}{SevMedia}{CPI / SPI}{0.95 / 0.91}{SV $-$1,007.44; CV $-$536.06}
+\end{tikzpicture}
+\end{center}
+
+{\small\noindent El \textbf{CPI de 0.95} dice que por cada sol gastado se obtuvo 0.95 de trabajo, en el límite de la meta. El \textbf{SPI de 0.91} no indica atraso en las fechas: el proyecto cierra el 18/12 como estaba previsto, pero S/ 1,007.44 del trabajo planificado pasa a la fase 2. El costo estimado al cierre (S/ 10,636.68) queda debajo del presupuesto del trabajo y la contingencia no se usó.}
+
+
+
+\Needspace{16\baselineskip}
+\section{Calidad del Producto}
+{\small
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\textwidth}{@{}P{3.4cm} L C{2.2cm} C{1.7cm} C{1.9cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{ISO/IEC 25010:2023} & \textbf{Métrica} & \textbf{Meta} & \textbf{Al cierre} & \textbf{Estado} \\
+\midrule
+Adecuación funcional & Requisitos aceptados y desglose correcto & 100\,\% & 8 de 9 & \etiqueta{SevMedia}{Parcial} \\
+Corrección del motor & Categoría igual a la del inquilino (piloto) & sin meta & 9 de 17 & \etiqueta{SevMedia}{Mejorar} \\
+Eficiencia de desempeño & Tiempo del ranking con 500 cuartos & $\le$ 250 ms & Cumple & \etiqueta{Rama4}{Cumplido} \\
+Capacidad de interacción & Tiempo para publicar sin ayuda; satisfacción & $\le$ 10 min; $\ge$ 80\,\% & No medido & \etiqueta{GrisOscuro}{Fase 2} \\
+Fiabilidad & Errores críticos abiertos al entregar & 0 & 0 conocidos & \etiqueta{SevMedia}{Parcial} \\
+Seguridad & Accesos indebidos entre roles & 0 & API con sesión & \etiqueta{SevMedia}{Parcial} \\
+Mantenibilidad & Pruebas automáticas del motor & 7 de 7 & 12 de 12 & \etiqueta{Rama4}{Cumplido} \\
+Flexibilidad & Funciona en Android 10 y en uno reciente & 2 de 2 & Solo web & \etiqueta{GrisOscuro}{Fase 2} \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{0.1cm}
+{\small\noindent Al cierre pasan 12 pruebas automáticas del motor CASA SCORE y del cálculo de distancia, y la API devolvió para los 17 cuartos del piloto los mismos puntajes que el cálculo directo del motor. Cada Pull Request lo revisa un integrante distinto al autor y la web se instala desde cero con \texttt{git clone}, \texttt{npm install}, \texttt{npm run db:init} y \texttt{npm run dev}.}
+
+\vspace{0.1cm}
+{\small\noindent\textbf{Concepto.} La calidad se \textbf{planifica} (qué métricas y metas), se \textbf{asegura} (revisando el proceso: revisión de código y de documentos) y se \textbf{controla} (midiendo el producto: pruebas y encuesta). ISO/IEC 25010 es la norma internacional que define las características de calidad de un software; elegimos las siete que importan a CasaScore.}
+\Needspace{28\baselineskip}
+\section{Riesgos del Cierre}
+Para el cierre se agregaron los riesgos R09 a R12 y se planificó revisar el registro cada dos semanas. La tabla muestra cómo terminó cada riesgo del cierre.
+
+\vspace{0.1cm}
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\draw[line width=1.5pt, AzulUNA] (0,0) -- (15.6,0);
+\foreach \x/\d/\t in {0.6/13-11/{Revisión 1\\riesgos del cierre}, 4.6/27-11/{Revisión 2\\tras el piloto}, 8.6/11-12/{Revisión 3\\antes del informe}, 12.6/18-12/{Revisión final\\riesgos al año 1}} {
+  \node[circle, fill=RaciR, minimum size=0.35cm] at (\x,0) {};
+  \node[above=4pt, font=\small\bfseries, text=RaciR] at (\x,0.15) {\d};
+  \node[below=6pt, align=center] at (\x,-0.1) {\t};}
+\end{tikzpicture}
+\end{center}
+
+{\small
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\textwidth}{@{}C{0.9cm} L C{0.6cm} C{0.6cm} C{0.9cm} P{3.6cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{ID} & \textbf{Riesgo del cierre} & \textbf{P} & \textbf{I} & \textbf{Sev.} & \textbf{Resultado al cierre} \\
+\midrule
+R02 & El registro en la nube no queda listo para el piloto. & 3 & 3 & \etiqueta{SevAlta}{\,9\,} & Ocurrió: la nube pasa a la fase 2. \\
+R09 & Los clientes del piloto no aceptan el MVP como útil. & 2 & 3 & \etiqueta{SevAlta}{\,6\,} & No medido: la encuesta de la app pasa a la fase 2. \\
+R10 & El MVP en la nube se cae o supera los límites gratuitos. & 2 & 2 & \etiqueta{SevMedia}{\,4\,} & No aplica en la fase 1; pasa al año 1. \\
+R11 & Las lecciones aprendidas quedan incompletas por los exámenes. & 2 & 2 & \etiqueta{SevMedia}{\,4\,} & Cerrado: lecciones en este informe. \\
+R12 & No se define quién opera el producto en el año 1. & 2 & 3 & \etiqueta{SevAlta}{\,6\,} & Cerrado: responsables de la fase 2 en el acta. \\
+\bottomrule
+\end{tabularx}
+}
+
+\begin{hojah}{Valor Ganado: Curva S hasta el Cierre}
+\begin{grande}
+\begin{tikzpicture}[font=\large, >=Stealth]
+\foreach \v/\l in {0/0,2/2\,000,4/4\,000,6/6\,000,8/8\,000,10/10\,000,12/12\,000} {\draw[gray!25] (0,\v) -- (20,\v); \node[anchor=east, font=\normalsize] at (-0.1,\v) {\l};}
+\foreach \w in {1,...,17} {\node[font=\normalsize] at ({(\w-1)*1.25},-0.45) {\w};}
+\node[font=\normalsize\bfseries] at (10,-1.05) {Semana del semestre};
+\node[rotate=90, font=\normalsize\bfseries] at (-1.7,6) {Soles acumulados};
+\draw[line width=0.8pt] (0,0) -- (20.3,0); \draw[line width=0.8pt] (0,0) -- (0,12.4);
+\draw[GrisOscuro, dashed, line width=1pt] (0,11.108) -- (20,11.108) node[pos=0.02, above right, font=\normalsize\bfseries]{BAC del trabajo: S/ 11,108.07};
+\draw[RaciR, dashed, line width=1pt] (6.25,0) -- (6.25,12.2) node[above, font=\normalsize\bfseries, text=RaciR]{corte 1 (02/10)};
+\draw[RaciR, dashed, line width=1pt] (12.5,0) -- (12.5,12.2) node[above, font=\normalsize\bfseries, text=RaciR]{corte 2 (06/11)};
+\draw[AzulUNA, line width=2.6pt] (0.00,0.000) -- (1.25,0.559) -- (2.50,1.117) -- (3.75,2.420) -- (5.00,3.812) -- (6.25,4.691) -- (7.50,5.313) -- (8.75,6.061) -- (10.00,6.349) -- (11.25,6.960) -- (12.50,7.385) -- (13.75,8.230) -- (15.00,9.061) -- (16.25,9.530) -- (17.50,10.089) -- (18.75,10.876) -- (20.00,11.108);
+\draw[Rama4, line width=2.6pt] (0.00,0.000) -- (1.25,0.559) -- (2.50,1.117) -- (3.75,1.649) -- (5.00,2.149) -- (6.25,2.625) -- (7.50,3.611) -- (8.75,4.521) -- (10.00,5.149) -- (11.25,5.860) -- (12.50,6.426);
+\draw[RaciR, line width=2.6pt, dashed] (0.00,0.000) -- (1.25,0.559) -- (2.50,1.126) -- (3.75,1.704) -- (5.00,2.247) -- (6.25,2.736) -- (7.50,3.794) -- (8.75,4.761) -- (10.00,5.431) -- (11.25,6.170) -- (12.50,6.769);
+\draw[Rama4, line width=2.2pt, dotted] (12.50,6.426) -- (20.00,10.101);
+\draw[RaciR, line width=2.2pt, dotted] (12.50,6.769) -- (20.00,10.637);
+\draw[RaciR, dashed, line width=1pt] (20,0) -- (20,12.2) node[above, font=\normalsize\bfseries, text=RaciR]{cierre (18/12)};
+\node[right, font=\normalsize\bfseries, text=RaciR] at (20.1,10.72) {AC 10,636.68};
+\node[right, font=\normalsize\bfseries, text=Rama4] at (20.1,10.02) {EV 10,100.62};
+\draw[<->, line width=1.3pt] (19.75,10.101) -- (19.75,11.108);
+\node[right, font=\normalsize\bfseries] at (20.1,9.32) {SV $-$1,007.44 (fase 2)};
+\node[right, font=\normalsize\bfseries, text=AzulUNA] at (12.9,4.9) {Corte 2: PV 7,385.01};
+\node[right, font=\normalsize\bfseries, text=RaciR] at (12.9,4.2) {Corte 2: AC 6,768.95};
+\node[right, font=\normalsize\bfseries, text=Rama4] at (12.9,3.5) {Corte 2: EV 6,426.28};
+\draw[<->, line width=1.3pt] (12.25,6.426) -- node[left=8pt, font=\normalsize\bfseries, fill=white]{SV $-$958.73} (12.25,7.385);
+\end{tikzpicture}
+\end{grande}
+\vspace{0.1cm}
+{\large\noindent \textcolor{AzulUNA}{\rule{18pt}{3pt}}~PV: lo que debía estar hecho \quad \textcolor{Rama4}{\rule{18pt}{3pt}}~EV: lo realmente hecho \quad \textcolor{RaciR}{\rule{18pt}{3pt}}~AC: lo que costó. Entre los dos cortes medidos el SPI subió de 0.56 a 0.87. Las líneas punteadas llevan EV y AC al cierre estimado: SPI 0.91 y CPI 0.95; la brecha final es el trabajo que pasa a la fase 2.}
+\end{hojah}
+
+\begin{hojah}{Tablero de Indicadores al Cierre (18/12/2026)}
+\begin{grande}
+\begin{tikzpicture}
+\newcommand{\kpi}[6]{\node[draw=#3, fill=#3!9, line width=1.4pt, rounded corners=5pt, minimum width=5.4cm, minimum height=3.0cm] at (#1,#2) {};
+\node[font=\footnotesize\bfseries, text=GrisOscuro] at (#1,#2+1.05) {#4};
+\node[font=\Huge\bfseries, text=#3] at (#1,#2+0.2) {#5};
+\node[font=\small, text=GrisOscuro, text width=5.0cm, align=center] at (#1,#2-0.75) {#6};}
+\node[font=\Large\bfseries, text=AzulUNA, anchor=west] at (-2.7,2.1) {Cronograma y costo};
+\kpi{0}{0}{SevMedia}{SPI = EV / PV}{0.91}{brecha por el trabajo diferido}
+\kpi{5.8}{0}{Rama4}{CPI = EV / AC}{0.95}{verde en el límite}
+\kpi{11.6}{0}{SevMedia}{SV = EV $-$ PV}{$-$1,007.44}{trabajo que pasa a la fase 2}
+\kpi{17.4}{0}{SevMedia}{CV = EV $-$ AC}{$-$536.06}{ligero sobrecosto}
+\kpi{0}{-3.3}{Rama4}{AC AL CIERRE}{10,636.68}{debajo del BAC de 11,108.07}
+\kpi{5.8}{-3.3}{Rama4}{VAC = BAC $-$ AC}{471.39}{lo no gastado del trabajo}
+\kpi{11.6}{-3.3}{SevMedia}{AVANCE REAL}{90.9\,\%}{planificado: 100\,\%}
+\kpi{17.4}{-3.3}{Rama4}{CONTINGENCIA USADA}{S/ 0}{de S/ 555.40 disponibles}
+\node[font=\Large\bfseries, text=AzulUNA, anchor=west] at (-2.7,-5.4) {Producto, riesgos y cambios};
+\kpi{0}{-7.5}{Rama4}{PRUEBAS DEL MOTOR}{12 / 12}{aprobadas; la meta era 7}
+\kpi{5.8}{-7.5}{SevMedia}{FUNCIONES ENTREGADAS}{8 / 9}{la nube pasa a la fase 2}
+\kpi{11.6}{-7.5}{Rama4}{CUARTOS DEL PILOTO}{17 / 12}{meta cubierta}
+\kpi{17.4}{-7.5}{SevMedia}{VALIDACIÓN DEL MOTOR}{9 / 17}{categoría igual a la del inquilino}
+\kpi{0}{-10.8}{SevMedia}{RIESGOS QUE OCURRIERON}{2}{R02 nube y R01 propietarios}
+\kpi{5.8}{-10.8}{Rama4}{CAMBIOS REGISTRADOS}{5}{2 aprobados, 1 rechazado y 2 retirados}
+\kpi{11.6}{-10.8}{SevMedia}{GATES}{4 / 5}{G3 y G4 con observaciones; G5 el 18/12}
+\kpi{17.4}{-10.8}{Rama4}{DOCUMENTOS}{28 / 28}{expediente completo}
+\end{tikzpicture}
+\end{grande}
+\vspace{0.1cm}
+{\large\noindent \textbf{Semáforo:} \etiqueta{Rama4}{VERDE} 0.95 o más o meta cumplida \quad \etiqueta{SevMedia}{ÁMBAR} de 0.90 a 0.94 o meta parcial \quad \etiqueta{RaciR}{ROJO} menos de 0.90 o meta incumplida. Los valores de costo se estiman desde el último corte medido (06/11) con el avance real de cada paquete al cierre.}
+\end{hojah}
+
+
+\begin{hojah}{Riesgos: Matriz de Probabilidad e Impacto y Estado Final}
+\begin{minipage}[c]{10.4cm}
+\begin{adjustbox}{width=\linewidth}
+\begin{tikzpicture}[font=\large]
+\foreach \p in {1,2,3} {\foreach \i in {1,2,3} {
+  \pgfmathtruncatemacro{\sv}{\p*\i}
+  \ifnum\sv>5 \def\cc{SevAlta}\else\ifnum\sv>2 \def\cc{SevMedia}\else\def\cc{SevBaja}\fi\fi
+  \fill[\cc!30] ({(\i-1)*3.2},{(\p-1)*2.6}) rectangle ({\i*3.2},{\p*2.6});
+  \draw[white, line width=2pt] ({(\i-1)*3.2},{(\p-1)*2.6}) rectangle ({\i*3.2},{\p*2.6});
+  \node[font=\small, text=GrisOscuro, anchor=north east] at ({\i*3.2-0.1},{\p*2.6-0.1}) {\sv};}}
+\node[font=\Large\bfseries] at (8.0,6.5) {R02};
+\node[font=\Large\bfseries, align=center] at (8.0,3.9) {R01\\R08};
+\node[font=\Large\bfseries, align=center] at (4.8,3.9) {R05 R06\\R07};
+\node[font=\Large\bfseries] at (8.0,1.3) {R03};
+\node[font=\Large\bfseries] at (1.6,3.9) {R04};
+\foreach \i/\t in {1/Bajo,2/Medio,3/Alto} {\node[font=\normalsize] at ({(\i-0.5)*3.2},-0.4) {\t};}
+\foreach \p/\t in {1/Baja,2/Media,3/Alta} {\node[font=\normalsize, anchor=east] at (-0.1,{(\p-0.5)*2.6}) {\t};}
+\node[font=\normalsize\bfseries] at (4.8,-1.0) {Impacto};
+\node[font=\normalsize\bfseries, rotate=90] at (-1.7,3.9) {Probabilidad};
+\end{tikzpicture}
+\end{adjustbox}
+\end{minipage}\hfill
+\begin{minipage}[c]{12.4cm}
+{\normalsize
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\linewidth}{@{}C{1.0cm} L C{1.0cm} P{2.1cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{ID} & \textbf{Riesgo y respuesta} & \textbf{Sev.} & \textbf{Estado} \\
+\midrule
+R02 & Retraso de la nube: la nube pasa a la fase 2 (SC-05) & 9 & \etiqueta{SevAlta}{Ocurrió} \\
+R08 & Piloto fuera de la semana 13: se hizo del 13 al 17/11 & 6 & \etiqueta{Rama4}{Cerrado} \\
+R01 & Pocos propietarios: piloto con inquilinos; prueba con propietarios a la fase 2 & 6 & \etiqueta{SevMedia}{Ocurrió} \\
+R07 & Baja adopción: 17 compañeros respondieron & 4 & \etiqueta{Rama4}{Cerrado} \\
+R05 & Ausencia de un integrante: apoyo por tarjeta & 4 & \etiqueta{Rama4}{Cerrado} \\
+R06 & Límites del plan gratuito: no se usó la nube & 4 & \etiqueta{Rama4}{Cerrado} \\
+R03 & Falla de un equipo: todo en GitHub & 3 & \etiqueta{Rama4}{Cerrado} \\
+R04 & Alza de precios: se aceptó & 2 & \etiqueta{Rama4}{Cerrado} \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{0.2cm}
+{\normalsize\noindent Severidad $=$ probabilidad $\times$ impacto (1 a 9). Contingencia $= \sum$ impacto en soles $\times$ probabilidad $=$ S/ 555.40, sin uso al cierre.}
+\end{minipage}
+\end{hojah}
+
+\begin{hojah}{Diagrama de Flujo: Control de Cambios}
+\begin{grande}
+\begin{tikzpicture}[fl]
+\node[term] (ini) {Necesidad de cambio};
+\node[proc=3.4cm, right=of ini] (iss) {Registrar Issue con etiqueta \texttt{cambio}};
+\node[proc=3.6cm, right=of iss] (ana) {Análisis de impacto en 3 días: alcance, tiempo, costo, calidad y riesgos};
+\node[dec=2.6cm, right=of ana] (may) {Es un cambio mayor?};
+\node[proc=3.4cm, above=1.2cm of may] (pm) {Decide el PM\\{\small hasta 2 días y S/ 50, sin tocar entregables}};
+\node[proc=3.4cm, below=1.4cm of may] (vot) {Vota el sponsor en el control del martes};
+\node[dec=2.4cm, right=1.4cm of vot] (apr) {Unanimidad?};
+\node[proc=3.4cm, right=1.2cm of apr] (rech) {Rechazado: queda en el registro con su motivo};
+\node[proc=3.4cm, above=1.4cm of rech] (act) {Actualizar líneas base, tablero y documentos (versión nueva)};
+\node[term, above=1.0cm of act] (fin) {Comunicar en el acta};
+\draw[fle] (ini) -- (iss);
+\draw[fle] (iss) -- (ana);
+\draw[fle] (ana) -- (may);
+\draw[fle] (may) -- node[etq, right]{no} (pm);
+\draw[fle] (may) -- node[etq, right]{sí} (vot);
+\draw[fle] (vot) -- (apr);
+\draw[fle] (apr) -- node[etq, above]{no} (rech);
+\draw[fle] (apr) |- node[etq, pos=0.25, left]{sí} (act);
+\draw[fle] (pm) -| (act);
+\draw[fle] (act) -- (fin);
+\draw[fle] (rech.east) -- ++(0.6,0) |- (fin.east);
+\end{tikzpicture}
+\end{grande}
+\vspace{0.3cm}
+{\normalsize
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\linewidth}{@{}C{1.4cm} C{1.7cm} L P{3.6cm} C{2.4cm} C{2.4cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{ID} & \textbf{Fecha} & \textbf{Cambio o acción} & \textbf{Impacto principal} & \textbf{Responsable} & \textbf{Decisión} \\
+\midrule
+AC-01 & 29/09 & Ejecución en paralelo: el ranking avanza junto con la documentación & Cronograma (SPI 0.56) & Clyde & \etiqueta{Rama4}{Aplicada} \\
+SC-01 & 02/10 & Pasar de 8 a 10 horas semanales por integrante & Costo y equipo & Clyde & \etiqueta{SevAlta}{Rechazada} \\
+SC-02 & 10/11 & Mover el piloto a la semana 14 (23 al 27/11) & Cronograma (R08) & Ruth & \etiqueta{GrisOscuro}{Retirada} \\
+SC-03 & 13/11 & Bajar la meta de 15 a 12 cuartos para el piloto & Alcance (R01) & Clyde & \etiqueta{GrisOscuro}{Retirada} \\
+SC-04 & 13/11 & Hacer el piloto con un formulario a compañeros que alquilan (13 al 17/11) & Alcance y cronograma & Clyde & \etiqueta{Rama4}{Aprobada} \\
+SC-05 & 11/12 & Nube, criterios nuevos, encuesta de la app y casos formales pasan a la fase 2 & Alcance (S/ 1,007.44) & Clyde & \etiqueta{Rama4}{Aprobada} \\
+\bottomrule
+\end{tabularx}
+}
+\end{hojah}
+\parte{6}{Validación del Motor con el Piloto}
+
+\section{Cómo se Hizo la Validación}
+El piloto se hizo del 13 al 17/11/2026 con un formulario respondido por 17 compañeros que alquilan un cuarto en Puno. Cada uno registró los datos de su cuarto (precio, tamaño, baño, servicios, seguridad, reglas de la casa y dirección), los minutos que tarda a pie hasta la Ciudad Universitaria, cuánto le importa cada criterio (de 0 a 5) y una calificación de su cuarto de 1 a 5. Con esos datos se puso a prueba el motor CASA SCORE contra la opinión de quien vive en el cuarto.
+
+\vspace{0.1cm}
+{\small
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\textwidth}{@{}C{0.6cm} P{3.6cm} L@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{Paso} & \textbf{Qué se hizo} & \textbf{Detalle} \\
+\midrule
+1 & Limpiar los datos & Se quitaron nombres, correos y direcciones (cuartos C01 a C17). Se corrigieron 5 valores: un tamaño escrito como 6 x 8 (48 m²), tres pagos de servicios mayores que el alquiler y una garantía escrita a mano. \\
+2 & Ubicar cada cuarto & 11 cuartos en el punto medio de su calle o en su referencia (OpenStreetMap) y 6 con las coordenadas de Google Maps que dio cada inquilino. \\
+3 & Calcular el puntaje & Con el mismo código del motor de la app (12 de 12 pruebas aprobadas) y los pesos de 0 a 5 de cada inquilino, desde la UNA Puno. \\
+4 & Cargar en la app & El comando \texttt{npm run db:piloto} agrega los 17 cuartos a la app; la API devolvió los mismos puntajes que el cálculo. \\
+5 & Comparar & Puntaje contra calificación, tiempo a pie de la app contra el declarado, y variantes del motor con los mismos datos. \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{0.1cm}
+{\small\noindent\textbf{Concepto.} \textbf{Validar} un modelo es comprobar que sus resultados se parecen a la realidad que quiere representar. Aquí la realidad es la opinión del inquilino sobre su propio cuarto. Para comparar se usan categorías: la app da puntaje \textbf{alto} con 80 o más, \textbf{medio} de 50 a 79 y \textbf{bajo} con menos de 50; el inquilino da \textbf{alto} con 4 o 5, \textbf{medio} con 3 y \textbf{bajo} con 1 o 2. La \textbf{correlación de orden} (de Spearman) va de $-1$ a $1$ y mide si los cuartos mejor calificados también tienen mejor puntaje.}
+
+\Needspace{24\baselineskip}
+\section{Resultados del Motor con los 17 Cuartos}
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\textwidth}{@{}C{0.8cm} L C{1.4cm} C{1.3cm} C{1.4cm} C{1.3cm} C{1.0cm} C{1.1cm} P{1.9cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{ID} & \textbf{Zona} & \textbf{Calificación (1--5)} & \textbf{Puntaje (sus pesos)} & \textbf{Puntaje (pesos iguales)} & \textbf{Coinciden} & \textbf{Min app} & \textbf{Min dicho} & \textbf{Penalizaciones} \\
+\midrule
+C01 & Vallecito & 5 & 83 & 70 & \etiqueta{Rama4}{Sí} & 9 & 15 & $-$6 \\
+C02 & Vallecito & 4 & 53 & 53 & \etiqueta{RaciR}{No} & 10 & 5 & $-$12, $-$25 \\
+C03 & Llavini & 3 & 34 & 34 & \etiqueta{RaciR}{No} & 14 & 8 & $-$25 \\
+C04 & Llavini & 3 & 41 & 43 & \etiqueta{RaciR}{No} & 14 & 10 & $-$12, $-$25 \\
+C05 & Los Pinos & 5 & 84 & 79 & \etiqueta{Rama4}{Sí} & 38 & 40 & $-$12 \\
+C06 & Alto Alianza & 4 & 83 & 80 & \etiqueta{Rama4}{Sí} & 19 & 30 & $-$12 \\
+C07 & Villa Florida & 4 & 52 & 52 & \etiqueta{RaciR}{No} & 14 & 15 & $-$6, $-$12 \\
+C08 & Villa Florida & 4 & 85 & 86 & \etiqueta{Rama4}{Sí} & 14 & 20 & $-$12 \\
+C09 & Entorno UNA & 3 & 22 & 22 & \etiqueta{RaciR}{No} & 38 & 10 & $-$12, $-$12 \\
+C10 & Mercado Unión y Dignidad & 5 & 83 & 83 & \etiqueta{Rama4}{Sí} & 28 & 15 & -- \\
+C11 & Tobogán & 4 & 96 & 96 & \etiqueta{Rama4}{Sí} & 16 & 15 & -- \\
+C12 & Vallecito & 4 & 78 & 77 & \etiqueta{RaciR}{No} & 5 & 15 & -- \\
+C13 & Tobogán & 3 & 68 & 68 & \etiqueta{Rama4}{Sí} & 21 & 20 & -- \\
+C14 & Vallecito & 2 & 62 & 55 & \etiqueta{RaciR}{No} & 6 & 10 & $-$12 \\
+C15 & Jr. Lampa & 4 & 85 & 85 & \etiqueta{Rama4}{Sí} & 19 & 20 & -- \\
+C16 & Santa Rosa & 5 & 4 & 3 & \etiqueta{RaciR}{No} & 50 & 30 & $-$12, $-$25 \\
+C17 & Entorno UNA & 5 & 84 & 84 & \etiqueta{Rama4}{Sí} & 3 & 8 & $-$6, $-$12 \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{0.1cm}
+{\small\noindent Las ubicaciones son aproximadas (punto medio de la calle o un punto cercano), nunca la casa exacta. Con pesos iguales el mejor cuarto es C11 (96) y el último C16 (3).}
+
+\Needspace{30\baselineskip}
+\section{Puntaje de la App contra la Opinión del Inquilino}
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\fill[NivBajo!10] (0.0,0) rectangle (12.0,3.5);
+\fill[NivMedio!10] (0.0,3.5) rectangle (12.0,5.6000000000000005);
+\fill[NivAlto!10] (0.0,5.6000000000000005) rectangle (12.0,7.0);
+\draw[gray!30] (0,0.0) -- (12.0,0.0); \node[anchor=east, font=\scriptsize] at (-0.08,0.0) {0};
+\draw[gray!30] (0,1.4000000000000001) -- (12.0,1.4000000000000001); \node[anchor=east, font=\scriptsize] at (-0.08,1.4000000000000001) {20};
+\draw[gray!30] (0,2.8000000000000003) -- (12.0,2.8000000000000003); \node[anchor=east, font=\scriptsize] at (-0.08,2.8000000000000003) {40};
+\draw[gray!30] (0,3.5) -- (12.0,3.5); \node[anchor=east, font=\scriptsize] at (-0.08,3.5) {50};
+\draw[gray!30] (0,4.2) -- (12.0,4.2); \node[anchor=east, font=\scriptsize] at (-0.08,4.2) {60};
+\draw[gray!30] (0,5.6000000000000005) -- (12.0,5.6000000000000005); \node[anchor=east, font=\scriptsize] at (-0.08,5.6000000000000005) {80};
+\draw[gray!30] (0,7.0) -- (12.0,7.0); \node[anchor=east, font=\scriptsize] at (-0.08,7.0) {100};
+\node[font=\scriptsize] at (1.2000000000000002,-0.3) {1};
+\node[font=\scriptsize] at (3.5999999999999996,-0.3) {2};
+\node[font=\scriptsize] at (6.0,-0.3) {3};
+\node[font=\scriptsize] at (8.399999999999999,-0.3) {4};
+\node[font=\scriptsize] at (10.8,-0.3) {5};
+\draw[line width=0.8pt] (0,0) -- (12.0,0); \draw[line width=0.8pt] (0,0) -- (0,7.0);
+\node[font=\small\bfseries] at (6.0,-0.8) {Calificación que dio el inquilino a su cuarto (1 a 5)};
+\node[rotate=90, font=\small\bfseries] at (-1.0,3.5) {CASA SCORE con sus propios pesos};
+\node[anchor=east, font=\scriptsize\bfseries, text=NivAlto] at (11.9,6.3) {alto};
+\node[anchor=east, font=\scriptsize\bfseries, text=NivMedio] at (11.9,4.55) {medio};
+\node[anchor=east, font=\scriptsize\bfseries, text=NivBajo] at (11.9,1.75) {bajo};
+\fill[RaciR] (10.54,0.28) circle (2.6pt);
+\node[font=\tiny\bfseries, text=RaciR, anchor=west, inner sep=3pt] at (10.54,0.28) {C16};
+\fill[Rama4] (10.67,5.81) circle (2.6pt);
+\fill[Rama4] (10.80,5.81) circle (2.6pt);
+\fill[Rama4] (10.93,5.88) circle (2.6pt);
+\fill[Rama4] (11.06,5.88) circle (2.6pt);
+\fill[RaciR] (8.01,3.64) circle (2.6pt);
+\node[font=\tiny\bfseries, text=RaciR, anchor=west, inner sep=3pt] at (8.01,3.64) {C07};
+\fill[RaciR] (8.14,3.71) circle (2.6pt);
+\node[font=\tiny\bfseries, text=RaciR, anchor=east, inner sep=3pt] at (8.14,3.71) {C02};
+\fill[RaciR] (8.27,5.46) circle (2.6pt);
+\node[font=\tiny\bfseries, text=RaciR, anchor=west, inner sep=3pt] at (8.27,5.46) {C12};
+\fill[Rama4] (8.40,5.81) circle (2.6pt);
+\fill[Rama4] (8.53,5.95) circle (2.6pt);
+\fill[Rama4] (8.66,5.95) circle (2.6pt);
+\fill[Rama4] (8.79,6.72) circle (2.6pt);
+\fill[RaciR] (5.80,1.54) circle (2.6pt);
+\node[font=\tiny\bfseries, text=RaciR, anchor=west, inner sep=3pt] at (5.80,1.54) {C09};
+\fill[RaciR] (5.93,2.38) circle (2.6pt);
+\node[font=\tiny\bfseries, text=RaciR, anchor=east, inner sep=3pt] at (5.93,2.38) {C03};
+\fill[RaciR] (6.07,2.87) circle (2.6pt);
+\node[font=\tiny\bfseries, text=RaciR, anchor=west, inner sep=3pt] at (6.07,2.87) {C04};
+\fill[Rama4] (6.20,4.76) circle (2.6pt);
+\fill[RaciR] (3.60,4.34) circle (2.6pt);
+\node[font=\tiny\bfseries, text=RaciR, anchor=west, inner sep=3pt] at (3.60,4.34) {C14};
+\end{tikzpicture}
+\end{center}
+{\scriptsize\noindent \textcolor{Rama4}{$\bullet$}~La categoría de la app coincide con la del inquilino \quad \textcolor{RaciR}{$\bullet$}~No coincide (con su código). Las franjas de color son las categorías de la app; los puntos de una misma calificación se separan un poco para que no se tapen.}
+
+\vspace{0.15cm}
+\noindent\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+{\small
+\noindent\begin{tabularx}{\linewidth}{@{}L C{0.95cm} C{0.95cm} C{0.95cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{Inquilino \textbackslash{} App} & \textbf{Alto} & \textbf{Medio} & \textbf{Bajo} \\
+\midrule
+Alto (4 o 5) & \textbf{8} & 3 & 1 \\
+Medio (3) & 0 & \textbf{1} & 3 \\
+Bajo (1 o 2) & 0 & 1 & \textbf{0} \\
+\bottomrule
+\end{tabularx}
+}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.54\textwidth}\vspace{0pt}
+{\small
+\noindent\begin{tabularx}{\linewidth}{@{}L C{2.3cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{Indicador} & \textbf{Resultado} \\
+\midrule
+Categorías que coinciden & 9 de 17 \\
+Cuartos calificados 4 o 5 con puntaje alto & 8 de 12 \\
+Correlación de orden & 0.39 \\
+Promedio del puntaje / de la calificación & 64.5 / 3.94 \\
+\bottomrule
+\end{tabularx}
+}
+\end{minipage}
+
+\vspace{0.15cm}
+{\small\noindent\textbf{Lectura.} El motor acierta la categoría en 9 de 17 cuartos y ubica en puntaje alto a 8 de los 12 cuartos que sus inquilinos califican con 4 o 5. La correlación es positiva pero débil (0.39): el orden de la app se parece al de los inquilinos, aunque no siempre. Los desacuerdos grandes se explican por las penalizaciones. C16 recibe 5 de su inquilino, pero la app le resta 25 puntos por reglas no explicadas y 12 por la hora de llegada, y además está a 50 minutos a pie sin agua ni internet las 24 horas; C02 y C07 bajan a puntaje medio por restar visitas y reglas. En sentido contrario, C14 tiene puntaje medio (62) aunque su inquilino lo califica con 2: el motor no mide lo que le molesta.}
+
+\Needspace{30\baselineskip}
+\section{Distancia y Tiempo a Pie}
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\fill[AzulClaro] (0,0) -- (0.5818181818181818,0) -- (6.4,5.818181818181818) -- (6.4,6.4) -- (5.818181818181818,6.4) -- (0,0.5818181818181818) -- cycle;
+\draw[gray!30] (0,0.0) -- (6.4,0.0); \draw[gray!30] (0.0,0) -- (0.0,6.4); \node[anchor=east, font=\scriptsize] at (-0.08,0.0) {0}; \node[font=\scriptsize] at (0.0,-0.3) {0};
+\draw[gray!30] (0,1.1636363636363636) -- (6.4,1.1636363636363636); \draw[gray!30] (1.1636363636363636,0) -- (1.1636363636363636,6.4); \node[anchor=east, font=\scriptsize] at (-0.08,1.1636363636363636) {10}; \node[font=\scriptsize] at (1.1636363636363636,-0.3) {10};
+\draw[gray!30] (0,2.327272727272727) -- (6.4,2.327272727272727); \draw[gray!30] (2.327272727272727,0) -- (2.327272727272727,6.4); \node[anchor=east, font=\scriptsize] at (-0.08,2.327272727272727) {20}; \node[font=\scriptsize] at (2.327272727272727,-0.3) {20};
+\draw[gray!30] (0,3.4909090909090907) -- (6.4,3.4909090909090907); \draw[gray!30] (3.4909090909090907,0) -- (3.4909090909090907,6.4); \node[anchor=east, font=\scriptsize] at (-0.08,3.4909090909090907) {30}; \node[font=\scriptsize] at (3.4909090909090907,-0.3) {30};
+\draw[gray!30] (0,4.654545454545454) -- (6.4,4.654545454545454); \draw[gray!30] (4.654545454545454,0) -- (4.654545454545454,6.4); \node[anchor=east, font=\scriptsize] at (-0.08,4.654545454545454) {40}; \node[font=\scriptsize] at (4.654545454545454,-0.3) {40};
+\draw[gray!30] (0,5.818181818181818) -- (6.4,5.818181818181818); \draw[gray!30] (5.818181818181818,0) -- (5.818181818181818,6.4); \node[anchor=east, font=\scriptsize] at (-0.08,5.818181818181818) {50}; \node[font=\scriptsize] at (5.818181818181818,-0.3) {50};
+\draw[line width=0.8pt] (0,0) -- (6.4,0); \draw[line width=0.8pt] (0,0) -- (0,6.4);
+\draw[AzulUNA, dashed, line width=1pt] (0,0) -- (6.4,6.4) node[pos=0.93, above, sloped, font=\scriptsize\bfseries]{iguales};
+\node[font=\small\bfseries] at (3.2,-0.8) {Minutos a pie que dijo el inquilino};
+\node[rotate=90, font=\small\bfseries] at (-1.0,3.2) {Minutos a pie que calcula la app};
+\fill[RaciR] (1.75,1.07) circle (2.4pt); \node[font=\tiny, anchor=west, inner sep=1.5pt] at (1.80,1.07) {C01};
+\fill[RaciR] (0.58,1.18) circle (2.4pt); \node[font=\tiny, anchor=west, inner sep=1.5pt] at (0.63,1.18) {C02};
+\fill[RaciR] (0.93,1.66) circle (2.4pt); \node[font=\tiny, anchor=west, inner sep=1.5pt] at (0.98,1.66) {C03};
+\fill[Rama4] (1.16,1.66) circle (2.4pt); \node[font=\tiny, anchor=west, inner sep=1.5pt] at (1.21,1.66) {C04};
+\fill[Rama4] (4.65,4.45) circle (2.4pt); \node[font=\tiny, anchor=west, inner sep=1.5pt] at (4.70,4.45) {C05};
+\fill[RaciR] (3.49,2.18) circle (2.4pt); \node[font=\tiny, anchor=west, inner sep=1.5pt] at (3.54,2.18) {C06};
+\fill[Rama4] (1.75,1.63) circle (2.4pt); \node[font=\tiny, anchor=west, inner sep=1.5pt] at (1.80,1.63) {C07};
+\fill[RaciR] (2.33,1.63) circle (2.4pt); \node[font=\tiny, anchor=west, inner sep=1.5pt] at (2.38,1.63) {C08};
+\fill[RaciR] (1.16,4.42) circle (2.4pt); \node[font=\tiny, anchor=west, inner sep=1.5pt] at (1.21,4.42) {C09};
+\fill[RaciR] (1.75,3.32) circle (2.4pt); \node[font=\tiny, anchor=west, inner sep=1.5pt] at (1.80,3.32) {C10};
+\fill[Rama4] (1.75,1.86) circle (2.4pt); \node[font=\tiny, anchor=west, inner sep=1.5pt] at (1.80,1.86) {C11};
+\fill[RaciR] (1.75,0.61) circle (2.4pt); \node[font=\tiny, anchor=west, inner sep=1.5pt] at (1.80,0.61) {C12};
+\fill[Rama4] (2.33,2.46) circle (2.4pt); \node[font=\tiny, anchor=west, inner sep=1.5pt] at (2.38,2.46) {C13};
+\fill[Rama4] (1.16,0.65) circle (2.4pt); \node[font=\tiny, anchor=west, inner sep=1.5pt] at (1.21,0.65) {C14};
+\fill[Rama4] (2.33,2.21) circle (2.4pt); \node[font=\tiny, anchor=west, inner sep=1.5pt] at (2.38,2.21) {C15};
+\fill[RaciR] (3.49,5.84) circle (2.4pt); \node[font=\tiny, anchor=west, inner sep=1.5pt] at (3.54,5.84) {C16};
+\fill[Rama4] (0.93,0.37) circle (2.4pt); \node[font=\tiny, anchor=west, inner sep=1.5pt] at (0.98,0.37) {C17};
+\end{tikzpicture}
+\end{center}
+{\scriptsize\noindent \textcolor{Rama4}{$\bullet$}~Diferencia de 5 minutos o menos (franja celeste) \quad \textcolor{RaciR}{$\bullet$}~Diferencia mayor.}
+
+\vspace{0.1cm}
+{\small\noindent El tiempo que calcula la app y el que dijo cada inquilino van en la misma dirección (correlación de 0.61). El error promedio es de 7.4 minutos y 8 de 17 cuartos quedan dentro de $\pm$5 minutos. La app calcula la distancia en línea recta y la multiplica por 1.3 para aproximar las calles; el error crece en los cuartos ubicados en el punto medio de su calle, en C09 (la app calcula 38 minutos y el inquilino dijo 10) y en quienes van en combi y estiman el tiempo a pie de memoria.}
+
+\Needspace{18\baselineskip}
+\section{Prueba de Mejoras del Motor}
+Con los mismos 17 cuartos se probaron variantes del motor para ver qué cambio acerca más el puntaje a la opinión de los inquilinos.
+
+\vspace{0.1cm}
+{\small
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\textwidth}{@{}L C{2.6cm} C{2.8cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{Variante del motor} & \textbf{Correlación de orden} & \textbf{Categorías que coinciden} \\
+\midrule
+Motor actual & 0.39 & 9 de 17 \\
+Reglas no explicadas $-10$ (en vez de $-25$) & 0.41 & 10 de 17 \\
+Lo anterior y visitas $-6$ (en vez de $-12$) & 0.44 & 10 de 17 \\
+Todas las penalizaciones a la mitad & 0.47 & 10 de 17 \\
+Sin penalizaciones (solo como referencia) & 0.46 & 12 de 17 \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{0.1cm}
+{\small\noindent Bajar las penalizaciones a la mitad sube la correlación de 0.39 a 0.47. No se cambia el motor de la fase 1: la mejora se aplicará en la fase 2 junto con los criterios nuevos y se volverá a validar con más cuartos.}
+
+\Needspace{22\baselineskip}
+\section{Mejoras del Motor para la Fase 2}
+{\small
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\textwidth}{@{}P{3.6cm} L P{3.4cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{Mejora} & \textbf{Por qué} & \textbf{Cómo se medirá} \\
+\midrule
+Penalizaciones a la mitad & Las reglas no explicadas ($-25$) y la prohibición de visitas ($-12$) bajan el puntaje más de lo que perciben los inquilinos. & Correlación de orden de 0.47 o más. \\
+Estado del cuarto (humedad y acabado) & 3 inquilinos mencionaron piso sin acabar, humedad o falta de agua. & Nuevo criterio con foto del defecto. \\
+Personas por casa & Van de 1 a 25 personas por casa; 8 inquilinos comparten su cuarto. & Descuento por hacinamiento. \\
+Costo total & 10 inquilinos no tienen todos los servicios incluidos y pagan hasta S/ 220 más al mes. & Precio = alquiler + servicios. \\
+Lavandería & 15 de 17 casas tienen lavandería, 3 de ellas con lavadora. & Bono pequeño por lavadora. \\
+Tiempo a pie por calles & La línea recta por 1.3 deja 9 de 17 cuartos con más de 5 minutos de error. & Error promedio de 5 minutos o menos. \\
+Calibración con usuarios & Los pesos y puntos se fijaron sin datos reales. & Repetir esta validación cada semestre. \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{0.1cm}
+{\small\noindent\textbf{Límites de esta validación.} Son 17 casos de compañeros, así que el resultado es descriptivo y no permite conclusiones estadísticas. La calificación es sobre el cuarto y no sobre la app; la satisfacción con la app y la prueba de publicación con propietarios pasan a la fase 2. Las fotos fueron opcionales y nadie las subió, por eso la seguridad se tomó como la declaró cada inquilino.}
+
+\parte{7}{Evaluación y Auditoría}
+\section{Evaluación del Proyecto}
+Se evaluó la fase 1 con ocho criterios ponderados, en una escala de 0 a 20. El total es la suma de cada puntaje por su peso.
+
+\vspace{0.1cm}
+{\small
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\textwidth}{@{}P{4.0cm} C{1.0cm} C{1.4cm} C{1.6cm} L@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{Criterio} & \textbf{Peso} & \textbf{Puntaje (0--20)} & \textbf{Ponderado} & \textbf{Evidencia} \\
+\midrule
+Alcance & 20\,\% & 14 & 2.80 & 8 de 9 funciones; la nube pasa a la fase 2. \\
+Tiempo & 15\,\% & 13 & 1.95 & SPI 0.91: todo a tiempo salvo lo diferido. \\
+Costo & 15\,\% & 15 & 2.25 & CPI 0.95; contingencia sin usar. \\
+Calidad y aceptación & 15\,\% & 14 & 2.10 & 12 de 12 pruebas; motor validado con datos reales; sin casos formales con usuarios. \\
+Interesados y adopción & 10\,\% & 13 & 1.30 & 17 compañeros en el piloto; satisfacción con la app no medida. \\
+Riesgos y cambios & 10\,\% & 15 & 1.50 & Estado final de los 12 riesgos y 5 cambios registrados con su decisión. \\
+Documentación y transición & 10\,\% & 16 & 1.60 & 28 de 28 documentos; responsables del año 1 en el acta. \\
+Beneficios & 5\,\% & 8 & 0.40 & Se miden desde 2027. \\
+\midrule
+\rowcolor{white}\textbf{Total} & 100\,\% & & \textbf{13.90} & \etiqueta{SevMedia}{Regular, cerca de Bueno} \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{0.1cm}
+{\small\noindent Escala: 18 a 20 excelente, 14 a 17 bueno, 11 a 13 regular y menos de 11 deficiente. Lo que más baja el total es el alcance diferido y que la satisfacción con la app todavía no se midió.}
+
+\Needspace{30\baselineskip}
+\section{Auditoría de la Gestión}
+Se revisó si cada control de gestión existe y tiene evidencia. Un control parcial cuenta como medio.
+
+\vspace{0.1cm}
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\textwidth}{@{}C{0.6cm} P{3.6cm} C{1.5cm} L@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{N.\textsuperscript{o}} & \textbf{Control} & \textbf{Cumple} & \textbf{Evidencia o hallazgo} \\
+\midrule
+1 & Acta de constitución & \etiqueta{Rama4}{Sí} & Firmada el 11/09. \\
+2 & Plan de dirección aprobado & \etiqueta{Rama4}{Sí} & Aprobado el 26/10. \\
+3 & Líneas base de alcance, tiempo y costo & \etiqueta{Rama4}{Sí} & EDT, cronograma y presupuesto de S/ 11,663.47. \\
+4 & Registro de interesados actualizado & \etiqueta{SevMedia}{Parcial} & Hecho el 18/09; no se agregaron los participantes del piloto. \\
+5 & Registro de riesgos & \etiqueta{Rama4}{Sí} & Versión 1.1 y estado final de los 12 riesgos. \\
+6 & Registro de cambios & \etiqueta{Rama4}{Sí} & 5 cambios con su decisión. \\
+7 & Informes de desempeño periódicos & \etiqueta{SevMedia}{Parcial} & Cortes de las semanas 6 y 11 y corte de cierre estimado; no fueron semanales. \\
+8 & Actas de aceptación & \etiqueta{SevMedia}{Parcial} & Prototipo aceptado el 09/10; el MVP final se validó sin acta de usuarios. \\
+9 & Arquitectura documentada & \etiqueta{Rama4}{Sí} & Arquitectura entregada en este informe y en el manual técnico. \\
+10 & Transición y soporte & \etiqueta{SevMedia}{Parcial} & Responsables del año 1 en el acta; sin acuerdo formal de soporte. \\
+11 & Lecciones aprendidas & \etiqueta{Rama4}{Sí} & Perspectivas de los 4 roles y del sponsor. \\
+12 & Presupuesto y reservas & \etiqueta{Rama4}{Sí} & Contingencia de S/ 555.40 sin usar. \\
+13 & Contratos cerrados & \etiqueta{Rama4}{Sí} & No hubo contratos pagados. \\
+14 & Seguridad de la información & \etiqueta{SevMedia}{Parcial} & Contraseñas cifradas, sesión por token y consentimiento en el formulario; sin revisión de seguridad. \\
+15 & Beneficios con plan de medición & \etiqueta{Rama4}{Sí} & Ahorro de S/ 41.64 por arrendatario desde 2027. \\
+\midrule
+\rowcolor{white}\multicolumn{4}{@{}l}{\textbf{Resultado:} 10 Sí, 5 Parcial y 0 No; cumplimiento de 83\,\%.} \\
+\bottomrule
+\end{tabularx}
+}
+
+\Needspace{18\baselineskip}
+\section{Integración de los Procesos}
+{\small
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\textwidth}{@{}P{2.6cm} L C{1.1cm} P{4.0cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{Grupo de procesos} & \textbf{Evidencia} & \textbf{Nivel (1--5)} & \textbf{Brecha} \\
+\midrule
+Inicio & Acta firmada, registro de interesados y elección del proyecto con datos. & 4 & Interesados sin actualizar. \\
+Planificación & Plan de Dirección con EDT, cronograma, costos, riesgos, calidad y comunicaciones. & 3 & Se aprobó después de empezar a construir. \\
+Ejecución & 12 sprints, prototipo, app web y piloto con 17 compañeros. & 3 & Código concentrado en una persona. \\
+Monitoreo y control & Tablero con evidencia, cortes de valor ganado, cambios y riesgos. & 3 & Cortes no semanales. \\
+Cierre & Validación, informe final, lecciones y acta. & 4 & Satisfacción con la app pendiente. \\
+\midrule
+\rowcolor{white}\multicolumn{2}{@{}l}{\textbf{Nivel promedio}} & \textbf{3.4} & \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{0.1cm}
+{\small\noindent El inicio y el cierre fueron los procesos más sólidos. El más débil fue la planificación: se aprobó tarde, y ese atraso se trasladó a la ejecución y al control hasta la semana 11.}
+
+
+\Needspace{16\baselineskip}
+\section{Lista de Verificación de Gates}
+{\small
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\textwidth}{@{}C{0.9cm} L C{1.3cm} C{2.6cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{Gate} & \textbf{Condición para pasar} & \textbf{Fecha} & \textbf{Resultado} \\
+\midrule
+G1 & Acta de Constitución aprobada con objetivos medibles y líneas base iniciales. & 11/09 & \etiqueta{Rama4}{Pasó} \\
+G2 & MVP de la Unidad I con 5 cuartos en el orden esperado y 7 pruebas aprobadas. & 09/10 & \etiqueta{Rama4}{Pasó} \\
+G3 & Registro en la nube funcionando y piloto realizado con 10 arrendatarios y 5 propietarios. & 27/11 & \etiqueta{SevMedia}{Pasó con cambio} \\
+G4 & RF-01 a RF-09 aceptados, 0 errores críticos y 14 casos de prueba aprobados. & 04/12 & \etiqueta{SevMedia}{Con observaciones} \\
+G5 & Informe final expuesto, lecciones aprendidas y acta de cierre firmada. & 18/12 & \etiqueta{AzulUNA}{18/12} \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{0.1cm}
+{\small\noindent G3 pasó con el piloto hecho por formulario (SC-04) y sin la nube; G4 pasó con 8 de 9 funciones, el motor validado y sin casos formales de aceptación. Lo pendiente quedó en la fase 2 (SC-05).}
+
+\vspace{0.15cm}
+{\small\noindent\textbf{Concepto.} Un \textbf{gate} es un punto de decisión al final de una fase: el sponsor revisa el entregable contra su condición y decide si el proyecto pasa a la siguiente fase, corrige o se detiene. Así se controla un proyecto por fases sin esperar al final para saber si va bien.}
+
+\vspace{0.15cm}
+{\small\noindent\textbf{Definición de terminado:} una tarea pasa a Hecho cuando cumple su criterio de aceptación, otro integrante la revisó, su evidencia (commit o Pull Request) está enlazada en la tarjeta y sus horas reales están registradas.}
+
+\Needspace{40\baselineskip}
+\section{Lista de Verificación de Entregables}
+\newcommand{\ok}{\textcolor{Rama4}{\large$\checkmark$}}
+\newcommand{\pend}{\textcolor{GrisOscuro}{\large$\square$}}
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\rowcolors{2}{white}{GrisFila}
+\begin{longtable}{@{}C{0.8cm} >{\raggedright\arraybackslash}p{5.3cm} P{1.6cm} C{1.5cm} P{3.2cm} C{2.0cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{N.\textsuperscript{o}} & \textbf{Entregable} & \textbf{Responsable} & \textbf{Fecha} & \textbf{Evidencia en GitHub} & \textbf{Estado} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{AzulClaro}
+\textbf{N.\textsuperscript{o}} & \textbf{Entregable} & \textbf{Responsable} & \textbf{Fecha} & \textbf{Evidencia en GitHub} & \textbf{Estado} \\
+\midrule
+\endhead
+C1 & Políticas y gobernanza del equipo & Viviana & 04/09 & PR \#10 & \ok \\
+C2 & Acta de conformación del equipo & Viviana & 01/09 & PR \#9 & \ok \\
+C6 & Acta de compromiso del equipo & Clyde & 09/09 & commit 3b78d13 & \ok \\
+01 & Ficha técnica & Clyde & 02/09 & commit c20617f & \ok \\
+02 & Especificación de requerimientos & Eliseo & 04/09 & PR \#14 & \ok \\
+03 & Viabilidad y caso de negocio & Ruth & 10/09 & PR \#1 & \ok \\
+04 & Acta de Constitución & Clyde & 11/09 & commit c20617f & \ok \\
+05 & Registro de interesados & Clyde & 18/09 & commit c20617f & \ok \\
+06 & EDT y diccionario & Ruth & 18/09 & PR \#2 & \ok \\
+07 & Plan del equipo & Ruth & 18/09 & PR \#3 & \ok \\
+08 & Cronograma & Ruth & 18/09 & PR \#4 & \ok \\
+09 & Presupuesto & Ruth & 18/09 & PR \#5 & \ok \\
+10 & Plan y registro de riesgos (versión 1.1) & Viviana & 22/09 y 06/11 & PR \#11 y commit fdbba86 & \ok \\
+11 & Plan de calidad & Eliseo & 22/09 & PR \#15 & \ok \\
+12 & Plan de comunicaciones & Viviana & 22/09 & PR \#12 & \ok \\
+13 & Plan de contratos & Eliseo & 22/09 & PR \#16 & \ok \\
+14 & Arquitectura técnica & Eliseo & 22/09 & PR \#17 & \ok \\
+15 & Actas de los sprints 1 a 5 & Viviana & 16/10 & PR \#13 & \ok \\
+16 & Control del proyecto & Ruth & 02/10 & PR \#7 & \ok \\
+17 & Producto e informe de validación & Eliseo & 09/10 & PR \#18 y \#19 & \ok \\
+18 & Sustentación de la Unidad I & Clyde & 16/10 & commit 2ea9619 & \ok \\
+19 & Guía de marcos de referencia & Clyde & 20/10 & commit 2ea9619 & \ok \\
+20 & Plan de Dirección y su resumen & Clyde & 26/10 & commit 2ea9619 & \ok \\
+21 & Informe de desempeño & Ruth & 06/11 & PR \#8 & \ok \\
+-- & App web con ranking, mapa y publicación & Eliseo & 06/11 & PR \#20 & \ok \\
+-- & App v1.0 con perfil y los 17 cuartos del piloto & Clyde & 11/12 & src/web & \ok \\
+-- & Validación del motor con el piloto (datos anonimizados) & Clyde & 11/12 & Parte 6 de este informe & \ok \\
+00 & Expediente del proyecto (resumen gráfico) & Clyde & 09/11 & carpeta 00\_expediente & \ok \\
+29 & Bosquejo del cierre del proyecto & Clyde & 13/11 & carpeta 29\_bosquejo\_cierre & \ok \\
+22 & Registro de adaptación & Clyde & 14/12 & carpeta 22 & \ok \\
+23 & Plan de cierre y lecciones aprendidas & Viviana & 14/12 & carpeta 23 & \ok \\
+24 & Informe de auditoría y calidad & Eliseo & 14/12 & carpeta 24 & \ok \\
+25 & Informe de integración de procesos & Clyde & 14/12 & carpeta 25 & \ok \\
+26 & Manuales de usuario e instalación & Eliseo & 14/12 & carpeta 26 y src/web & \ok \\
+27 & Informe final y exposición & Clyde & 14/12 & carpeta 27 & \ok \\
+28 & Acta de cierre & Clyde & 18/12 & firma el 18/12 & \ok \\
+\bottomrule
+\end{longtable}
+}
+\parte{8}{Cierre}
+
+\section{Cierre de la Fase 1}
+El proyecto del semestre es la fase 1 de un producto pensado para tres años o más. La fase se cierra el 18/12/2026 con la app web funcionando en una base de datos local con 8 de 9 funciones, el motor validado con 17 cuartos reales de compañeros y el expediente completo. Lo que no se llegó a hacer pasa a la fase 2, con su valor y su responsable.
+
+\Needspace{20\baselineskip}
+\section{Resultados contra los Objetivos}
+{\small
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\textwidth}{@{}P{2.6cm} P{3.6cm} L C{1.9cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{Objetivo} & \textbf{Meta} & \textbf{Resultado al cierre} & \textbf{Estado} \\
+\midrule
+Propósito & Validado con clientes y operando en la nube & Motor validado con 17 cuartos reales; app operando en local & \etiqueta{SevMedia}{Parcial} \\
+O1 Prototipo & Ranking explicado; 7 pruebas & Entregado el 09/10; 12 de 12 pruebas & \etiqueta{Rama4}{Cumplido} \\
+O2 MVP final & 9 funciones; 0 errores críticos & 8 de 9 funciones; sin errores críticos conocidos & \etiqueta{SevMedia}{Parcial} \\
+O3 Satisfacción & 80\,\% califica 4 o 5 & No medida; 12 de 17 inquilinos califican su cuarto con 4 o 5 & \etiqueta{GrisOscuro}{Fase 2} \\
+O4 Publicación & 5 propietarios en 10 min & No medida & \etiqueta{GrisOscuro}{Fase 2} \\
+O5 Costo y tiempo & CPI y SPI de 0.95 o más & CPI 0.95 y SPI 0.91; cierre en la fecha prevista & \etiqueta{SevMedia}{Parcial} \\
+Fin & Ahorro de S/ 41.64 por arrendatario & Se mide desde 2027 & \etiqueta{GrisOscuro}{2027} \\
+\bottomrule
+\end{tabularx}
+}
+
+\Needspace{18\baselineskip}
+\section{Lo que Pasa a la Fase 2}
+{\small
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\textwidth}{@{}L Q{2.0cm} P{3.2cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{Trabajo} & \textbf{Valor (S/)} & \textbf{Responsable} \\
+\midrule
+Publicar la app en la nube con datos compartidos (RF-09) & 331.10 & Eliseo Tarqui Ajahuana \\
+Criterios nuevos y mejoras del motor que salieron de la validación & 198.74 & Clyde N. Paricahua Pari \\
+Encuesta de satisfacción con la app y prueba de publicación con propietarios & 245.87 & Viviana M. Quisbert Quispe \\
+Casos formales de aceptación con usuarios & 231.73 & Ruth K. Apaza Solis \\
+\midrule
+\rowcolor{white}\textbf{Total diferido} & \textbf{1,007.44} & \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{0.1cm}
+{\small\noindent También pasan a la fase 2 las funciones previstas para el año 1: app Android conectada a la nube, mapa con todos los cuartos, calificaciones, reportes de publicaciones falsas, cobros dentro de la app y llegada a Juliaca.}
+
+
+
+\Needspace{14\baselineskip}
+\section{Lecciones Aprendidas}
+{\small
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\textwidth}{@{}P{2.0cm} L L@{}}
+\toprule
+\rowcolor{AzulClaro}
+& \textbf{Qué ocurrió} & \textbf{Qué haremos distinto} \\
+\midrule
+\textcolor{Rama4}{\textbf{Funcionó}} & Motor separado y probado; MVP de la Unidad I adelantado. & Separar la lógica desde el primer sprint. \\
+\textcolor{Rama4}{\textbf{Funcionó}} & Tablero con evidencia obligatoria y demostración cada viernes. & Mantenerlo en la operación del producto. \\
+\textcolor{Rama4}{\textbf{Funcionó}} & El piloto por formulario juntó 17 cuartos reales en 5 días sin depender de propietarios. & Validar con formularios cortos antes de construir una función. \\
+\textcolor{Rama4}{\textbf{Funcionó}} & El mismo código del motor sirvió para la web, la API y la validación. & Validar el motor con datos reales en cada versión. \\
+\textcolor{RaciR}{\textbf{Mejorar}} & Planificación firmada con dos semanas de retraso (SPI 0.56). & Planificación mínima firmada antes de construir. \\
+\textcolor{RaciR}{\textbf{Mejorar}} & Sin prueba de concepto de la nube; R02 ocurrió y la nube pasó a la fase 2. & Prueba técnica corta en la primera iteración. \\
+\textcolor{RaciR}{\textbf{Mejorar}} & Penalizaciones del motor fijadas sin datos; restan más de lo que perciben los inquilinos. & Calibrar pesos y penalizaciones con usuarios reales. \\
+\textcolor{RaciR}{\textbf{Mejorar}} & El código quedó concentrado en una persona. & Repartir tarjetas de código y revisar en pareja. \\
+\textcolor{RaciR}{\textbf{Mejorar}} & El formulario pidió nombres y direcciones exactas. & Anonimizar desde el inicio y guardar lo privado fuera del repositorio. \\
+\bottomrule
+\end{tabularx}
+}
+
+\begin{hojah}{Proceso de Cierre de la Fase (PMBOK)}
+\begin{grande}[12.6cm]
+\begin{tikzpicture}[>=Stealth]
+\newcommand{\paso}[6]{
+\node[draw=#4, fill=#4!10, line width=1.3pt, rounded corners=6pt, minimum width=5.6cm, minimum height=4.6cm] (#1) at (#2) {};
+\node[circle, fill=#4, text=white, font=\Large\bfseries, minimum size=0.9cm] at ($(#2)+(-2.25,1.7)$) {#3};
+\node[font=\large\bfseries, text=#4, anchor=west, text width=4.3cm] at ($(#2)+(-1.7,1.7)$) {#5};
+\node[font=\large, text width=5.1cm, align=left] at ($(#2)+(0,-0.3)$) {#6};}
+\paso{a}{0,0}{1}{AzulUNA}{Verificar\\entregables}{Cada entregable contra su criterio de aceptación. \textbf{Resultado:} 28 de 28 documentos y app web con 8 de 9 funciones.}
+\paso{b}{6.0,0}{2}{AzulUNA}{Aceptación formal}{Votación del sponsor en el gate G5 y acta de cierre firmada. \textbf{Fecha:} 18/12.}
+\paso{c}{12.0,0}{3}{AzulUNA}{Cerrar contratos}{No hubo contratos pagados; la cuenta de Google Play pasa a la fase 2. \textbf{Fecha:} 11/12.}
+\paso{d}{18.0,0}{4}{AzulUNA}{Liberar recursos}{Horas del semestre y accesos; cada integrante queda a cargo de un trabajo de la fase 2. \textbf{Fecha:} 18/12.}
+\paso{e}{18.0,-5.2}{5}{Rama4}{Archivar}{Líneas base, cambios, actas e informes en el repositorio con su versión final. \textbf{Fecha:} 16/12.}
+\paso{f}{12.0,-5.2}{6}{Rama4}{Lecciones\\aprendidas}{Lo que funcionó, lo que no y qué haremos distinto, por rol. \textbf{Resultado:} en este informe.}
+\paso{g}{6.0,-5.2}{7}{Rama4}{Comunicar\\el cierre}{Informe final y exposición ante el asesor. \textbf{Fecha:} 14/12.}
+\paso{h}{0,-5.2}{8}{Rama4}{Medir beneficios}{Motor validado con 17 cuartos; satisfacción con la app y ahorro por arrendatario desde 2027.}
+\foreach \x/\y in {a/b,b/c,c/d,e/f,f/g,g/h} {\draw[->, line width=2pt, AzulUNA] (\x) -- (\y);}
+\draw[->, line width=2pt, AzulUNA] (d.south) -- (e.north);
+\end{tikzpicture}
+\end{grande}
+\vspace{0.2cm}
+{\large\noindent Los pasos 1 a 4 cierran lo administrativo; los pasos 5 a 8 conservan el conocimiento y el valor para las fases siguientes.}
+\end{hojah}
+
+\begin{hojah}{Perspectiva del Producto: Hoja de Ruta a Tres Años}
+\begin{grande}[12.4cm]
+\begin{tikzpicture}[>=Stealth]
+\draw[line width=3pt, AzulUNA, ->] (0,0) -- (24.2,0);
+\foreach \x/\t/\c/\s/\d in {0.3/2026-II: fase 1/RaciR/{Proyecto del semestre}/{App web en local, motor validado con 17 cuartos reales, expediente y cierre}, 6.3/2027: año 1/Rama4/{Fase 2 y operación en Puno}/{Nube y mejoras del motor; app en Google Play; 500 usuarios al mes, suscripción de S/ 5 por cuarto y publicidad}, 12.3/2028: año 2/Rama2/{Crecimiento}/{1,300 usuarios al mes, llegada a Juliaca, calificaciones y reportes de publicaciones}, 18.3/2029: año 3/Rama5/{Consolidación}/{2,100 usuarios al mes en la región Puno; desde 2030, Cusco, Arequipa y Tacna si se cumplen las metas}} {
+  \node[circle, fill=\c, minimum size=0.6cm] at (\x+2.6,0) {};
+  \node[fill=\c, text=white, font=\large\bfseries, minimum width=5.4cm, minimum height=0.9cm, anchor=south west] at (\x,0.6) {\t};
+  \node[draw=\c, fill=\c!8, line width=1.2pt, text width=5.0cm, align=left, font=\normalsize, anchor=north west, minimum height=4.0cm] at (\x,-0.6) {\textbf{\s}\\[3pt]\d};}
+\node[font=\large\bfseries, text=RaciR, align=center] at (2.9,3.0) {Se cierra en diciembre};
+\draw[RaciR, line width=1.4pt, dashed] (5.95,-5.0) -- (5.95,3.3);
+\node[font=\normalsize, text width=23cm, align=left, anchor=north west] at (0,-5.3) {Beneficio esperado para los arrendatarios: S/ 14,574 (año 1), S/ 37,892 (año 2) y S/ 61,211 (año 3). VAN económico a 3 años de S/ 82,891; con su propio dinero la app recupera la inversión en 3.6 años y a 10 años tiene un VAN financiero de S/ 51,661.};
+\end{tikzpicture}
+\end{grande}
+\end{hojah}
+
+
+\clearpage
+\Needspace{22\baselineskip}
+\section{Acta de Cierre (Resumen)}
+{\small
+\noindent\begin{tabularx}{\textwidth}{@{}P{4.0cm} L@{}}
+\toprule
+\textbf{Fase que se cierra:} & Fase 1 de CasaScore: MVP validado con datos reales (semestre 2026-II). \\
+\textbf{Fecha prevista:} & viernes 18/12/2026, con los cuatro integrantes y el docente asesor. \\
+\textbf{Entregables aceptados:} & App web con 8 de 9 funciones; validación del motor con 17 cuartos; expediente de 28 documentos. \\
+\textbf{Entregables diferidos:} & Nube, criterios nuevos, encuesta de satisfacción, prueba con propietarios y casos formales de aceptación (S/ 1,007.44). \\
+\textbf{Indicadores finales:} & CPI 0.95, SPI 0.91, avance de 90.9\,\%, contingencia sin usar y evaluación de 13.9 sobre 20. \\
+\textbf{Decisión propuesta:} & Se acepta el cierre de la fase 1 con observaciones y se aprueba la fase 2. \\
+\textbf{Continuidad:} & Cada integrante es responsable de un trabajo de la fase 2; las cuentas y el código quedan en el repositorio del equipo. \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{0.8cm}
+{\small
+\noindent\begin{tabularx}{\textwidth}{@{}*{4}{>{\centering\arraybackslash}X}@{}}
+\rule{3.3cm}{0.5pt} & \rule{3.3cm}{0.5pt} & \rule{3.3cm}{0.5pt} & \rule{3.3cm}{0.5pt} \\
+\textbf{Clyde N. Paricahua Pari} & \textbf{Ruth K. Apaza Solis} & \textbf{Eliseo Tarqui Ajahuana} & \textbf{Viviana M. Quisbert Quispe} \\
+{\scriptsize Project Manager} & {\scriptsize Analista de Planificación} & {\scriptsize Especialista Técnico} & {\scriptsize Gestora de Comunicación} \\
+\end{tabularx}
+}
+
+\end{document}

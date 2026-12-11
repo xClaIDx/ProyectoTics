@@ -1,0 +1,658 @@
+[
+ {
+  "id": "piloto-c01",
+  "propietarioId": "u-prop-piloto",
+  "titulo": "Cuarto de prueba C01 — Vallecito",
+  "descripcion": "Cuarto real de un compañero, registrado en el piloto del 13 al 17/11/2026. 8 m², baño compartido. Su inquilino lo calificó con 5 de 5. Ubicación aproximada (punto medio de la calle) y fotos de ejemplo.",
+  "precio": 170.0,
+  "areaM2": 8.0,
+  "banoPrivado": false,
+  "luzNatural": true,
+  "direccion": "Zona Vallecito (ubicación aproximada)",
+  "zona": "Vallecito",
+  "lat": -15.8258524,
+  "lng": -70.021452,
+  "servicios": {
+   "agua": true,
+   "luz": true,
+   "internet": true
+  },
+  "seguridad": {
+   "porton": "/ejemplos/fachada-1.jpg"
+  },
+  "condiciones": {
+   "entradaLibre24h": true,
+   "horaLlegada": 23,
+   "visitas": true,
+   "cocina": true,
+   "mascotas": true,
+   "declaradas": true
+  },
+  "fotos": {
+   "fachada": "/ejemplos/fachada-1.jpg",
+   "habitacion": "/ejemplos/habitacion-1.jpg",
+   "bano": "/ejemplos/bano-1.jpg",
+   "ventana": "/ejemplos/ventana-1.jpg"
+  },
+  "estado": "activo",
+  "creadoEn": "2026-11-13"
+ },
+ {
+  "id": "piloto-c02",
+  "propietarioId": "u-prop-piloto",
+  "titulo": "Cuarto de prueba C02 — Vallecito",
+  "descripcion": "Cuarto real de un compañero, registrado en el piloto del 13 al 17/11/2026. 48 m², baño privado. Su inquilino lo calificó con 4 de 5. Ubicación aproximada (punto medio de la calle) y fotos de ejemplo.",
+  "precio": 300.0,
+  "areaM2": 48.0,
+  "banoPrivado": true,
+  "luzNatural": true,
+  "direccion": "Zona Vallecito (ubicación aproximada)",
+  "zona": "Vallecito",
+  "lat": -15.8275951,
+  "lng": -70.0211986,
+  "servicios": {
+   "agua": true,
+   "luz": true,
+   "internet": false
+  },
+  "seguridad": {
+   "porton": "/ejemplos/fachada-2.jpg"
+  },
+  "condiciones": {
+   "entradaLibre24h": true,
+   "horaLlegada": null,
+   "visitas": false,
+   "cocina": true,
+   "mascotas": false,
+   "declaradas": false
+  },
+  "fotos": {
+   "fachada": "/ejemplos/fachada-2.jpg",
+   "habitacion": "/ejemplos/habitacion-2.jpg",
+   "bano": "/ejemplos/bano-1.jpg",
+   "ventana": "/ejemplos/ventana-1.jpg"
+  },
+  "estado": "activo",
+  "creadoEn": "2026-11-13"
+ },
+ {
+  "id": "piloto-c03",
+  "propietarioId": "u-prop-piloto",
+  "titulo": "Cuarto de prueba C03 — Llavini",
+  "descripcion": "Cuarto real de un compañero, registrado en el piloto del 13 al 17/11/2026. 8 m², baño compartido. Su inquilino lo calificó con 3 de 5. Ubicación aproximada (punto medio de la calle) y fotos de ejemplo.",
+  "precio": 220.0,
+  "areaM2": 8.0,
+  "banoPrivado": false,
+  "luzNatural": false,
+  "direccion": "Zona Llavini (ubicación aproximada)",
+  "zona": "Llavini",
+  "lat": -15.8231389,
+  "lng": -70.0243611,
+  "servicios": {
+   "agua": true,
+   "luz": true,
+   "internet": false
+  },
+  "seguridad": {
+   "camara": "/ejemplos/fachada-3.jpg"
+  },
+  "condiciones": {
+   "entradaLibre24h": true,
+   "horaLlegada": null,
+   "visitas": true,
+   "cocina": true,
+   "mascotas": false,
+   "declaradas": false
+  },
+  "fotos": {
+   "fachada": "/ejemplos/fachada-3.jpg",
+   "habitacion": "/ejemplos/habitacion-3.jpg",
+   "bano": "/ejemplos/bano-1.jpg",
+   "ventana": "/ejemplos/ventana-1.jpg"
+  },
+  "estado": "activo",
+  "creadoEn": "2026-11-13"
+ },
+ {
+  "id": "piloto-c04",
+  "propietarioId": "u-prop-piloto",
+  "titulo": "Cuarto de prueba C04 — Llavini",
+  "descripcion": "Cuarto real de un compañero, registrado en el piloto del 13 al 17/11/2026. 14 m², baño privado. Su inquilino lo calificó con 3 de 5. Ubicación aproximada (punto medio de la calle) y fotos de ejemplo.",
+  "precio": 300.0,
+  "areaM2": 14.0,
+  "banoPrivado": true,
+  "luzNatural": true,
+  "direccion": "Zona Llavini (ubicación aproximada)",
+  "zona": "Llavini",
+  "lat": -15.8231389,
+  "lng": -70.0243611,
+  "servicios": {
+   "agua": false,
+   "luz": true,
+   "internet": false
+  },
+  "seguridad": {
+   "porton": "/ejemplos/fachada-1.jpg",
+   "camara": "/ejemplos/fachada-1.jpg"
+  },
+  "condiciones": {
+   "entradaLibre24h": true,
+   "horaLlegada": 22,
+   "visitas": true,
+   "cocina": true,
+   "mascotas": false,
+   "declaradas": false
+  },
+  "fotos": {
+   "fachada": "/ejemplos/fachada-1.jpg",
+   "habitacion": "/ejemplos/habitacion-1.jpg",
+   "bano": "/ejemplos/bano-1.jpg",
+   "ventana": "/ejemplos/ventana-1.jpg"
+  },
+  "estado": "activo",
+  "creadoEn": "2026-11-13"
+ },
+ {
+  "id": "piloto-c05",
+  "propietarioId": "u-prop-piloto",
+  "titulo": "Cuarto de prueba C05 — Los Pinos",
+  "descripcion": "Cuarto real de un compañero, registrado en el piloto del 13 al 17/11/2026. 14 m², baño privado. Su inquilino lo calificó con 5 de 5. Ubicación aproximada (punto medio de la calle) y fotos de ejemplo.",
+  "precio": 180.0,
+  "areaM2": 14.0,
+  "banoPrivado": true,
+  "luzNatural": true,
+  "direccion": "Zona Los Pinos (ubicación aproximada)",
+  "zona": "Los Pinos",
+  "lat": -15.8456295,
+  "lng": -70.0187671,
+  "servicios": {
+   "agua": true,
+   "luz": true,
+   "internet": true
+  },
+  "seguridad": {
+   "porton": "/ejemplos/fachada-2.jpg",
+   "iluminacion": "/ejemplos/fachada-2.jpg",
+   "camara": "/ejemplos/fachada-2.jpg"
+  },
+  "condiciones": {
+   "entradaLibre24h": true,
+   "horaLlegada": 22,
+   "visitas": true,
+   "cocina": true,
+   "mascotas": false,
+   "declaradas": true
+  },
+  "fotos": {
+   "fachada": "/ejemplos/fachada-2.jpg",
+   "habitacion": "/ejemplos/habitacion-2.jpg",
+   "bano": "/ejemplos/bano-1.jpg",
+   "ventana": "/ejemplos/ventana-1.jpg"
+  },
+  "estado": "activo",
+  "creadoEn": "2026-11-13"
+ },
+ {
+  "id": "piloto-c06",
+  "propietarioId": "u-prop-piloto",
+  "titulo": "Cuarto de prueba C06 — Alto Alianza",
+  "descripcion": "Cuarto real de un compañero, registrado en el piloto del 13 al 17/11/2026. 10.5 m², baño privado. Su inquilino lo calificó con 4 de 5. Ubicación aproximada (punto medio de la calle) y fotos de ejemplo.",
+  "precio": 170.0,
+  "areaM2": 10.5,
+  "banoPrivado": true,
+  "luzNatural": true,
+  "direccion": "Zona Alto Alianza (ubicación aproximada)",
+  "zona": "Alto Alianza",
+  "lat": -15.8271619,
+  "lng": -70.026732,
+  "servicios": {
+   "agua": true,
+   "luz": true,
+   "internet": true
+  },
+  "seguridad": {
+   "porton": "/ejemplos/fachada-3.jpg"
+  },
+  "condiciones": {
+   "entradaLibre24h": true,
+   "horaLlegada": 22,
+   "visitas": true,
+   "cocina": true,
+   "mascotas": true,
+   "declaradas": true
+  },
+  "fotos": {
+   "fachada": "/ejemplos/fachada-3.jpg",
+   "habitacion": "/ejemplos/habitacion-3.jpg",
+   "bano": "/ejemplos/bano-1.jpg",
+   "ventana": "/ejemplos/ventana-1.jpg"
+  },
+  "estado": "activo",
+  "creadoEn": "2026-11-13"
+ },
+ {
+  "id": "piloto-c07",
+  "propietarioId": "u-prop-piloto",
+  "titulo": "Cuarto de prueba C07 — Villa Florida",
+  "descripcion": "Cuarto real de un compañero, registrado en el piloto del 13 al 17/11/2026. 14 m², baño compartido. Su inquilino lo calificó con 4 de 5. Ubicación aproximada (punto medio de la calle) y fotos de ejemplo.",
+  "precio": 250.0,
+  "areaM2": 14.0,
+  "banoPrivado": false,
+  "luzNatural": true,
+  "direccion": "Zona Villa Florida (ubicación aproximada)",
+  "zona": "Villa Florida",
+  "lat": -15.8228333,
+  "lng": -70.0241389,
+  "servicios": {
+   "agua": true,
+   "luz": true,
+   "internet": false
+  },
+  "seguridad": {
+   "porton": "/ejemplos/fachada-1.jpg",
+   "camara": "/ejemplos/fachada-1.jpg"
+  },
+  "condiciones": {
+   "entradaLibre24h": true,
+   "horaLlegada": 23,
+   "visitas": false,
+   "cocina": true,
+   "mascotas": true,
+   "declaradas": true
+  },
+  "fotos": {
+   "fachada": "/ejemplos/fachada-1.jpg",
+   "habitacion": "/ejemplos/habitacion-1.jpg",
+   "bano": "/ejemplos/bano-1.jpg",
+   "ventana": "/ejemplos/ventana-1.jpg"
+  },
+  "estado": "activo",
+  "creadoEn": "2026-11-13"
+ },
+ {
+  "id": "piloto-c08",
+  "propietarioId": "u-prop-piloto",
+  "titulo": "Cuarto de prueba C08 — Villa Florida",
+  "descripcion": "Cuarto real de un compañero, registrado en el piloto del 13 al 17/11/2026. 14 m², baño privado. Su inquilino lo calificó con 4 de 5. Ubicación aproximada (punto medio de la calle) y fotos de ejemplo.",
+  "precio": 310.0,
+  "areaM2": 14.0,
+  "banoPrivado": true,
+  "luzNatural": true,
+  "direccion": "Zona Villa Florida (ubicación aproximada)",
+  "zona": "Villa Florida",
+  "lat": -15.8228333,
+  "lng": -70.0241389,
+  "servicios": {
+   "agua": true,
+   "luz": true,
+   "internet": true
+  },
+  "seguridad": {
+   "porton": "/ejemplos/fachada-2.jpg",
+   "iluminacion": "/ejemplos/fachada-2.jpg",
+   "camara": "/ejemplos/fachada-2.jpg"
+  },
+  "condiciones": {
+   "entradaLibre24h": true,
+   "horaLlegada": null,
+   "visitas": false,
+   "cocina": true,
+   "mascotas": false,
+   "declaradas": true
+  },
+  "fotos": {
+   "fachada": "/ejemplos/fachada-2.jpg",
+   "habitacion": "/ejemplos/habitacion-2.jpg",
+   "bano": "/ejemplos/bano-1.jpg",
+   "ventana": "/ejemplos/ventana-1.jpg"
+  },
+  "estado": "activo",
+  "creadoEn": "2026-11-13"
+ },
+ {
+  "id": "piloto-c09",
+  "propietarioId": "u-prop-piloto",
+  "titulo": "Cuarto de prueba C09 — Entorno UNA",
+  "descripcion": "Cuarto real de un compañero, registrado en el piloto del 13 al 17/11/2026. 10.5 m², baño compartido. Su inquilino lo calificó con 3 de 5. Ubicación aproximada (punto medio de la calle) y fotos de ejemplo.",
+  "precio": 150.0,
+  "areaM2": 10.5,
+  "banoPrivado": false,
+  "luzNatural": false,
+  "direccion": "Zona Entorno UNA (ubicación aproximada)",
+  "zona": "Entorno UNA",
+  "lat": -15.8413257,
+  "lng": -70.0295146,
+  "servicios": {
+   "agua": true,
+   "luz": true,
+   "internet": false
+  },
+  "seguridad": {},
+  "condiciones": {
+   "entradaLibre24h": true,
+   "horaLlegada": 22,
+   "visitas": false,
+   "cocina": true,
+   "mascotas": false,
+   "declaradas": true
+  },
+  "fotos": {
+   "fachada": "/ejemplos/fachada-3.jpg",
+   "habitacion": "/ejemplos/habitacion-3.jpg",
+   "bano": "/ejemplos/bano-1.jpg",
+   "ventana": "/ejemplos/ventana-1.jpg"
+  },
+  "estado": "activo",
+  "creadoEn": "2026-11-13"
+ },
+ {
+  "id": "piloto-c10",
+  "propietarioId": "u-prop-piloto",
+  "titulo": "Cuarto de prueba C10 — Mercado Unión y Dignidad",
+  "descripcion": "Cuarto real de un compañero, registrado en el piloto del 13 al 17/11/2026. 18 m², baño privado. Su inquilino lo calificó con 5 de 5. Ubicación aproximada (punto medio de la calle) y fotos de ejemplo.",
+  "precio": 600.0,
+  "areaM2": 18.0,
+  "banoPrivado": true,
+  "luzNatural": true,
+  "direccion": "Zona Mercado Unión y Dignidad (ubicación aproximada)",
+  "zona": "Mercado Unión y Dignidad",
+  "lat": -15.840089,
+  "lng": -70.0193667,
+  "servicios": {
+   "agua": true,
+   "luz": true,
+   "internet": true
+  },
+  "seguridad": {
+   "iluminacion": "/ejemplos/fachada-1.jpg",
+   "camara": "/ejemplos/fachada-1.jpg"
+  },
+  "condiciones": {
+   "entradaLibre24h": true,
+   "horaLlegada": null,
+   "visitas": true,
+   "cocina": true,
+   "mascotas": true,
+   "declaradas": true
+  },
+  "fotos": {
+   "fachada": "/ejemplos/fachada-1.jpg",
+   "habitacion": "/ejemplos/habitacion-1.jpg",
+   "bano": "/ejemplos/bano-1.jpg",
+   "ventana": "/ejemplos/ventana-1.jpg"
+  },
+  "estado": "activo",
+  "creadoEn": "2026-11-13"
+ },
+ {
+  "id": "piloto-c11",
+  "propietarioId": "u-prop-piloto",
+  "titulo": "Cuarto de prueba C11 — Tobogán",
+  "descripcion": "Cuarto real de un compañero, registrado en el piloto del 13 al 17/11/2026. 18 m², baño privado. Su inquilino lo calificó con 4 de 5. Ubicación aproximada (punto medio de la calle) y fotos de ejemplo.",
+  "precio": 150.0,
+  "areaM2": 18.0,
+  "banoPrivado": true,
+  "luzNatural": true,
+  "direccion": "Zona Tobogán (ubicación aproximada)",
+  "zona": "Tobogán",
+  "lat": -15.8328889,
+  "lng": -70.0195556,
+  "servicios": {
+   "agua": true,
+   "luz": true,
+   "internet": false
+  },
+  "seguridad": {
+   "porton": "/ejemplos/fachada-2.jpg",
+   "iluminacion": "/ejemplos/fachada-2.jpg"
+  },
+  "condiciones": {
+   "entradaLibre24h": true,
+   "horaLlegada": null,
+   "visitas": true,
+   "cocina": true,
+   "mascotas": false,
+   "declaradas": true
+  },
+  "fotos": {
+   "fachada": "/ejemplos/fachada-2.jpg",
+   "habitacion": "/ejemplos/habitacion-2.jpg",
+   "bano": "/ejemplos/bano-1.jpg",
+   "ventana": "/ejemplos/ventana-1.jpg"
+  },
+  "estado": "activo",
+  "creadoEn": "2026-11-13"
+ },
+ {
+  "id": "piloto-c12",
+  "propietarioId": "u-prop-piloto",
+  "titulo": "Cuarto de prueba C12 — Vallecito",
+  "descripcion": "Cuarto real de un compañero, registrado en el piloto del 13 al 17/11/2026. 14 m², baño compartido. Su inquilino lo calificó con 4 de 5. Ubicación aproximada (punto medio de la calle) y fotos de ejemplo.",
+  "precio": 220.0,
+  "areaM2": 14.0,
+  "banoPrivado": false,
+  "luzNatural": true,
+  "direccion": "Zona Vallecito (ubicación aproximada)",
+  "zona": "Vallecito",
+  "lat": -15.8261261,
+  "lng": -70.0188057,
+  "servicios": {
+   "agua": true,
+   "luz": true,
+   "internet": true
+  },
+  "seguridad": {
+   "porton": "/ejemplos/fachada-3.jpg"
+  },
+  "condiciones": {
+   "entradaLibre24h": true,
+   "horaLlegada": null,
+   "visitas": true,
+   "cocina": true,
+   "mascotas": false,
+   "declaradas": true
+  },
+  "fotos": {
+   "fachada": "/ejemplos/fachada-3.jpg",
+   "habitacion": "/ejemplos/habitacion-3.jpg",
+   "bano": "/ejemplos/bano-1.jpg",
+   "ventana": "/ejemplos/ventana-1.jpg"
+  },
+  "estado": "activo",
+  "creadoEn": "2026-11-13"
+ },
+ {
+  "id": "piloto-c13",
+  "propietarioId": "u-prop-piloto",
+  "titulo": "Cuarto de prueba C13 — Tobogán",
+  "descripcion": "Cuarto real de un compañero, registrado en el piloto del 13 al 17/11/2026. 10.5 m², baño compartido. Su inquilino lo calificó con 3 de 5. Ubicación aproximada (punto medio de la calle) y fotos de ejemplo.",
+  "precio": 200.0,
+  "areaM2": 10.5,
+  "banoPrivado": false,
+  "luzNatural": true,
+  "direccion": "Zona Tobogán (ubicación aproximada)",
+  "zona": "Tobogán",
+  "lat": -15.8359358,
+  "lng": -70.0193061,
+  "servicios": {
+   "agua": true,
+   "luz": true,
+   "internet": false
+  },
+  "seguridad": {
+   "porton": "/ejemplos/fachada-1.jpg",
+   "iluminacion": "/ejemplos/fachada-1.jpg"
+  },
+  "condiciones": {
+   "entradaLibre24h": true,
+   "horaLlegada": null,
+   "visitas": true,
+   "cocina": true,
+   "mascotas": false,
+   "declaradas": true
+  },
+  "fotos": {
+   "fachada": "/ejemplos/fachada-1.jpg",
+   "habitacion": "/ejemplos/habitacion-1.jpg",
+   "bano": "/ejemplos/bano-1.jpg",
+   "ventana": "/ejemplos/ventana-1.jpg"
+  },
+  "estado": "activo",
+  "creadoEn": "2026-11-13"
+ },
+ {
+  "id": "piloto-c14",
+  "propietarioId": "u-prop-piloto",
+  "titulo": "Cuarto de prueba C14 — Vallecito",
+  "descripcion": "Cuarto real de un compañero, registrado en el piloto del 13 al 17/11/2026. 8 m², baño compartido. Su inquilino lo calificó con 2 de 5. Ubicación aproximada (punto medio de la calle) y fotos de ejemplo.",
+  "precio": 179.0,
+  "areaM2": 8.0,
+  "banoPrivado": false,
+  "luzNatural": true,
+  "direccion": "Zona Vallecito (ubicación aproximada)",
+  "zona": "Vallecito",
+  "lat": -15.826183,
+  "lng": -70.0190454,
+  "servicios": {
+   "agua": true,
+   "luz": true,
+   "internet": false
+  },
+  "seguridad": {
+   "porton": "/ejemplos/fachada-2.jpg"
+  },
+  "condiciones": {
+   "entradaLibre24h": false,
+   "horaLlegada": 22,
+   "visitas": true,
+   "cocina": true,
+   "mascotas": false,
+   "declaradas": true
+  },
+  "fotos": {
+   "fachada": "/ejemplos/fachada-2.jpg",
+   "habitacion": "/ejemplos/habitacion-2.jpg",
+   "bano": "/ejemplos/bano-1.jpg",
+   "ventana": "/ejemplos/ventana-1.jpg"
+  },
+  "estado": "activo",
+  "creadoEn": "2026-11-13"
+ },
+ {
+  "id": "piloto-c15",
+  "propietarioId": "u-prop-piloto",
+  "titulo": "Cuarto de prueba C15 — Jr. Lampa",
+  "descripcion": "Cuarto real de un compañero, registrado en el piloto del 13 al 17/11/2026. 10.5 m², baño privado. Su inquilino lo calificó con 4 de 5. Ubicación aproximada (punto medio de la calle) y fotos de ejemplo.",
+  "precio": 850.0,
+  "areaM2": 10.5,
+  "banoPrivado": true,
+  "luzNatural": true,
+  "direccion": "Zona Jr. Lampa (ubicación aproximada)",
+  "zona": "Jr. Lampa",
+  "lat": -15.8329167,
+  "lng": -70.0229444,
+  "servicios": {
+   "agua": true,
+   "luz": true,
+   "internet": true
+  },
+  "seguridad": {
+   "porton": "/ejemplos/fachada-3.jpg",
+   "rejas": "/ejemplos/fachada-3.jpg",
+   "iluminacion": "/ejemplos/fachada-3.jpg",
+   "camara": "/ejemplos/fachada-3.jpg"
+  },
+  "condiciones": {
+   "entradaLibre24h": true,
+   "horaLlegada": null,
+   "visitas": true,
+   "cocina": true,
+   "mascotas": true,
+   "declaradas": true
+  },
+  "fotos": {
+   "fachada": "/ejemplos/fachada-3.jpg",
+   "habitacion": "/ejemplos/habitacion-3.jpg",
+   "bano": "/ejemplos/bano-1.jpg",
+   "ventana": "/ejemplos/ventana-1.jpg"
+  },
+  "estado": "activo",
+  "creadoEn": "2026-11-13"
+ },
+ {
+  "id": "piloto-c16",
+  "propietarioId": "u-prop-piloto",
+  "titulo": "Cuarto de prueba C16 — Santa Rosa",
+  "descripcion": "Cuarto real de un compañero, registrado en el piloto del 13 al 17/11/2026. 8 m², baño compartido. Su inquilino lo calificó con 5 de 5. Ubicación aproximada (punto medio de la calle) y fotos de ejemplo.",
+  "precio": 250.0,
+  "areaM2": 8.0,
+  "banoPrivado": false,
+  "luzNatural": true,
+  "direccion": "Zona Santa Rosa (ubicación aproximada)",
+  "zona": "Santa Rosa",
+  "lat": -15.8518897,
+  "lng": -70.0216316,
+  "servicios": {
+   "agua": false,
+   "luz": true,
+   "internet": false
+  },
+  "seguridad": {},
+  "condiciones": {
+   "entradaLibre24h": true,
+   "horaLlegada": 22,
+   "visitas": true,
+   "cocina": true,
+   "mascotas": false,
+   "declaradas": false
+  },
+  "fotos": {
+   "fachada": "/ejemplos/fachada-1.jpg",
+   "habitacion": "/ejemplos/habitacion-1.jpg",
+   "bano": "/ejemplos/bano-1.jpg",
+   "ventana": "/ejemplos/ventana-1.jpg"
+  },
+  "estado": "activo",
+  "creadoEn": "2026-11-13"
+ },
+ {
+  "id": "piloto-c17",
+  "propietarioId": "u-prop-piloto",
+  "titulo": "Cuarto de prueba C17 — Entorno UNA",
+  "descripcion": "Cuarto real de un compañero, registrado en el piloto del 13 al 17/11/2026. 10.5 m², baño privado. Su inquilino lo calificó con 5 de 5. Ubicación aproximada (punto medio de la calle) y fotos de ejemplo.",
+  "precio": 350.0,
+  "areaM2": 10.5,
+  "banoPrivado": true,
+  "luzNatural": true,
+  "direccion": "Zona Entorno UNA (ubicación aproximada)",
+  "zona": "Entorno UNA",
+  "lat": -15.8247558,
+  "lng": -70.0181311,
+  "servicios": {
+   "agua": true,
+   "luz": true,
+   "internet": true
+  },
+  "seguridad": {
+   "porton": "/ejemplos/fachada-2.jpg",
+   "rejas": "/ejemplos/fachada-2.jpg",
+   "iluminacion": "/ejemplos/fachada-2.jpg"
+  },
+  "condiciones": {
+   "entradaLibre24h": true,
+   "horaLlegada": 23,
+   "visitas": false,
+   "cocina": true,
+   "mascotas": false,
+   "declaradas": true
+  },
+  "fotos": {
+   "fachada": "/ejemplos/fachada-2.jpg",
+   "habitacion": "/ejemplos/habitacion-2.jpg",
+   "bano": "/ejemplos/bano-1.jpg",
+   "ventana": "/ejemplos/ventana-1.jpg"
+  },
+  "estado": "activo",
+  "creadoEn": "2026-11-13"
+ }
+]

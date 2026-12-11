@@ -1,0 +1,302 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+
+% =========================================================================
+% PLAN DE CIERRE Y LECCIONES APRENDIDAS
+% Proyecto: CasaScore (AlquilaPuno)
+% Gestión de Proyectos TICS (EST315) -- Semestre 2026-II -- Team Sobrevivientes
+% =========================================================================
+
+% --- PAQUETES DE CONFIGURACIÓN ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{geometry}
+\geometry{
+    top=3.6cm,
+    bottom=2.3cm,
+    left=2.2cm,
+    right=2.2cm,
+    % PARTE MODIFICABLE: headheight debe ser mayor que la altura del logo más alto (2.56cm = 73pt).
+    headheight=80pt,
+    headsep=15pt,
+    footskip=20pt
+}
+
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage[table]{xcolor}
+\usepackage{titlesec}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{amssymb}
+% --- RECURSOS VISUALES: GRÁFICOS Y CÓDIGO DE COLORES ---
+\usepackage{tikz}
+\usetikzlibrary{positioning,calc}
+\definecolor{GrisFila}{RGB}{246, 248, 251}
+\definecolor{CuadCerca}{RGB}{150, 30, 30}
+\definecolor{CuadSatisf}{RGB}{180, 130, 20}
+\definecolor{CuadInfo}{RGB}{10, 45, 90}
+\definecolor{CuadMonit}{RGB}{110, 115, 125}
+\newcommand{\etiqueta}[2]{{\setlength{\fboxsep}{2pt}\colorbox{#1}{\textcolor{white}{\scriptsize\bfseries #2}}}}
+\newcommand{\cerca}{\etiqueta{CuadCerca}{Gestionar de cerca}}
+\newcommand{\satisf}{\etiqueta{CuadSatisf}{Mantener satisfecho}}
+\newcommand{\informado}{\etiqueta{CuadInfo}{Mantener informado}}
+\newcommand{\monit}{\etiqueta{CuadMonit}{Monitorear}}
+\usepackage{needspace}
+\usepackage{longtable}
+\definecolor{Rama1}{RGB}{10, 45, 90}
+\definecolor{Rama2}{RGB}{40, 95, 150}
+\definecolor{Rama3}{RGB}{180, 130, 20}
+\definecolor{Rama4}{RGB}{30, 110, 60}
+\definecolor{Rama5}{RGB}{110, 60, 140}
+\definecolor{RaciR}{RGB}{150, 30, 30}
+\definecolor{RaciA}{RGB}{10, 45, 90}
+\definecolor{RaciC}{RGB}{180, 130, 20}
+\definecolor{RaciI}{RGB}{140, 145, 155}
+\definecolor{NivAlto}{RGB}{30, 110, 60}
+\definecolor{NivMedio}{RGB}{180, 130, 20}
+\definecolor{NivBajo}{RGB}{150, 30, 30}
+\usetikzlibrary{patterns}
+\definecolor{SevBaja}{RGB}{30, 110, 60}
+\definecolor{SevMedia}{RGB}{180, 130, 20}
+\definecolor{SevAlta}{RGB}{150, 30, 30}
+\usetikzlibrary{arrows.meta,shapes.geometric,fit,backgrounds}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\scriptsize, frame=single, rulecolor=\color{AzulUNA!40}, backgroundcolor=\color{GrisFila}, columns=fullflexible, keepspaces=true, breaklines=true, xleftmargin=4pt, xrightmargin=4pt, literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {Á}{{\'A}}1}
+
+\usepackage{pdflscape}
+\usepackage{adjustbox}
+\usepackage{afterpage}
+\usetikzlibrary{shapes.multipart,shapes.misc,decorations.pathreplacing}
+\usepackage{hyperref}
+\AtBeginDocument{\shorthandoff{<>}}
+% --- HOJAS HORIZONTALES: encabezado y pie girados para leerse con la hoja apaisada ---
+\fancypagestyle{horizontal}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}%
+  \fancyhead[C]{\begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=90, anchor=center] at ($(current page.west)+(1.25cm,0.75cm)$) {%
+      \begin{tabular}{@{}c@{}}\begin{minipage}{24.6cm}
+      \raisebox{-0.5\height}{\includegraphics[height=1.15cm,keepaspectratio]{logo_fiei.png}}\hfill
+      \begin{tabular}{c}{\scriptsize\bfseries\textcolor{AzulUNA}{UNIVERSIDAD NACIONAL DEL ALTIPLANO DE PUNO}}\\[-1pt]
+      {\scriptsize\bfseries\textcolor{AzulUNA}{Gestión de Proyectos TICS (EST315) \textbar\ Team Sobrevivientes}}\\[-1pt]
+      {\footnotesize\bfseries\textcolor{DoradoFIEI}{PLAN DE CIERRE Y LECCIONES APRENDIDAS}}\end{tabular}\hfill
+      \raisebox{-0.5\height}{\includegraphics[height=2.0cm,keepaspectratio]{logo_equipo.png}}
+      \end{minipage}\end{tabular}};
+    \node[rotate=90, anchor=center] at ($(current page.east)+(-1.0cm,0.75cm)$) {%
+      \begin{minipage}{24.6cm}{\scriptsize\textcolor{GrisOscuro}{CasaScore (AlquilaPuno)}}\hfill{\small\thepage}\hfill{\scriptsize\textcolor{GrisOscuro}{Puno, Perú -- Semestre 2026-II}}\end{minipage}};
+  \end{tikzpicture}}}
+\newenvironment{hojah}[1]{\clearpage\begin{landscape}\thispagestyle{horizontal}\section{#1}}{\end{landscape}}
+\newenvironment{grande}[1][13.6cm]{\par\noindent\begin{adjustbox}{width=\linewidth, max totalheight=#1, center}}{\end{adjustbox}\par}
+\newcommand{\tile}[6]{\node[draw=#3, fill=#3!8, line width=1pt, rounded corners=4pt, minimum width=3.95cm, minimum height=2.0cm] at (#1,#2) {};
+\node[font=\scriptsize\bfseries, text=GrisOscuro] at (#1,#2+0.6) {#4};
+\node[font=\Large\bfseries, text=#3] at (#1,#2) {#5};
+\node[font=\tiny, text=GrisOscuro] at (#1,#2-0.6) {#6};}
+\tikzset{
+ fl/.style={>=Stealth, font=\normalsize, node distance=0.9cm and 1.0cm},
+ term/.style={rounded rectangle, draw=AzulUNA, fill=AzulUNA, text=white, font=\normalsize\bfseries, minimum height=0.9cm, inner xsep=10pt},
+ proc/.style={rectangle, rounded corners=3pt, draw=AzulUNA, fill=AzulClaro, line width=0.9pt, align=center, minimum height=1.0cm, text width=#1, inner sep=4pt},
+ proc/.default=3.4cm,
+ dec/.style={diamond, aspect=2.1, draw=DoradoFIEI, fill=DoradoFIEI!12, line width=0.9pt, align=center, inner sep=1pt, font=\small\bfseries, text width=#1},
+ dec/.default=2.4cm,
+ dato/.style={trapezium, trapezium left angle=72, trapezium right angle=108, draw=Rama4, fill=Rama4!10, line width=0.9pt, align=center, text width=#1, minimum height=1.0cm},
+ dato/.default=3.2cm,
+ fle/.style={->, line width=1.1pt, AzulUNA},
+ etq/.style={font=\small\bfseries, text=GrisOscuro, fill=white, inner sep=1.5pt},
+ actor/.style={draw=#1, fill=#1!10, line width=1.2pt, rounded corners=6pt, align=center, font=\large},
+}
+\newcommand{\marca}{{\Large$\square$}\,{\scriptsize Sí}\ \ {\Large$\square$}\,{\scriptsize No}}
+\newcommand{\caja}[3]{\node[draw=#1, fill=#1!10, line width=1pt, rounded corners=4pt, align=center, inner sep=5pt] #2 {#3};}
+
+
+% Logos: funciona a 2 o 3 niveles de profundidad dentro de docs/latex/
+\graphicspath{{../../assets/img/}{../../../assets/img/}}
+
+% --- PALETA INSTITUCIONAL FIEI / UNA PUNO ---
+\definecolor{AzulUNA}{RGB}{10, 45, 90}
+\definecolor{DoradoFIEI}{RGB}{180, 130, 20}
+\definecolor{GrisOscuro}{RGB}{50, 50, 50}
+\definecolor{AzulClaro}{RGB}{228, 236, 246}
+
+% --- CONFIGURACIÓN DE LISTAS ---
+\setlist{topsep=2pt, itemsep=2pt, parsep=1pt}
+
+% --- COLUMNAS DE TABLA ---
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Q}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\renewcommand{\arraystretch}{1.25}
+
+% --- FORMATO DE ENLACES ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=AzulUNA,
+    urlcolor=AzulUNA,
+    citecolor=AzulUNA,
+    pdftitle={Plan de cierre y lecciones aprendidas -- CasaScore (AlquilaPuno)},
+    pdfauthor={Team Sobrevivientes}
+}
+
+% --- FORMATO DE TÍTULOS ---
+\titleformat{\section}{\color{AzulUNA}\normalfont\large\bfseries}{\thesection.}{0.7em}{}[\color{AzulUNA}\titlerule]
+\titleformat{\subsection}{\color{AzulUNA}\normalfont\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+
+% --- ENCABEZADO Y PIE DE PÁGINA (fancyhdr) ---
+\pagestyle{fancy}
+\fancyhf{}
+
+% ===== TAMAÑO DE LOS LOGOS (PARTE MODIFICABLE) =====
+% logo_fiei.png  : height=1.45cm (lado izquierdo)
+% logo_equipo.png: height=2.56cm (lado derecho; 25 % más grande porque la imagen tiene más borde blanco)
+% Para cambiar el tamaño, modifique solo el valor height=... de cada \includegraphics.
+% Si el logo más alto supera 2.6cm, aumente también headheight y top en la configuración de página.
+\fancyhead[L]{%
+    \includegraphics[height=1.45cm,keepaspectratio]{logo_fiei.png}%
+}
+\fancyhead[C]{%
+    \scriptsize \textbf{\textcolor{AzulUNA}{UNIVERSIDAD NACIONAL DEL ALTIPLANO DE PUNO}}\\[2pt]
+    \tiny \textcolor{GrisOscuro}{FACULTAD DE INGENIERÍA ESTADÍSTICA E INFORMÁTICA}\\[2pt]
+    \scriptsize \textbf{\textcolor{AzulUNA}{Gestión de Proyectos TICS (EST315) \textbar\ Team Sobrevivientes}}\\[2pt]
+    \footnotesize \textbf{\textcolor{DoradoFIEI}{PLAN DE CIERRE Y LECCIONES APRENDIDAS}}%
+}
+\fancyhead[R]{%
+    \includegraphics[height=2.56cm,keepaspectratio]{logo_equipo.png}%
+}
+
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\headrule}{}
+
+\fancyfoot[L]{\scriptsize \textcolor{GrisOscuro}{CasaScore (AlquilaPuno)}}
+\fancyfoot[C]{\small \thepage}
+\fancyfoot[R]{\scriptsize \textcolor{GrisOscuro}{Puno, Perú -- Semestre 2026-II}}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{\textcolor{AzulUNA}{PLAN DE CIERRE Y LECCIONES APRENDIDAS}}}\\[3pt]
+    {\normalsize \textbf{CasaScore (AlquilaPuno)}}\\[4pt]
+    \footnotesize \textbf{Fecha:} lunes 14/12/2026 (semana 17) \quad \textbar\quad \textbf{Versión:} 1.0 \quad \textbar\quad \textbf{Fase:} Cierre
+\end{center}
+
+\vspace{0.1cm}
+\section{Datos Generales}
+\noindent\begin{tabularx}{\textwidth}{@{}P{4.2cm} L@{}}
+\toprule
+\textbf{Proyecto:} & CasaScore (aplicación AlquilaPuno) \\
+\textbf{Responsable:} & Viviana Mary Quisbert Quispe -- Gestora de Comunicación, Riesgos y Documentación \\
+\textbf{Fase que se cierra:} & Fase 1: MVP validado con datos reales (semestre 2026-II) \\
+\textbf{Fecha de cierre:} & viernes 18/12/2026 \\
+\bottomrule
+\end{tabularx}
+
+\section{Objeto}
+Ordenar las actividades que cierran la fase 1, entregar lo pendiente a la fase 2 con responsable y valor, y guardar las lecciones aprendidas para las siguientes fases del producto.
+
+\Needspace{18\baselineskip}
+\section{Actividades de Cierre}
+{\small
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\textwidth}{@{}C{0.6cm} P{3.0cm} L P{2.0cm} C{1.4cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{N.\textsuperscript{o}} & \textbf{Actividad} & \textbf{Cómo se cumple} & \textbf{Responsable} & \textbf{Fecha} \\
+\midrule
+1 & Verificar entregables & 28 documentos y la app web contra su criterio de aceptación. & Clyde & 14/12 \\
+2 & Validar el producto & Motor probado con los 17 cuartos del piloto y API verificada. & Clyde y Eliseo & 11/12 \\
+3 & Cerrar contratos & No hubo contratos pagados; los planes gratuitos no se usaron. & Eliseo & 11/12 \\
+4 & Archivar & Líneas base, cambios, actas, informes y código en el repositorio. & Viviana & 16/12 \\
+5 & Lecciones aprendidas & Registro de este documento, revisado por los cuatro roles. & Viviana & 14/12 \\
+6 & Comunicar el cierre & Exposición del informe final ante el docente asesor. & Clyde & 14/12 \\
+7 & Aceptación formal & Votación del sponsor en el gate G5 y acta de cierre. & Clyde & 18/12 \\
+8 & Liberar recursos & Fin de los roles del semestre; cada integrante asume un trabajo de la fase 2. & Clyde & 18/12 \\
+\bottomrule
+\end{tabularx}
+}
+
+\Needspace{16\baselineskip}
+\section{Entrega a la Fase 2}
+{\small
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\textwidth}{@{}L Q{1.7cm} P{3.2cm} P{3.4cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{Trabajo} & \textbf{Valor (S/)} & \textbf{Responsable} & \textbf{Primer paso} \\
+\midrule
+Publicar la app en la nube (RF-09) & 331.10 & Eliseo Tarqui Ajahuana & Elegir servidor y migrar las 8 tablas. \\
+Mejoras del motor y criterios nuevos & 198.74 & Clyde N. Paricahua Pari & Bajar las penalizaciones a la mitad. \\
+Encuesta de la app y prueba con propietarios & 245.87 & Viviana M. Quisbert Quispe & Guion de prueba y 5 propietarios. \\
+Casos formales de aceptación & 231.73 & Ruth K. Apaza Solis & Escribir los 14 casos con los flujos. \\
+\midrule
+\rowcolor{white}\textbf{Total} & \textbf{1,007.44} & & \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{0.1cm}
+{\small\noindent Lo que se entrega: código en \texttt{src/web} con 12 pruebas, comando \texttt{npm run db:piloto} con los 17 cuartos anonimizados, Excel limpio del piloto con los resultados del motor, informe final y este registro.}
+
+\Needspace{24\baselineskip}
+\section{Lecciones Aprendidas}
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\textwidth}{@{}C{1.1cm} P{2.2cm} L L@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{ID} & \textbf{Área} & \textbf{Qué pasó y por qué} & \textbf{Recomendación} \\
+\midrule
+LA-01 & Integración & La planificación se firmó dos semanas tarde porque se empezó a construir antes (SPI 0.56). & Firmar una planificación mínima antes del primer sprint. \\
+LA-02 & Alcance & La nube entró a la ruta crítica sin probarla; R02 ocurrió y RF-09 pasó a la fase 2. & Probar todo servicio externo nuevo en la primera iteración. \\
+LA-03 & Cronograma & Entre el 13/11 y el 11/12 no hubo commits en GitHub; el avance de esas semanas no quedó registrado. & Revisar el tablero cada martes también en semanas de exámenes. \\
+LA-04 & Costo & El CPI se mantuvo en 0.95 sin usar la contingencia. & Mantener el registro semanal de horas reales. \\
+LA-05 & Calidad & Las penalizaciones del motor se fijaron sin datos y restan más de lo que perciben los inquilinos. & Calibrar pesos y penalizaciones con usuarios. \\
+LA-06 & Recursos & El código quedó concentrado en una persona. & Repartir tarjetas de código y revisar en pareja. \\
+LA-07 & Comunicaciones & La demostración de cada viernes mantuvo al sponsor al día. & Seguir con la demostración en la fase 2. \\
+LA-08 & Riesgos & El registro anticipó R02 y R08, pero la respuesta a R02 llegó tarde. & Activar la respuesta al primer disparador. \\
+LA-09 & Interesados & El formulario juntó 17 cuartos reales en 5 días sin depender de propietarios. & Validar con formularios cortos antes de construir. \\
+LA-10 & Datos personales & El formulario pidió nombres y direcciones exactas. & Anonimizar desde el inicio y guardar lo privado fuera del repositorio. \\
+\bottomrule
+\end{tabularx}
+}
+
+\Needspace{12\baselineskip}
+\section{Archivo del Proyecto}
+{\small
+\noindent\begin{tabularx}{\textwidth}{@{}P{4.2cm} L@{}}
+\toprule
+\textbf{Repositorio:} & \texttt{github.com/xClaIDx/ProyectoTics} \\
+\textbf{Documentos:} & \texttt{docs/latex/casascore}, una carpeta por documento (01 a 29) \\
+\textbf{Código:} & \texttt{src/web} (web, API, motor y pruebas) \\
+\textbf{Tablero:} & \texttt{github.com/users/xClaIDx/projects/1} \\
+\textbf{Datos privados del piloto:} & Fuera del repositorio, en la computadora del PM \\
+\bottomrule
+\end{tabularx}
+}
+
+\Needspace{24\baselineskip}
+\section{Firmas}
+\noindent En señal de conformidad con el presente documento, los integrantes del equipo firman a continuación:
+
+\vspace{1.5cm}
+\begin{center}
+\begin{tabular}{c c c}
+    \parbox{6.5cm}{\centering \rule{6.0cm}{0.6pt}\\[5pt] \textbf{Clyde Neil Paricahua Pari}\\[2pt] {\footnotesize Project Manager}}
+    & \hspace{0.8cm} &
+    \parbox{6.5cm}{\centering \rule{6.0cm}{0.6pt}\\[5pt] \textbf{Ruth Karina Apaza Solis}\\[2pt] {\footnotesize Analista de Planificación}}
+    \\[2.0cm]
+    \parbox{6.5cm}{\centering \rule{6.0cm}{0.6pt}\\[5pt] \textbf{Eliseo Tarqui Ajahuana}\\[2pt] {\footnotesize Especialista Técnico / Arquitectura}}
+    & \hspace{0.8cm} &
+    \parbox{6.5cm}{\centering \rule{6.0cm}{0.6pt}\\[5pt] \textbf{Viviana Mary Quisbert Quispe}\\[2pt] {\footnotesize Gestora de Comunicación, Riesgos y Documentación}}
+\end{tabular}
+\end{center}
+
+\end{document}

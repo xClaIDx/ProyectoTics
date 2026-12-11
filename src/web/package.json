@@ -8,6 +8,7 @@
     "web": "vite",
     "api": "tsx watch server/index.ts",
     "db:init": "tsx server/init-db.ts",
+    "db:piloto": "tsx server/piloto.ts",
     "build": "tsc -b && tsc -p server && vite build",
     "preview": "vite preview",
     "test": "vitest run"

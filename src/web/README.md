@@ -24,6 +24,7 @@ Otros comandos:
 
 | Comando | Qué hace |
 |---|---|
+| `npm run db:piloto` | Agrega los 17 cuartos del piloto (13 al 17/11/2026) sin borrar los de ejemplo. Se ven como "Cuarto de prueba C01" a "C17". |
 | `npm test` | Pruebas del motor CASA SCORE y del motor de distancia (Vitest). |
 | `npm run api` | Solo la API (se reinicia al guardar cambios). |
 | `npm run web` | Solo la web. |
