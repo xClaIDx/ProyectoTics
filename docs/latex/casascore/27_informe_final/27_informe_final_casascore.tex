@@ -631,46 +631,10 @@ Si se expande a otras ciudades & VAN S/ 123,772 & Duplica el valor, pero exige d
 \end{hojah}
 
 \begin{hojah}{Costo por Integrante}
-\begin{minipage}[c]{8.8cm}
-\begin{adjustbox}{width=\linewidth}
-\begin{tikzpicture}[font=\large]
-\draw[gray!25] (0,0.000) -- (14,0.000); \node[anchor=east, font=\normalsize] at (-0.1,0.000) {0};
-\draw[gray!25] (0,4.200) -- (14,4.200); \node[anchor=east, font=\normalsize] at (-0.1,4.200) {1,000};
-\draw[gray!25] (0,8.400) -- (14,8.400); \node[anchor=east, font=\normalsize] at (-0.1,8.400) {2,000};
-\draw[gray!25] (0,12.600) -- (14,12.600); \node[anchor=east, font=\normalsize] at (-0.1,12.600) {3,000};
-\fill[Rama2] (0.60,0.000) rectangle (2.80,7.629);
-\fill[Rama3] (0.60,7.629) rectangle (2.80,9.488);
-\fill[Rama5] (0.60,9.488) rectangle (2.80,10.393);
-\fill[Rama4] (0.60,10.393) rectangle (2.80,13.025);
-\node[font=\large\bfseries, above] at (1.70,13.025) {3,101.30};
-\node[font=\normalsize\bfseries, below] at (1.70,-0.1) {Clyde};
-\fill[Rama2] (4.00,0.000) rectangle (6.20,6.102);
-\fill[Rama3] (4.00,6.102) rectangle (6.20,7.589);
-\fill[Rama5] (4.00,7.589) rectangle (6.20,8.494);
-\fill[Rama4] (4.00,8.494) rectangle (6.20,11.127);
-\node[font=\large\bfseries, above] at (5.10,11.127) {2,649.17};
-\node[font=\normalsize\bfseries, below] at (5.10,-0.1) {Ruth};
-\fill[Rama2] (7.40,0.000) rectangle (9.60,6.715);
-\fill[Rama3] (7.40,6.715) rectangle (9.60,8.351);
-\fill[Rama5] (7.40,8.351) rectangle (9.60,9.498);
-\fill[Rama4] (7.40,9.498) rectangle (9.60,12.131);
-\node[font=\large\bfseries, above] at (8.50,12.131) {2,888.34};
-\node[font=\normalsize\bfseries, below] at (8.50,-0.1) {Eliseo};
-\fill[Rama2] (10.80,0.000) rectangle (13.00,5.494);
-\fill[Rama3] (10.80,5.494) rectangle (13.00,6.833);
-\fill[Rama5] (10.80,6.833) rectangle (13.00,7.738);
-\fill[Rama4] (10.80,7.738) rectangle (13.00,10.371);
-\node[font=\large\bfseries, above] at (11.90,10.371) {2,469.26};
-\node[font=\normalsize\bfseries, below] at (11.90,-0.1) {Viviana};
-\end{tikzpicture}
-\end{adjustbox}
-{\small \textcolor{Rama2}{\rule{9pt}{9pt}}~128 h regulares \quad \textcolor{Rama3}{\rule{9pt}{9pt}}~24 h extra\\ \textcolor{Rama5}{\rule{9pt}{9pt}}~Equipos \quad \textcolor{Rama4}{\rule{9pt}{9pt}}~Efectivo}
-\end{minipage}\hfill
-\begin{minipage}[c]{14.4cm}
-{\footnotesize
-\setlength{\tabcolsep}{2.5pt}
+{\small
+\setlength{\tabcolsep}{4pt}
 \rowcolors{2}{white}{GrisFila}
-\noindent\begin{tabularx}{\linewidth}{@{}L P{2.3cm} Q{0.8cm} Q{1.4cm} Q{1.3cm} Q{1.2cm} Q{1.3cm} Q{1.5cm}@{}}
+\noindent\begin{tabularx}{\linewidth}{@{}L P{4.2cm} Q{1.2cm} Q{1.9cm} Q{1.7cm} Q{1.7cm} Q{1.7cm} Q{2.0cm}@{}}
 \toprule
 \rowcolor{AzulClaro}
 \textbf{Integrante} & \textbf{Rol} & \textbf{S/ h} & \textbf{128 h} & \textbf{Extra} & \textbf{Equipos} & \textbf{Efectivo} & \textbf{Total} \\
@@ -685,104 +649,159 @@ Viviana M. Quisbert Quispe & Gestora de Comunicación & 10.22 & 1,308.16 & 318.8
 \end{tabularx}
 }
 
-\vspace{0.25cm}
+
+\vspace{0.3cm}
+\begin{minipage}[c]{10.8cm}
+\begin{adjustbox}{width=\linewidth, max totalheight=7.6cm}
+\begin{tikzpicture}[font=\large]
+\draw[gray!25] (0,0.000) -- (14,0.000); \node[anchor=east, font=\large] at (-0.1,0.000) {0};
+\draw[gray!25] (0,2.100) -- (14,2.100); \node[anchor=east, font=\large] at (-0.1,2.100) {500};
+\draw[gray!25] (0,4.200) -- (14,4.200); \node[anchor=east, font=\large] at (-0.1,4.200) {1,000};
+\draw[gray!25] (0,6.300) -- (14,6.300); \node[anchor=east, font=\large] at (-0.1,6.300) {1,500};
+\draw[gray!25] (0,8.400) -- (14,8.400); \node[anchor=east, font=\large] at (-0.1,8.400) {2,000};
+\draw[line width=0.8pt] (0,0) -- (14,0); \draw[line width=0.8pt] (0,0) -- (0,8.6);
+\node[rotate=90, font=\large\bfseries] at (-1.9,4.2) {Soles};
+\fill[Rama2] (0.30,0) rectangle (0.98,7.629);
+\node[rotate=90, anchor=west, font=\normalsize\bfseries] at (0.64,7.709) {1,816};
+\fill[Rama3] (1.05,0) rectangle (1.73,1.859);
+\node[rotate=90, anchor=west, font=\normalsize\bfseries] at (1.39,1.939) {443};
+\fill[Rama5] (1.80,0) rectangle (2.48,0.905);
+\node[rotate=90, anchor=west, font=\normalsize\bfseries] at (2.14,0.985) {215};
+\fill[Rama4] (2.55,0) rectangle (3.23,2.633);
+\node[rotate=90, anchor=west, font=\normalsize\bfseries] at (2.89,2.713) {627};
+\node[font=\Large\bfseries, below] at (1.77,-0.1) {Clyde};
+\node[font=\large, below] at (1.77,-0.75) {Total 3,101.30};
+\fill[Rama2] (3.80,0) rectangle (4.48,6.102);
+\node[rotate=90, anchor=west, font=\normalsize\bfseries] at (4.14,6.182) {1,453};
+\fill[Rama3] (4.55,0) rectangle (5.23,1.487);
+\node[rotate=90, anchor=west, font=\normalsize\bfseries] at (4.89,1.567) {354};
+\fill[Rama5] (5.30,0) rectangle (5.98,0.905);
+\node[rotate=90, anchor=west, font=\normalsize\bfseries] at (5.64,0.985) {215};
+\fill[Rama4] (6.05,0) rectangle (6.73,2.633);
+\node[rotate=90, anchor=west, font=\normalsize\bfseries] at (6.39,2.713) {627};
+\node[font=\Large\bfseries, below] at (5.27,-0.1) {Ruth};
+\node[font=\large, below] at (5.27,-0.75) {Total 2,649.17};
+\fill[Rama2] (7.30,0) rectangle (7.98,6.715);
+\node[rotate=90, anchor=west, font=\normalsize\bfseries] at (7.64,6.795) {1,599};
+\fill[Rama3] (8.05,0) rectangle (8.73,1.637);
+\node[rotate=90, anchor=west, font=\normalsize\bfseries] at (8.39,1.717) {390};
+\fill[Rama5] (8.80,0) rectangle (9.48,1.147);
+\node[rotate=90, anchor=west, font=\normalsize\bfseries] at (9.14,1.227) {273};
+\fill[Rama4] (9.55,0) rectangle (10.23,2.633);
+\node[rotate=90, anchor=west, font=\normalsize\bfseries] at (9.89,2.713) {627};
+\node[font=\Large\bfseries, below] at (8.77,-0.1) {Eliseo};
+\node[font=\large, below] at (8.77,-0.75) {Total 2,888.34};
+\fill[Rama2] (10.80,0) rectangle (11.48,5.494);
+\node[rotate=90, anchor=west, font=\normalsize\bfseries] at (11.14,5.574) {1,308};
+\fill[Rama3] (11.55,0) rectangle (12.23,1.339);
+\node[rotate=90, anchor=west, font=\normalsize\bfseries] at (11.89,1.419) {319};
+\fill[Rama5] (12.30,0) rectangle (12.98,0.905);
+\node[rotate=90, anchor=west, font=\normalsize\bfseries] at (12.64,0.985) {215};
+\fill[Rama4] (13.05,0) rectangle (13.73,2.633);
+\node[rotate=90, anchor=west, font=\normalsize\bfseries] at (13.39,2.713) {627};
+\node[font=\Large\bfseries, below] at (12.27,-0.1) {Viviana};
+\node[font=\large, below] at (12.27,-0.75) {Total 2,469.26};
+\end{tikzpicture}
+\end{adjustbox}
+{\small \textcolor{Rama2}{\rule{9pt}{9pt}}~128 h regulares \quad \textcolor{Rama3}{\rule{9pt}{9pt}}~24 h extra\\ \textcolor{Rama5}{\rule{9pt}{9pt}}~Equipos \quad \textcolor{Rama4}{\rule{9pt}{9pt}}~Efectivo}
+\end{minipage}\hfill
+\begin{minipage}[c]{12.4cm}
 {\normalsize\noindent\textbf{Cómo se calcula.} Tarifa por hora $=$ sueldo de mercado $/$ 192 h $\times$ 1.09 (EsSalud). Cada integrante dedica 128 horas regulares y 24 horas extra en 6 jornadas nocturnas (sobretasa de 25\,\% y 35\,\%). Los equipos son la depreciación de su laptop al 25\,\% anual (y del celular de pruebas para el Especialista Técnico). Las horas y los equipos se \textbf{valorizan}: no se pagan, pero muestran cuánto cuesta realmente el proyecto. El \textbf{efectivo} sí sale del bolsillo: S/ 626.86 por integrante para alimentación, salud, servicios, transporte, licencia y piloto.}
 \end{minipage}
 \end{hojah}
+
 
 \begin{hojah}{Ingresos de la App a 10 Años: Región Puno}
 \begin{grande}[10.6cm]
 \begin{tikzpicture}[font=\large]
 \draw[gray!25] (0,0.000) -- (22.4,0.000); \node[anchor=east, font=\normalsize] at (-0.1,0.000) {0};
+\draw[gray!25] (0,1.300) -- (22.4,1.300); \node[anchor=east, font=\normalsize] at (-0.1,1.300) {5,000};
 \draw[gray!25] (0,2.600) -- (22.4,2.600); \node[anchor=east, font=\normalsize] at (-0.1,2.600) {10,000};
+\draw[gray!25] (0,3.900) -- (22.4,3.900); \node[anchor=east, font=\normalsize] at (-0.1,3.900) {15,000};
 \draw[gray!25] (0,5.200) -- (22.4,5.200); \node[anchor=east, font=\normalsize] at (-0.1,5.200) {20,000};
+\draw[gray!25] (0,6.500) -- (22.4,6.500); \node[anchor=east, font=\normalsize] at (-0.1,6.500) {25,000};
 \draw[gray!25] (0,7.800) -- (22.4,7.800); \node[anchor=east, font=\normalsize] at (-0.1,7.800) {30,000};
+\draw[gray!25] (0,9.100) -- (22.4,9.100); \node[anchor=east, font=\normalsize] at (-0.1,9.100) {35,000};
 \draw[gray!25] (0,10.400) -- (22.4,10.400); \node[anchor=east, font=\normalsize] at (-0.1,10.400) {40,000};
-\fill[Rama2] (0.40,0.0000) rectangle (1.90,0.5850);
-\fill[RaciR] (0.40,0.5850) rectangle (1.90,0.6654);
-\fill[DoradoFIEI] (0.40,0.6654) rectangle (1.90,0.8994);
-\fill[Rama4] (0.40,0.8994) rectangle (1.90,0.9187);
-\fill[Rama5] (0.40,0.9187) rectangle (1.90,0.9295);
-\node[font=\large\bfseries, above] at (1.15,0.9295) {3,575};
-\node[font=\normalsize\bfseries, below] at (1.15,-0.05) {2027};
-\node[font=\normalsize, below] at (1.15,-0.5) {500 usu.};
-\fill[Rama2] (2.60,0.0000) rectangle (4.10,1.5666);
-\fill[RaciR] (2.60,1.5666) rectangle (4.10,1.7819);
-\fill[DoradoFIEI] (2.60,1.7819) rectangle (4.10,2.2640);
-\fill[Rama4] (2.60,2.2640) rectangle (4.10,2.3157);
-\fill[Rama5] (2.60,2.3157) rectangle (4.10,2.3447);
-\node[font=\large\bfseries, above] at (3.35,2.3447) {9,018};
-\node[font=\normalsize\bfseries, below] at (3.35,-0.05) {2028};
-\node[font=\normalsize, below] at (3.35,-0.5) {1,300 usu.};
-\fill[Rama2] (4.80,0.0000) rectangle (6.30,2.6066);
-\fill[RaciR] (4.80,2.6066) rectangle (6.30,2.9649);
-\fill[DoradoFIEI] (4.80,2.9649) rectangle (6.30,3.7096);
-\fill[Rama4] (4.80,3.7096) rectangle (6.30,3.7956);
-\fill[Rama5] (4.80,3.7956) rectangle (6.30,3.8439);
-\node[font=\large\bfseries, above] at (5.55,3.8439) {14,784};
-\node[font=\normalsize\bfseries, below] at (5.55,-0.05) {2029};
-\node[font=\normalsize, below] at (5.55,-0.5) {2,100 usu.};
-\fill[Rama2] (7.00,0.0000) rectangle (8.50,3.7076);
-\fill[RaciR] (7.00,3.7076) rectangle (8.50,4.2172);
-\fill[DoradoFIEI] (7.00,4.2172) rectangle (8.50,5.2400);
-\fill[Rama4] (7.00,5.2400) rectangle (8.50,5.3623);
-\fill[Rama5] (7.00,5.3623) rectangle (8.50,5.4309);
-\node[font=\large\bfseries, above] at (7.75,5.4309) {20,888};
-\node[font=\normalsize\bfseries, below] at (7.75,-0.05) {2030};
-\node[font=\normalsize, below] at (7.75,-0.5) {2,900 usu.};
-\fill[Rama2] (9.20,0.0000) rectangle (10.70,4.7406);
-\fill[RaciR] (9.20,4.7406) rectangle (10.70,5.3922);
-\fill[DoradoFIEI] (9.20,5.3922) rectangle (10.70,6.4457);
-\fill[Rama4] (9.20,6.4457) rectangle (10.70,6.6020);
-\fill[Rama5] (9.20,6.6020) rectangle (10.70,6.6898);
-\node[font=\large\bfseries, above] at (9.95,6.6898) {25,730};
-\node[font=\normalsize\bfseries, below] at (9.95,-0.05) {2031};
-\node[font=\normalsize, below] at (9.95,-0.5) {3,600 usu.};
-\fill[Rama2] (11.40,0.0000) rectangle (12.90,5.4254);
-\fill[RaciR] (11.40,5.4254) rectangle (12.90,6.1711);
-\fill[DoradoFIEI] (11.40,6.1711) rectangle (12.90,7.2562);
-\fill[Rama4] (11.40,7.2562) rectangle (12.90,7.4351);
-\fill[Rama5] (11.40,7.4351) rectangle (12.90,7.5355);
-\node[font=\large\bfseries, above] at (12.15,7.5355) {28,983};
-\node[font=\normalsize\bfseries, below] at (12.15,-0.05) {2032};
-\node[font=\normalsize, below] at (12.15,-0.5) {4,000 usu.};
-\fill[Rama2] (13.60,0.0000) rectangle (15.10,5.5882);
-\fill[RaciR] (13.60,5.5882) rectangle (15.10,6.3562);
-\fill[DoradoFIEI] (13.60,6.3562) rectangle (15.10,7.4738);
-\fill[Rama4] (13.60,7.4738) rectangle (15.10,7.6582);
-\fill[Rama5] (13.60,7.6582) rectangle (15.10,7.7616);
-\node[font=\large\bfseries, above] at (14.35,7.7616) {29,852};
-\node[font=\normalsize\bfseries, below] at (14.35,-0.05) {2033};
-\node[font=\normalsize, below] at (14.35,-0.5) {4,000 usu.};
-\fill[Rama2] (15.80,0.0000) rectangle (17.30,5.7558);
-\fill[RaciR] (15.80,5.7558) rectangle (17.30,6.5469);
-\fill[DoradoFIEI] (15.80,6.5469) rectangle (17.30,7.6981);
-\fill[Rama4] (15.80,7.6981) rectangle (17.30,7.8879);
-\fill[Rama5] (15.80,7.8879) rectangle (17.30,7.9945);
-\node[font=\large\bfseries, above] at (16.55,7.9945) {30,748};
-\node[font=\normalsize\bfseries, below] at (16.55,-0.05) {2034};
-\node[font=\normalsize, below] at (16.55,-0.5) {4,000 usu.};
-\fill[Rama2] (18.00,0.0000) rectangle (19.50,5.9285);
-\fill[RaciR] (18.00,5.9285) rectangle (19.50,6.7433);
-\fill[DoradoFIEI] (18.00,6.7433) rectangle (19.50,7.9290);
-\fill[Rama4] (18.00,7.9290) rectangle (19.50,8.1245);
-\fill[Rama5] (18.00,8.1245) rectangle (19.50,8.2343);
-\node[font=\large\bfseries, above] at (18.75,8.2343) {31,670};
-\node[font=\normalsize\bfseries, below] at (18.75,-0.05) {2035};
-\node[font=\normalsize, below] at (18.75,-0.5) {4,000 usu.};
-\fill[Rama2] (20.20,0.0000) rectangle (21.70,6.1063);
-\fill[RaciR] (20.20,6.1063) rectangle (21.70,6.9456);
-\fill[DoradoFIEI] (20.20,6.9456) rectangle (21.70,8.1669);
-\fill[Rama4] (20.20,8.1669) rectangle (21.70,8.3683);
-\fill[Rama5] (20.20,8.3683) rectangle (21.70,8.4813);
-\node[font=\large\bfseries, above] at (20.95,8.4813) {32,620};
-\node[font=\normalsize\bfseries, below] at (20.95,-0.05) {2036};
-\node[font=\normalsize, below] at (20.95,-0.5) {4,000 usu.};
-\draw[black, line width=2pt, dashed] (1.15,1.3085) -- (3.35,2.0747) -- (5.55,2.4898) -- (7.75,2.7971) -- (9.95,3.0206) -- (12.15,3.1359) -- (14.35,3.1359) -- (16.55,3.1359) -- (18.75,3.1359) -- (20.95,3.1359);
-\node[font=\large\bfseries, anchor=west] at (21.80,3.1359) {costo de operación};
+\draw[line width=0.8pt] (0,0) -- (22.4,0); \draw[line width=0.8pt] (0,0) -- (0,10.6);
+\node[rotate=90, font=\normalsize\bfseries] at (-1.75,5.2) {Soles por año};
+\fill[Rama2] (0.35,0) rectangle (0.69,0.5850);
+\fill[RaciR] (0.73,0) rectangle (1.07,0.0803);
+\fill[DoradoFIEI] (1.11,0) rectangle (1.45,0.2340);
+\fill[Rama4] (1.49,0) rectangle (1.83,0.0302);
+\node[font=\normalsize\bfseries, below] at (1.09,-0.05) {2027};
+\node[font=\normalsize, below] at (1.09,-0.5) {500 usu.};
+\fill[Rama2] (2.55,0) rectangle (2.89,1.5665);
+\fill[RaciR] (2.93,0) rectangle (3.27,0.2153);
+\fill[DoradoFIEI] (3.31,0) rectangle (3.65,0.4820);
+\fill[Rama4] (3.69,0) rectangle (4.03,0.0806);
+\node[font=\normalsize\bfseries, below] at (3.29,-0.05) {2028};
+\node[font=\normalsize, below] at (3.29,-0.5) {1,300 usu.};
+\fill[Rama2] (4.75,0) rectangle (5.09,2.6065);
+\fill[RaciR] (5.13,0) rectangle (5.47,0.3583);
+\fill[DoradoFIEI] (5.51,0) rectangle (5.85,0.7446);
+\fill[Rama4] (5.89,0) rectangle (6.23,0.1344);
+\node[font=\normalsize\bfseries, below] at (5.49,-0.05) {2029};
+\node[font=\normalsize, below] at (5.49,-0.5) {2,100 usu.};
+\fill[Rama2] (6.95,0) rectangle (7.29,3.7076);
+\fill[RaciR] (7.33,0) rectangle (7.67,0.5096);
+\fill[DoradoFIEI] (7.71,0) rectangle (8.05,1.0228);
+\fill[Rama4] (8.09,0) rectangle (8.43,0.1908);
+\node[font=\normalsize\bfseries, below] at (7.69,-0.05) {2030};
+\node[font=\normalsize, below] at (7.69,-0.5) {2,900 usu.};
+\fill[Rama2] (9.15,0) rectangle (9.49,4.7406);
+\fill[RaciR] (9.53,0) rectangle (9.87,0.6516);
+\fill[DoradoFIEI] (9.91,0) rectangle (10.25,1.0535);
+\fill[Rama4] (10.29,0) rectangle (10.63,0.2441);
+\node[font=\normalsize\bfseries, below] at (9.89,-0.05) {2031};
+\node[font=\normalsize, below] at (9.89,-0.5) {3,600 usu.};
+\fill[Rama2] (11.35,0) rectangle (11.69,5.4254);
+\fill[RaciR] (11.73,0) rectangle (12.07,0.7457);
+\fill[DoradoFIEI] (12.11,0) rectangle (12.45,1.0850);
+\fill[Rama4] (12.49,0) rectangle (12.83,0.2792);
+\node[font=\normalsize\bfseries, below] at (12.09,-0.05) {2032};
+\node[font=\normalsize, below] at (12.09,-0.5) {4,000 usu.};
+\fill[Rama2] (13.55,0) rectangle (13.89,5.5882);
+\fill[RaciR] (13.93,0) rectangle (14.27,0.7680);
+\fill[DoradoFIEI] (14.31,0) rectangle (14.65,1.1175);
+\fill[Rama4] (14.69,0) rectangle (15.03,0.2878);
+\node[font=\normalsize\bfseries, below] at (14.29,-0.05) {2033};
+\node[font=\normalsize, below] at (14.29,-0.5) {4,000 usu.};
+\fill[Rama2] (15.75,0) rectangle (16.09,5.7559);
+\fill[RaciR] (16.13,0) rectangle (16.47,0.7912);
+\fill[DoradoFIEI] (16.51,0) rectangle (16.85,1.1513);
+\fill[Rama4] (16.89,0) rectangle (17.23,0.2964);
+\node[font=\normalsize\bfseries, below] at (16.49,-0.05) {2034};
+\node[font=\normalsize, below] at (16.49,-0.5) {4,000 usu.};
+\fill[Rama2] (17.95,0) rectangle (18.29,5.9285);
+\fill[RaciR] (18.33,0) rectangle (18.67,0.8148);
+\fill[DoradoFIEI] (18.71,0) rectangle (19.05,1.1856);
+\fill[Rama4] (19.09,0) rectangle (19.43,0.3052);
+\node[font=\normalsize\bfseries, below] at (18.69,-0.05) {2035};
+\node[font=\normalsize, below] at (18.69,-0.5) {4,000 usu.};
+\fill[Rama2] (20.15,0) rectangle (20.49,6.1064);
+\fill[RaciR] (20.53,0) rectangle (20.87,0.8393);
+\fill[DoradoFIEI] (20.91,0) rectangle (21.25,1.2212);
+\fill[Rama4] (21.29,0) rectangle (21.63,0.3143);
+\node[font=\normalsize\bfseries, below] at (20.89,-0.05) {2036};
+\node[font=\normalsize, below] at (20.89,-0.5) {4,000 usu.};
+\draw[AzulUNA, line width=2pt] (1.09,0.9295) -- (3.29,2.3447) -- (5.49,3.8438) -- (7.69,5.4309) -- (9.89,6.6898) -- (12.09,7.5356) -- (14.29,7.7615) -- (16.49,7.9945) -- (18.69,8.2342) -- (20.89,8.4812);
+\fill[AzulUNA] (1.09,0.9295) circle (3.5pt); \node[font=\normalsize\bfseries, above, text=AzulUNA] at (1.09,1.0295) {3,575};
+\fill[AzulUNA] (3.29,2.3447) circle (3.5pt); \node[font=\normalsize\bfseries, above, text=AzulUNA] at (3.29,2.4447) {9,018};
+\fill[AzulUNA] (5.49,3.8438) circle (3.5pt); \node[font=\normalsize\bfseries, above, text=AzulUNA] at (5.49,3.9438) {14,784};
+\fill[AzulUNA] (7.69,5.4309) circle (3.5pt); \node[font=\normalsize\bfseries, above, text=AzulUNA] at (7.69,5.5309) {20,888};
+\fill[AzulUNA] (9.89,6.6898) circle (3.5pt); \node[font=\normalsize\bfseries, above, text=AzulUNA] at (9.89,6.7898) {25,730};
+\fill[AzulUNA] (12.09,7.5356) circle (3.5pt); \node[font=\normalsize\bfseries, above, text=AzulUNA] at (12.09,7.6356) {28,983};
+\fill[AzulUNA] (14.29,7.7615) circle (3.5pt); \node[font=\normalsize\bfseries, above, text=AzulUNA] at (14.29,7.8615) {29,852};
+\fill[AzulUNA] (16.49,7.9945) circle (3.5pt); \node[font=\normalsize\bfseries, above, text=AzulUNA] at (16.49,8.0945) {30,748};
+\fill[AzulUNA] (18.69,8.2342) circle (3.5pt); \node[font=\normalsize\bfseries, above, text=AzulUNA] at (18.69,8.3342) {31,670};
+\fill[AzulUNA] (20.89,8.4812) circle (3.5pt); \node[font=\normalsize\bfseries, above, text=AzulUNA] at (20.89,8.5812) {32,620};
+\draw[black, line width=2pt, dashed] (1.09,1.3086) -- (3.29,2.0748) -- (5.49,2.4898) -- (7.69,2.7971) -- (9.89,3.0207) -- (12.09,3.1359) -- (14.29,3.1359) -- (16.49,3.1359) -- (18.69,3.1359) -- (20.89,3.1359);
+\node[font=\large\bfseries, anchor=west] at (21.39,3.1359) {costo de operación};
+\node[font=\large\bfseries, anchor=west, text=AzulUNA] at (21.39,8.4812) {ingreso total};
 \end{tikzpicture}
 \end{grande}
-{\small\noindent \textcolor{Rama2}{\rule{9pt}{9pt}}~Suscripción por cuarto publicado \quad \textcolor{RaciR}{\rule{9pt}{9pt}}~Publicidad general en internet \quad \textcolor{DoradoFIEI}{\rule{9pt}{9pt}}~Anunciantes locales \quad \textcolor{Rama4}{\rule{9pt}{9pt}}~Anuncios recompensados \quad \textcolor{Rama5}{\rule{9pt}{9pt}}~Versión Premium \quad \textcolor{black}{\rule[2pt]{14pt}{1.5pt}}~Costo de operación}
+{\small\noindent \textcolor{Rama2}{\rule{9pt}{9pt}}~Suscripción por cuarto publicado \quad \textcolor{RaciR}{\rule{9pt}{9pt}}~Publicidad general en internet \quad \textcolor{DoradoFIEI}{\rule{9pt}{9pt}}~Anunciantes locales \quad \textcolor{Rama4}{\rule{9pt}{9pt}}~Anuncios recompensados y Premium \quad \textcolor{AzulUNA}{\rule[2pt]{14pt}{2pt}}~Ingreso total \quad \textcolor{black}{\rule[2pt]{14pt}{1.5pt}}~Costo de operación (discontinua)}
 
 \vspace{0.15cm}
 {\small
