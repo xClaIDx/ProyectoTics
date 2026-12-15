@@ -1,0 +1,24 @@
+\begin{tikzpicture}[font=\large, >=Stealth]
+\foreach \v/\l in {0/0,2/2\,000,4/4\,000,6/6\,000,8/8\,000,10/10\,000,12/12\,000} {\draw[gray!25] (0,\v) -- (20,\v); \node[anchor=east, font=\normalsize] at (-0.1,\v) {\l};}
+\foreach \w in {1,...,17} {\node[font=\normalsize] at ({(\w-1)*1.25},-0.45) {\w};}
+\node[font=\normalsize\bfseries] at (10,-1.05) {Semana del semestre};
+\node[rotate=90, font=\normalsize\bfseries] at (-1.7,6) {Soles acumulados};
+\draw[line width=0.8pt] (0,0) -- (20.3,0); \draw[line width=0.8pt] (0,0) -- (0,12.4);
+\draw[GrisOscuro, dashed, line width=1pt] (0,11.108) -- (20,11.108) node[pos=0.02, above right, font=\normalsize\bfseries]{BAC del trabajo: S/ 11,108.07};
+\draw[RaciR, dashed, line width=1pt] (6.25,0) -- (6.25,12.2) node[above, font=\normalsize\bfseries, text=RaciR]{corte 1 (02/10)};
+\draw[RaciR, dashed, line width=1pt] (12.5,0) -- (12.5,12.2) node[above, font=\normalsize\bfseries, text=RaciR]{corte 2 (06/11)};
+\draw[AzulUNA, line width=2.6pt] (0.00,0.000) -- (1.25,0.559) -- (2.50,1.117) -- (3.75,2.420) -- (5.00,3.812) -- (6.25,4.691) -- (7.50,5.313) -- (8.75,6.061) -- (10.00,6.349) -- (11.25,6.960) -- (12.50,7.385) -- (13.75,8.230) -- (15.00,9.061) -- (16.25,9.530) -- (17.50,10.089) -- (18.75,10.876) -- (20.00,11.108);
+\draw[Rama4, line width=2.6pt] (0.00,0.000) -- (1.25,0.559) -- (2.50,1.117) -- (3.75,1.649) -- (5.00,2.149) -- (6.25,2.625) -- (7.50,3.611) -- (8.75,4.521) -- (10.00,5.149) -- (11.25,5.860) -- (12.50,6.426);
+\draw[RaciR, line width=2.6pt, dashed] (0.00,0.000) -- (1.25,0.559) -- (2.50,1.126) -- (3.75,1.704) -- (5.00,2.247) -- (6.25,2.736) -- (7.50,3.794) -- (8.75,4.761) -- (10.00,5.431) -- (11.25,6.170) -- (12.50,6.769);
+\draw[Rama4, line width=2.2pt, dotted] (12.50,6.426) -- (20.00,10.101);
+\draw[RaciR, line width=2.2pt, dotted] (12.50,6.769) -- (20.00,10.637);
+\draw[RaciR, dashed, line width=1pt] (20,0) -- (20,12.2) node[above, font=\normalsize\bfseries, text=RaciR]{cierre (18/12)};
+\node[right, font=\normalsize\bfseries, text=RaciR] at (20.1,10.72) {AC 10,636.68};
+\node[right, font=\normalsize\bfseries, text=Rama4] at (20.1,10.02) {EV 10,100.62};
+\draw[<->, line width=1.3pt] (19.75,10.101) -- (19.75,11.108);
+\node[right, font=\normalsize\bfseries] at (20.1,9.32) {SV $-$1,007.44 (fase 2)};
+\node[right, font=\normalsize\bfseries, text=AzulUNA] at (12.9,4.9) {Corte 2: PV 7,385.01};
+\node[right, font=\normalsize\bfseries, text=RaciR] at (12.9,4.2) {Corte 2: AC 6,768.95};
+\node[right, font=\normalsize\bfseries, text=Rama4] at (12.9,3.5) {Corte 2: EV 6,426.28};
+\draw[<->, line width=1.3pt] (12.25,6.426) -- node[left=8pt, font=\normalsize\bfseries, fill=white]{SV $-$958.73} (12.25,7.385);
+\end{tikzpicture}

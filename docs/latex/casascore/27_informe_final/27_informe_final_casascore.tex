@@ -180,6 +180,12 @@
 \renewcommand{\footrulewidth}{0.4pt}
 
 \setcounter{tocdepth}{1}
+\usepackage{xurl}
+\newcommand{\tituloest}[2]{\par\begin{center}{\small\textbf{#1.}\ \textit{#2}}\end{center}\vspace{-0.3cm}}
+\newcommand{\fuente}[1]{\par\vspace{0.05cm}{\footnotesize\noindent\textit{Fuente:} #1\par}\vspace{0.1cm}}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=3em
 \usepackage{multicol}
 \makeatletter
 \renewcommand*\l@section{\@dottedtocline{1}{0em}{2.1em}}
@@ -189,14 +195,35 @@
 {\noindent\colorbox{AzulUNA}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{5pt}\color{white}\Large\bfseries PARTE #1 \quad\textcolor{DoradoFIEI}{\textbar}\quad #2\vspace{5pt}}}}\par\vspace{0.3cm}}
 
 \begin{document}
-\begin{center}
-    {\Large \textbf{\textcolor{AzulUNA}{INFORME FINAL DEL PROYECTO}}}\\[3pt]
-    {\normalsize \textbf{CasaScore (AlquilaPuno)}}\\[4pt]
-    \footnotesize \textbf{Fecha:} lunes 14/12/2026 (semana 17) \quad \textbar\quad \textbf{Versión:} 1.0 \quad \textbar\quad \textbf{Corte de cierre:} viernes 18/12/2026 (estimado)
-\end{center}
+\begin{titlepage}
+\newgeometry{top=2.0cm,bottom=2.0cm,left=2.5cm,right=2.5cm}
+\centering
+{\Large\bfseries\textcolor{AzulUNA}{UNIVERSIDAD NACIONAL DEL ALTIPLANO}}\\[6pt]
+{\large\bfseries\textcolor{AzulUNA}{FACULTAD DE INGENIERÍA ESTADÍSTICA E INFORMÁTICA}}\\[1.0cm]
+\includegraphics[height=5.6cm]{logo_una.png}\\[1.0cm]
+{\large Gestión de Proyectos TICS (EST315)}\\[0.9cm]
+{\color{DoradoFIEI}\rule{0.85\textwidth}{1.2pt}}\\[0.35cm]
+{\LARGE\bfseries\textcolor{AzulUNA}{INFORME FINAL DEL PROYECTO}}\\[0.3cm]
+{\Huge\bfseries CasaScore (AlquilaPuno)}\\[0.25cm]
+{\large Un puntaje de 0 a 100 para elegir cuarto en alquiler en Puno}\\[0.25cm]
+{\color{DoradoFIEI}\rule{0.85\textwidth}{1.2pt}}\\[0.8cm]
+\begin{minipage}[c]{0.2\textwidth}\centering\includegraphics[height=2.4cm]{logo_equipo.png}\end{minipage}%
+\begin{minipage}[c]{0.62\textwidth}\raggedright
+{\large\bfseries\textcolor{AzulUNA}{Team Sobrevivientes}}\\[5pt]
+\textbf{Integrantes:}\\[2pt]
+Paricahua Pari, Clyde Neil -- Project Manager\\
+Apaza Solis, Ruth Karina -- Analista de Planificación\\
+Tarqui Ajahuana, Eliseo -- Especialista Técnico\\
+Quisbert Quispe, Viviana Mary -- Gestora de Comunicación
+\end{minipage}\\[0.8cm]
+{\large\textbf{Docente:} Ing. Renzo Apaza Cutipa}\\[0.2cm]
+\vfill
+{\large Puno -- Perú}\\[3pt]
+{\large Diciembre de 2026 \textbar\ Semestre 2026-II}\\[3pt]
+{\small Versión 1.1 \textbar\ Exposición: lunes 14/12/2026 \textbar\ Corte de cierre estimado al viernes 18/12/2026}
+\restoregeometry
+\end{titlepage}
 
-{\renewcommand{\contentsname}{Índice}\footnotesize\begin{multicols}{2}\tableofcontents\end{multicols}}
-\clearpage
 \section{Resumen Ejecutivo}
 CasaScore es una app que ordena los cuartos en alquiler de Puno con un puntaje de 0 a 100, el \textbf{CASA SCORE}, según las prioridades de quien busca: precio, cercanía a su punto de referencia, seguridad, servicios y baño. El proyecto del semestre es la \textbf{fase 1} de un producto pensado para tres años o más. Se ejecutó del 31/08 al 18/12/2026 con 4 integrantes y 512 horas, y se cierra como \textbf{éxito parcial}: se entregó la app web con 8 de 9 funciones trabajando con una base de datos local, el motor se validó con 17 cuartos reales de compañeros y el expediente quedó completo. La publicación en la nube, los criterios nuevos del motor y la encuesta de satisfacción con la app pasan a la fase 2.
 
@@ -279,7 +306,7 @@ Los objetivos se ordenan en tres niveles: el \textbf{alto} dice para qué existe
 \vspace{0.1cm}
 {\footnotesize
 \setlength{\tabcolsep}{3pt}
-\noindent\begin{tabularx}{\textwidth}{@{}P{1.75cm} L P{3.4cm} P{2.1cm} C{1.0cm} C{1.9cm}@{}}
+\noindent\begin{tabularx}{\textwidth}{@{}P{1.75cm} L P{3.1cm} P{2.1cm} C{1.4cm} C{1.9cm}@{}}
 \toprule
 \rowcolor{AzulClaro}
 \textbf{Nivel} & \textbf{Objetivo} & \textbf{Indicador y meta} & \textbf{Se verifica con} & \textbf{Fecha} & \textbf{Resultado} \\
@@ -552,7 +579,7 @@ RF-09 & Datos en la nube & Usuarios, cuartos y preferencias en PostgreSQL local;
 
 \vspace{0.1cm}
 \begin{center}
-\input{graf_retorno.tex}
+\resizebox{!}{6.0cm}{\input{graf_retorno.tex}}
 \end{center}
 {\scriptsize\noindent Dinero acumulado de la app en la región Puno (soles): inversión del semestre, más ingresos y menos costos de operación de cada año. \textcolor{RaciR}{\rule{8pt}{8pt}}~todavía en pérdida \quad \textcolor{Rama4}{\rule{8pt}{8pt}}~inversión recuperada.}
 
@@ -564,6 +591,8 @@ RF-09 & Datos en la nube & Usuarios, cuartos y preferencias en PostgreSQL local;
 \rowcolor{AzulClaro}
 \textbf{Indicador} & \textbf{Resultado} & \textbf{Qué significa} \\
 \midrule
+ROI a 10 años & 1,004\,\% & Ganancia acumulada / inversión = 111,497 / 11,108: por cada sol invertido vuelven 10 soles de ganancia. \\
+ROI descontado & 465\,\% & VAN / inversión = 51,661 / 11,108: 4.65 soles por sol, con el valor del dinero en el tiempo. \\
 Payback financiero & 3.6 años & En 2030 la app ya devolvió todo lo invertido con su propio dinero. \\
 VAN financiero a 10 años & S/ 51,661 & Traído a hoy con una tasa de 10\,\%, el proyecto crea S/ 51,661 más de lo invertido. \\
 TIR financiera & 44.7\,\% & Rinde mucho más que el 10\,\% que pediríamos a una inversión. \\
@@ -1519,7 +1548,7 @@ El último corte medido es del 06/11. El corte de cierre se estima con el avance
 {\footnotesize
 \setlength{\tabcolsep}{3pt}
 \rowcolors{2}{white}{GrisFila}
-\noindent\begin{tabularx}{\textwidth}{@{}C{0.7cm} P{3.6cm} Q{1.4cm} C{1.1cm} C{1.1cm} Q{1.4cm} L@{}}
+\noindent\begin{tabularx}{\textwidth}{@{}C{1.15cm} P{3.3cm} Q{1.4cm} C{1.1cm} C{1.1cm} Q{1.4cm} L@{}}
 \toprule
 \rowcolor{AzulClaro}
 \textbf{Cód.} & \textbf{Paquete} & \textbf{BAC} & \textbf{06/11} & \textbf{Cierre} & \textbf{EV} & \textbf{Qué se entrega} \\
@@ -1789,42 +1818,66 @@ El piloto se hizo del 13 al 17/11/2026 con un formulario respondido por 17 compa
 \vspace{0.1cm}
 {\small\noindent\textbf{Concepto.} \textbf{Validar} un modelo es comprobar que sus resultados se parecen a la realidad que quiere representar. Aquí la realidad es la opinión del inquilino sobre su propio cuarto. Para comparar se usan categorías: la app da puntaje \textbf{alto} con 80 o más, \textbf{medio} de 50 a 79 y \textbf{bajo} con menos de 50; el inquilino da \textbf{alto} con 4 o 5, \textbf{medio} con 3 y \textbf{bajo} con 1 o 2. La \textbf{correlación de orden} (de Spearman) va de $-1$ a $1$ y mide si los cuartos mejor calificados también tienen mejor puntaje.}
 
-\Needspace{24\baselineskip}
-\section{Resultados del Motor con los 17 Cuartos}
-{\footnotesize
-\setlength{\tabcolsep}{3pt}
+\begin{hojah}{Resultados del Motor con los 17 Cuartos}
+\tituloest{Tabla 6.1}{Resultados del motor CASA SCORE por cuarto del piloto}
+{\small\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4pt}
 \rowcolors{2}{white}{GrisFila}
-\noindent\begin{tabularx}{\textwidth}{@{}C{0.8cm} L C{1.4cm} C{1.3cm} C{1.4cm} C{1.3cm} C{1.0cm} C{1.1cm} P{1.9cm}@{}}
+\noindent\begin{tabularx}{\linewidth}{@{}C{0.9cm} L C{1.95cm} C{1.6cm} C{1.6cm} C{1.6cm} C{1.5cm} C{1.6cm} C{1.5cm} C{1.5cm} C{1.6cm} P{2.6cm}@{}}
 \toprule
 \rowcolor{AzulClaro}
-\textbf{ID} & \textbf{Zona} & \textbf{Calificación (1--5)} & \textbf{Puntaje (sus pesos)} & \textbf{Puntaje (pesos iguales)} & \textbf{Coinciden} & \textbf{Min app} & \textbf{Min dicho} & \textbf{Penalizaciones} \\
+\textbf{ID} & \textbf{Zona} & \textbf{Calificación (1--5)} & \textbf{Categoría inquilino} & \textbf{Puntaje (sus pesos)} & \textbf{Puntaje (pesos iguales)} & \textbf{Categoría app} & \textbf{Coinciden} & \textbf{Min a pie app} & \textbf{Min a pie dicho} & \textbf{Diferencia (min)} & \textbf{Penalizaciones} \\
 \midrule
-C01 & Vallecito & 5 & 83 & 70 & \etiqueta{Rama4}{Sí} & 9 & 15 & $-$6 \\
-C02 & Vallecito & 4 & 53 & 53 & \etiqueta{RaciR}{No} & 10 & 5 & $-$12, $-$25 \\
-C03 & Llavini & 3 & 34 & 34 & \etiqueta{RaciR}{No} & 14 & 8 & $-$25 \\
-C04 & Llavini & 3 & 41 & 43 & \etiqueta{RaciR}{No} & 14 & 10 & $-$12, $-$25 \\
-C05 & Los Pinos & 5 & 84 & 79 & \etiqueta{Rama4}{Sí} & 38 & 40 & $-$12 \\
-C06 & Alto Alianza & 4 & 83 & 80 & \etiqueta{Rama4}{Sí} & 19 & 30 & $-$12 \\
-C07 & Villa Florida & 4 & 52 & 52 & \etiqueta{RaciR}{No} & 14 & 15 & $-$6, $-$12 \\
-C08 & Villa Florida & 4 & 85 & 86 & \etiqueta{Rama4}{Sí} & 14 & 20 & $-$12 \\
-C09 & Entorno UNA & 3 & 22 & 22 & \etiqueta{RaciR}{No} & 38 & 10 & $-$12, $-$12 \\
-C10 & Mercado Unión y Dignidad & 5 & 83 & 83 & \etiqueta{Rama4}{Sí} & 28 & 15 & -- \\
-C11 & Tobogán & 4 & 96 & 96 & \etiqueta{Rama4}{Sí} & 16 & 15 & -- \\
-C12 & Vallecito & 4 & 78 & 77 & \etiqueta{RaciR}{No} & 5 & 15 & -- \\
-C13 & Tobogán & 3 & 68 & 68 & \etiqueta{Rama4}{Sí} & 21 & 20 & -- \\
-C14 & Vallecito & 2 & 62 & 55 & \etiqueta{RaciR}{No} & 6 & 10 & $-$12 \\
-C15 & Jr. Lampa & 4 & 85 & 85 & \etiqueta{Rama4}{Sí} & 19 & 20 & -- \\
-C16 & Santa Rosa & 5 & 4 & 3 & \etiqueta{RaciR}{No} & 50 & 30 & $-$12, $-$25 \\
-C17 & Entorno UNA & 5 & 84 & 84 & \etiqueta{Rama4}{Sí} & 3 & 8 & $-$6, $-$12 \\
+C01 & Vallecito & 5 & Alto & 83 & 70 & Alto & \etiqueta{Rama4}{Sí} & 9.2 & 15 & -5.8 & $-$6 \\
+C02 & Vallecito & 4 & Alto & 53 & 53 & Medio & \etiqueta{RaciR}{No} & 10.1 & 5 & +5.1 & $-$12, $-$25 \\
+C03 & Llavini & 3 & Medio & 34 & 34 & Bajo & \etiqueta{RaciR}{No} & 14.3 & 8 & +6.3 & $-$25 \\
+C04 & Llavini & 3 & Medio & 41 & 43 & Bajo & \etiqueta{RaciR}{No} & 14.3 & 10 & +4.3 & $-$12, $-$25 \\
+C05 & Los Pinos & 5 & Alto & 84 & 79 & Alto & \etiqueta{Rama4}{Sí} & 38.2 & 40 & -1.8 & $-$12 \\
+C06 & Alto Alianza & 4 & Alto & 83 & 80 & Alto & \etiqueta{Rama4}{Sí} & 18.7 & 30 & -11.3 & $-$12 \\
+C07 & Villa Florida & 4 & Alto & 52 & 52 & Medio & \etiqueta{RaciR}{No} & 14.0 & 15 & -1.0 & $-$6, $-$12 \\
+C08 & Villa Florida & 4 & Alto & 85 & 86 & Alto & \etiqueta{Rama4}{Sí} & 14.0 & 20 & -6.0 & $-$12 \\
+C09 & Entorno UNA & 3 & Medio & 22 & 22 & Bajo & \etiqueta{RaciR}{No} & 38.0 & 10 & +28.0 & $-$12, $-$12 \\
+C10 & Mercado Unión y Dignidad & 5 & Alto & 83 & 83 & Alto & \etiqueta{Rama4}{Sí} & 28.5 & 15 & +13.5 & -- \\
+C11 & Tobogán & 4 & Alto & 96 & 96 & Alto & \etiqueta{Rama4}{Sí} & 16.0 & 15 & +1.0 & -- \\
+C12 & Vallecito & 4 & Alto & 78 & 77 & Medio & \etiqueta{RaciR}{No} & 5.2 & 15 & -9.8 & -- \\
+C13 & Tobogán & 3 & Medio & 68 & 68 & Medio & \etiqueta{Rama4}{Sí} & 21.1 & 20 & +1.1 & -- \\
+C14 & Vallecito & 2 & Bajo & 62 & 55 & Medio & \etiqueta{RaciR}{No} & 5.6 & 10 & -4.4 & $-$12 \\
+C15 & Jr. Lampa & 4 & Alto & 85 & 85 & Alto & \etiqueta{Rama4}{Sí} & 19.0 & 20 & -1.0 & -- \\
+C16 & Santa Rosa & 5 & Alto & 4 & 3 & Bajo & \etiqueta{RaciR}{No} & 50.2 & 30 & +20.2 & $-$12, $-$25 \\
+C17 & Entorno UNA & 5 & Alto & 84 & 84 & Alto & \etiqueta{Rama4}{Sí} & 3.2 & 8 & -4.8 & $-$6, $-$12 \\
 \bottomrule
 \end{tabularx}
 }
+\fuente{Formulario del piloto CasaScore (13 al 17/11/2026), $n = 17$; puntajes calculados con el motor de la app desde la UNA Puno. Ubicaciones aproximadas (punto medio de la calle o punto de referencia). Elaboración: Team Sobrevivientes.}
+\end{hojah}
 
-\vspace{0.1cm}
-{\small\noindent Las ubicaciones son aproximadas (punto medio de la calle o un punto cercano), nunca la casa exacta. Con pesos iguales el mejor cuarto es C11 (96) y el último C16 (3).}
+\Needspace{18\baselineskip}
+\section{Estadísticos Descriptivos}
+\tituloest{Tabla 6.2}{Estadísticos descriptivos de las variables de la validación}
+{\small
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\textwidth}{@{}L C{0.7cm} C{1.3cm} C{1.4cm} C{1.6cm} C{1.1cm} C{1.1cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{Variable} & \textbf{$n$} & \textbf{Media} & \textbf{Mediana} & \textbf{Desv. estándar} & \textbf{Mín.} & \textbf{Máx.} \\
+\midrule
+Calificación del inquilino (1 a 5) & 17 & 3.94 & 4.00 & 0.90 & 2.00 & 5.00 \\
+CASA SCORE con sus pesos (0 a 100) & 17 & 64.5 & 78.0 & 26.3 & 4.0 & 96.0 \\
+CASA SCORE con pesos iguales (0 a 100) & 17 & 62.9 & 70.0 & 25.7 & 3.0 & 96.0 \\
+Minutos a pie calculados por la app & 17 & 18.8 & 14.3 & 13.0 & 3.2 & 50.2 \\
+Minutos a pie declarados & 17 & 16.8 & 15.0 & 9.2 & 5.0 & 40.0 \\
+Diferencia de minutos (app menos declarado) & 17 & 2.0 & -1.0 & 10.4 & -11.3 & 28.0 \\
+\bottomrule
+\end{tabularx}
+}
+\fuente{Tabla 6.1. Desviación estándar muestral. Elaboración: Team Sobrevivientes.}
 
-\Needspace{30\baselineskip}
+\vspace{0.15cm}
+{\small\noindent El puntaje promedio de la app (64.5 sobre 100) y la calificación promedio de los inquilinos (3.94 sobre 5) son altos en ambos casos, pero el puntaje varía mucho más (desviación de 26.3 puntos), sobre todo por las penalizaciones. En promedio la app calcula +2.0 minutos más que lo que dijeron los inquilinos.}
+
+\Needspace{28\baselineskip}
 \section{Puntaje de la App contra la Opinión del Inquilino}
+\tituloest{Figura 6.1}{CASA SCORE con los pesos de cada inquilino frente a su calificación}
 \begin{center}
 \begin{tikzpicture}[font=\small]
 \fill[NivBajo!10] (0.0,0) rectangle (12.0,3.5);
@@ -1876,43 +1929,50 @@ C17 & Entorno UNA & 5 & 84 & 84 & \etiqueta{Rama4}{Sí} & 3 & 8 & $-$6, $-$12 \\
 \end{tikzpicture}
 \end{center}
 {\scriptsize\noindent \textcolor{Rama4}{$\bullet$}~La categoría de la app coincide con la del inquilino \quad \textcolor{RaciR}{$\bullet$}~No coincide (con su código). Las franjas de color son las categorías de la app; los puntos de una misma calificación se separan un poco para que no se tapen.}
+\fuente{Tabla 6.1. Elaboración: Team Sobrevivientes.}
 
-\vspace{0.15cm}
-\noindent\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\Needspace{14\baselineskip}
+\tituloest{Tabla 6.3}{Tabla de contingencia: categoría del inquilino frente a la categoría de la app}
 {\small
-\noindent\begin{tabularx}{\linewidth}{@{}L C{0.95cm} C{0.95cm} C{0.95cm}@{}}
+\noindent\begin{tabularx}{\textwidth}{@{}L C{2.2cm} C{2.2cm} C{2.2cm} C{2.2cm}@{}}
 \toprule
 \rowcolor{AzulClaro}
-\textbf{Inquilino \textbackslash{} App} & \textbf{Alto} & \textbf{Medio} & \textbf{Bajo} \\
+\textbf{Inquilino \textbackslash{} App} & \textbf{Alto (80+)} & \textbf{Medio (50--79)} & \textbf{Bajo (<50)} & \textbf{Total} \\
 \midrule
-Alto (4 o 5) & \textbf{8} & 3 & 1 \\
-Medio (3) & 0 & \textbf{1} & 3 \\
-Bajo (1 o 2) & 0 & 1 & \textbf{0} \\
+Alto (4 o 5) & \textbf{8} & 3 & 1 & 12 \\
+Medio (3) & 0 & \textbf{1} & 3 & 4 \\
+Bajo (1 o 2) & 0 & 1 & \textbf{0} & 1 \\
+\midrule
+\textbf{Total} & 8 & 5 & 4 & \textbf{17} \\
 \bottomrule
 \end{tabularx}
 }
-\end{minipage}\hfill
-\begin{minipage}[t]{0.54\textwidth}\vspace{0pt}
+\fuente{Tabla 6.1. En negrita, la diagonal: 9 de 17 cuartos (52.9\,\%) con la misma categoría. Elaboración: Team Sobrevivientes.}
+
+\Needspace{12\baselineskip}
+\tituloest{Tabla 6.4}{Indicadores de concordancia entre el puntaje y la calificación}
 {\small
-\noindent\begin{tabularx}{\linewidth}{@{}L C{2.3cm}@{}}
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\textwidth}{@{}L C{3.0cm}@{}}
 \toprule
 \rowcolor{AzulClaro}
 \textbf{Indicador} & \textbf{Resultado} \\
 \midrule
-Categorías que coinciden & 9 de 17 \\
+Categorías que coinciden & 9 de 17 (52.9\,\%) \\
 Cuartos calificados 4 o 5 con puntaje alto & 8 de 12 \\
-Correlación de orden & 0.39 \\
-Promedio del puntaje / de la calificación & 64.5 / 3.94 \\
+Correlación de orden de Spearman (puntaje y calificación) & 0.39 \\
+Error absoluto medio entre puntaje y calificación $\times$ 20 & 21.2 puntos \\
 \bottomrule
 \end{tabularx}
 }
-\end{minipage}
+\fuente{Tabla 6.1. Elaboración: Team Sobrevivientes.}
 
 \vspace{0.15cm}
-{\small\noindent\textbf{Lectura.} El motor acierta la categoría en 9 de 17 cuartos y ubica en puntaje alto a 8 de los 12 cuartos que sus inquilinos califican con 4 o 5. La correlación es positiva pero débil (0.39): el orden de la app se parece al de los inquilinos, aunque no siempre. Los desacuerdos grandes se explican por las penalizaciones. C16 recibe 5 de su inquilino, pero la app le resta 25 puntos por reglas no explicadas y 12 por la hora de llegada, y además está a 50 minutos a pie sin agua ni internet las 24 horas; C02 y C07 bajan a puntaje medio por restar visitas y reglas. En sentido contrario, C14 tiene puntaje medio (62) aunque su inquilino lo califica con 2: el motor no mide lo que le molesta.}
+{\small\noindent\textbf{Lectura.} El motor acierta la categoría en 9 de 17 cuartos y ubica en puntaje alto a 8 de los 12 cuartos que sus inquilinos califican con 4 o 5. La correlación es positiva pero débil (0.39): el orden de la app se parece al de los inquilinos, aunque no siempre. Los desacuerdos grandes se explican por las penalizaciones. C16 recibe 5 de su inquilino, pero la app le resta 25 puntos por reglas no explicadas y 12 por la hora de llegada; además está a 50 minutos a pie, tiene baño compartido y solo luz entre los servicios. C02 y C07 bajan a puntaje medio por restar visitas y reglas. En sentido contrario, C14 tiene puntaje medio (62) aunque su inquilino lo califica con 2: el motor no mide lo que le molesta.}
 
-\Needspace{30\baselineskip}
+\Needspace{34\baselineskip}
 \section{Distancia y Tiempo a Pie}
+\tituloest{Figura 6.2}{Minutos a pie calculados por la app frente a los declarados por el inquilino}
 \begin{center}
 \begin{tikzpicture}[font=\small]
 \fill[AzulClaro] (0,0) -- (0.5818181818181818,0) -- (6.4,5.818181818181818) -- (6.4,6.4) -- (5.818181818181818,6.4) -- (0,0.5818181818181818) -- cycle;
@@ -1946,21 +2006,41 @@ Promedio del puntaje / de la calificación & 64.5 / 3.94 \\
 \end{tikzpicture}
 \end{center}
 {\scriptsize\noindent \textcolor{Rama4}{$\bullet$}~Diferencia de 5 minutos o menos (franja celeste) \quad \textcolor{RaciR}{$\bullet$}~Diferencia mayor.}
+\fuente{Tabla 6.1. Elaboración: Team Sobrevivientes.}
+
+\Needspace{12\baselineskip}
+\tituloest{Tabla 6.5}{Indicadores de precisión del tiempo a pie}
+{\small
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\textwidth}{@{}L C{3.0cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{Indicador} & \textbf{Resultado} \\
+\midrule
+Error absoluto medio & 7.4 min \\
+Sesgo medio (app menos declarado) & +2.0 min \\
+Cuartos dentro de $\pm$5 minutos & 8 de 17 \\
+Correlación de Pearson & 0.61 \\
+Correlación de orden de Spearman & 0.57 \\
+\bottomrule
+\end{tabularx}
+}
+\fuente{Tabla 6.1. Elaboración: Team Sobrevivientes.}
 
 \vspace{0.1cm}
-{\small\noindent El tiempo que calcula la app y el que dijo cada inquilino van en la misma dirección (correlación de 0.61). El error promedio es de 7.4 minutos y 8 de 17 cuartos quedan dentro de $\pm$5 minutos. La app calcula la distancia en línea recta y la multiplica por 1.3 para aproximar las calles; el error crece en los cuartos ubicados en el punto medio de su calle, en C09 (la app calcula 38 minutos y el inquilino dijo 10) y en quienes van en combi y estiman el tiempo a pie de memoria.}
+{\small\noindent El tiempo que calcula la app y el que dijo cada inquilino van en la misma dirección. La app calcula la distancia en línea recta y la multiplica por 1.3 para aproximar las calles; el error crece en los cuartos ubicados en el punto medio de su calle, en C09 (la app calcula 38 minutos y el inquilino dijo 10) y en quienes van en combi y estiman el tiempo a pie de memoria.}
 
 \Needspace{18\baselineskip}
 \section{Prueba de Mejoras del Motor}
 Con los mismos 17 cuartos se probaron variantes del motor para ver qué cambio acerca más el puntaje a la opinión de los inquilinos.
 
-\vspace{0.1cm}
+\tituloest{Tabla 6.6}{Concordancia de cada variante del motor con la calificación del inquilino}
 {\small
 \rowcolors{2}{white}{GrisFila}
 \noindent\begin{tabularx}{\textwidth}{@{}L C{2.6cm} C{2.8cm}@{}}
 \toprule
 \rowcolor{AzulClaro}
-\textbf{Variante del motor} & \textbf{Correlación de orden} & \textbf{Categorías que coinciden} \\
+\textbf{Variante del motor} & \textbf{Correlación de Spearman} & \textbf{Categorías que coinciden} \\
 \midrule
 Motor actual & 0.39 & 9 de 17 \\
 Reglas no explicadas $-10$ (en vez de $-25$) & 0.41 & 10 de 17 \\
@@ -1970,6 +2050,7 @@ Sin penalizaciones (solo como referencia) & 0.46 & 12 de 17 \\
 \bottomrule
 \end{tabularx}
 }
+\fuente{Tabla 6.1, recalculada con cada variante de bonificaciones y penalizaciones. Elaboración: Team Sobrevivientes.}
 
 \vspace{0.1cm}
 {\small\noindent Bajar las penalizaciones a la mitad sube la correlación de 0.39 a 0.47. No se cambia el motor de la fase 1: la mejora se aplicará en la fase 2 junto con los criterios nuevos y se volverá a validar con más cuartos.}
@@ -2279,30 +2360,79 @@ Casos formales de aceptación con usuarios & 231.73 & Ruth K. Apaza Solis \\
 \end{hojah}
 
 
-\clearpage
-\Needspace{22\baselineskip}
-\section{Acta de Cierre (Resumen)}
+\clearpage\phantomsection\addcontentsline{toc}{part}{Anexos}
+{\noindent\colorbox{AzulUNA}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{5pt}\color{white}\Large\bfseries ANEXOS\vspace{5pt}}}}\par\vspace{0.3cm}
+
+\section{Anexo A. Repositorios del Proyecto}
 {\small
-\noindent\begin{tabularx}{\textwidth}{@{}P{4.0cm} L@{}}
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{tabularx}{\textwidth}{@{}P{3.9cm} L@{}}
 \toprule
-\textbf{Fase que se cierra:} & Fase 1 de CasaScore: MVP validado con datos reales (semestre 2026-II). \\
-\textbf{Fecha prevista:} & viernes 18/12/2026, con los cuatro integrantes y el docente asesor. \\
-\textbf{Entregables aceptados:} & App web con 8 de 9 funciones; validación del motor con 17 cuartos; expediente de 28 documentos. \\
-\textbf{Entregables diferidos:} & Nube, criterios nuevos, encuesta de satisfacción, prueba con propietarios y casos formales de aceptación (S/ 1,007.44). \\
-\textbf{Indicadores finales:} & CPI 0.95, SPI 0.91, avance de 90.9\,\%, contingencia sin usar y evaluación de 13.9 sobre 20. \\
-\textbf{Decisión propuesta:} & Se acepta el cierre de la fase 1 con observaciones y se aprueba la fase 2. \\
-\textbf{Continuidad:} & Cada integrante es responsable de un trabajo de la fase 2; las cuentas y el código quedan en el repositorio del equipo. \\
+\rowcolor{AzulClaro}
+\textbf{Recurso} & \textbf{Enlace} \\
+\midrule
+Repositorio del proyecto (GitHub) & \url{https://github.com/xClaIDx/ProyectoTics} \\
+Documentos del proyecto (LaTeX y PDF) & \url{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore} \\
+Documentos comunes del equipo & \url{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/00_comun} \\
+Código de la app web & \url{https://github.com/xClaIDx/ProyectoTics/tree/main/src/web} \\
+Datos del piloto (Excel anonimizado) & \url{https://github.com/xClaIDx/ProyectoTics/blob/main/docs/latex/casascore/27_informe_final/piloto_casascore_limpio.xlsx} \\
+Tablero del proyecto & \url{https://github.com/users/xClaIDx/projects/1} \\
+Copia de trabajo del equipo & \url{https://github.com/xClaIDx/CasaScoreHorus} \\
 \bottomrule
 \end{tabularx}
 }
 
-\vspace{0.8cm}
-{\small
-\noindent\begin{tabularx}{\textwidth}{@{}*{4}{>{\centering\arraybackslash}X}@{}}
-\rule{3.3cm}{0.5pt} & \rule{3.3cm}{0.5pt} & \rule{3.3cm}{0.5pt} & \rule{3.3cm}{0.5pt} \\
-\textbf{Clyde N. Paricahua Pari} & \textbf{Ruth K. Apaza Solis} & \textbf{Eliseo Tarqui Ajahuana} & \textbf{Viviana M. Quisbert Quispe} \\
-{\scriptsize Project Manager} & {\scriptsize Analista de Planificación} & {\scriptsize Especialista Técnico} & {\scriptsize Gestora de Comunicación} \\
-\end{tabularx}
+\vspace{0.15cm}
+{\small\noindent Para ejecutar la app: \texttt{cd src/web}, \texttt{npm install}, \texttt{npm run db:init}, \texttt{npm run db:piloto} y \texttt{npm run dev}; los pasos completos están en los manuales y en la guía de instalación en Windows. Los datos personales del piloto no están en el repositorio.}
+
+\Needspace{20\baselineskip}
+\section{Anexo B. Documentos del Expediente}
+Cada documento tiene su carpeta con el archivo \LaTeX\ y el PDF. Los enlaces abren la carpeta en GitHub.
+
+\vspace{0.1cm}
+{\footnotesize
+\rowcolors{2}{white}{GrisFila}
+\noindent\begin{longtable}{@{}p{0.7cm} p{6.3cm} p{8.6cm}@{}}
+\toprule
+\rowcolor{AzulClaro}
+\textbf{N.\textsuperscript{o}} & \textbf{Documento} & \textbf{Carpeta en GitHub} \\
+\midrule
+\endhead
+00 & Expediente del proyecto & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/00_expediente}{\nolinkurl{.../casascore/00_expediente}} \\
+01 & Ficha técnica & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/01_ficha_tecnica}{\nolinkurl{.../casascore/01_ficha_tecnica}} \\
+02 & Requerimientos & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/02_requerimientos}{\nolinkurl{.../casascore/02_requerimientos}} \\
+03 & Viabilidad y business case & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/03_viabilidad_business_case}{\nolinkurl{.../casascore/03_viabilidad_business_case}} \\
+04 & Acta de constitución & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/04_acta_constitucion}{\nolinkurl{.../casascore/04_acta_constitucion}} \\
+05 & Registro de interesados & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/05_registro_interesados}{\nolinkurl{.../casascore/05_registro_interesados}} \\
+06 & EDT y diccionario & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/06_edt}{\nolinkurl{.../casascore/06_edt}} \\
+07 & Plan del equipo & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/07_plan_equipo}{\nolinkurl{.../casascore/07_plan_equipo}} \\
+08 & Cronograma & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/08_cronograma}{\nolinkurl{.../casascore/08_cronograma}} \\
+09 & Presupuesto & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/09_presupuesto}{\nolinkurl{.../casascore/09_presupuesto}} \\
+10 & Plan y registro de riesgos & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/10_plan_riesgos}{\nolinkurl{.../casascore/10_plan_riesgos}} \\
+11 & Plan de calidad & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/11_plan_calidad}{\nolinkurl{.../casascore/11_plan_calidad}} \\
+12 & Plan de comunicaciones & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/12_plan_comunicaciones}{\nolinkurl{.../casascore/12_plan_comunicaciones}} \\
+13 & Plan de contratos & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/13_plan_contratos}{\nolinkurl{.../casascore/13_plan_contratos}} \\
+14 & Arquitectura técnica & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/14_arquitectura_tecnica}{\nolinkurl{.../casascore/14_arquitectura_tecnica}} \\
+15 & Actas de sprint & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/15_actas_sprint}{\nolinkurl{.../casascore/15_actas_sprint}} \\
+16 & Control del proyecto & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/16_control_proyecto}{\nolinkurl{.../casascore/16_control_proyecto}} \\
+17 & Informe de validación (Unidad I) & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/17_informe_validacion}{\nolinkurl{.../casascore/17_informe_validacion}} \\
+18 & Guía de sustentación & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/18_guia_sustentacion}{\nolinkurl{.../casascore/18_guia_sustentacion}} \\
+19 & Guía de marcos de referencia & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/19_guia_marcos_pmbok}{\nolinkurl{.../casascore/19_guia_marcos_pmbok}} \\
+20 & Plan de dirección & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/20_plan_direccion}{\nolinkurl{.../casascore/20_plan_direccion}} \\
+21 & Informe de desempeño & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/21_informe_desempeno}{\nolinkurl{.../casascore/21_informe_desempeno}} \\
+22 & Registro de adaptación & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/22_registro_adaptacion}{\nolinkurl{.../casascore/22_registro_adaptacion}} \\
+23 & Plan de cierre y lecciones aprendidas & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/23_plan_cierre_lecciones}{\nolinkurl{.../casascore/23_plan_cierre_lecciones}} \\
+24 & Informe de auditoría y calidad & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/24_informe_auditoria_calidad}{\nolinkurl{.../casascore/24_informe_auditoria_calidad}} \\
+25 & Informe de integración de procesos & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/25_informe_integracion_procesos}{\nolinkurl{.../casascore/25_informe_integracion_procesos}} \\
+26 & Manuales de usuario e instalación & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/26_manuales}{\nolinkurl{.../casascore/26_manuales}} \\
+27 & Informe final (este documento) y Excel del piloto & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/27_informe_final}{\nolinkurl{.../casascore/27_informe_final}} \\
+28 & Acta de cierre & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/28_acta_cierre}{\nolinkurl{.../casascore/28_acta_cierre}} \\
+29 & Bosquejo del cierre & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/29_bosquejo_cierre}{\nolinkurl{.../casascore/29_bosquejo_cierre}} \\
+30 & Láminas y guion de la exposición & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/30_exposicion_final}{\nolinkurl{.../casascore/30_exposicion_final}} \\
+31 & Guía de instalación en Windows & \href{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore/31_guia_instalacion_windows}{\nolinkurl{.../casascore/31_guia_instalacion_windows}} \\
+\bottomrule
+\end{longtable}
 }
+{\footnotesize\noindent Todas las carpetas están dentro de \url{https://github.com/xClaIDx/ProyectoTics/tree/main/docs/latex/casascore}.}
 
 \end{document}
